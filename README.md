@@ -30,39 +30,46 @@ With `--rounds 0` the loop is skipped. That is the baseline: the tutor explains 
 
 ## Dataset
 
-We use [MalruleLib](https://github.com/sonkar-lab/malrulelib) (`data/raw_data.csv`): 4,991 generated math problems covering 101 misconceptions ("malrules") in 22 categories. The columns we use:
+We use the algebra problems from [MalruleLib](https://github.com/sonkar-lab/malrulelib), stored in `data/raw_data_algebra.csv`: 180 problems covering 6 misconceptions ("malrules"). The columns we use:
 
 | Column | Used for |
 |---|---|
-| `category` | The topic taught in a session (default `fractions`) |
-| `malrule_name` | The misconception a problem targets; ground truth for the critic |
+| `category` | The topic taught in a session (`algebra`) |
+| `malrule_name` | The misconception a problem targets |
 | `problem_text` | The problem shown to students |
 | `correct_answer` | Grading; shown only to the tutor (practice problems) and the critic |
-| `malrule_answer` | The answer a student with that misconception would give |
-| `problem_hash` | Problem ID, used to split practice and test |
 
-Each misconception's plain-English description is read from `malrules/<category>/<name>/malrule_algorithm.py` and used in the student personas.
+| Misconception | Problems | Example |
+|---|---|---|
+| `Variable-Letter-Has-Value` | 50 | `a + 1 = 9` gives `a = 1` (a is the 1st letter) |
+| `Cancel-Across-Equals` | 46 | `3x = 2x + 3`: cross out 2x, so `x = 1` |
+| `Distribute-Over-Non-Distributive Malrule` | 45 | `(x+9)²` gives `x² + 81` |
+| `Change-Side-Change-Sign` | 10 | `3x + 9 = 117` gives `3x = 117 + 9` |
+| `Divide-One-Term-Only` | 10 | `4x + 18 = 58` gives `x + 18 = 14.5` |
+| `Forget-Negative-Division` | 10 | `-3x < -17` gives `x < 5.67` |
 
-For each run, the script takes the 3 most common misconceptions in the chosen category and splits their problems into 6 practice and 20 test problems per misconception, so no test problem appears during practice. The novice holds the first two misconceptions and the intermediate student holds the first.
+Counts are after removing duplicate problems. The plain-English description of each misconception, used in the student personas and the critic's catalog, is in `DESCRIPTIONS` at the top of `simulator.py`.
+
+The algebra file has no problem ID or misconception-answer column, so the script:
+- makes a problem ID from a hash of the problem text,
+- fixes text garbled by a wrong encoding (`(x+9)Â²` becomes `(x+9)²`),
+- scores the critic against the misconception we gave the student (see [Output](#output)).
+
+For each run, the script takes the 3 most common misconceptions (`Variable-Letter-Has-Value`, `Cancel-Across-Equals`, `Distribute-Over-Non-Distributive Malrule`) and splits their problems into 6 practice and 20 test problems per misconception, so no test problem appears during practice. The novice holds the first two misconceptions and the intermediate student holds the first. Use `--misconceptions` to pick others.
 
 ## Setup
 
 You need a GPU with about 16 GB of memory for gpt-oss-20b, such as a Colab L4 or A100.
 
 ```bash
-git clone https://github.com/sonkar-lab/malrulelib
-cd malrulelib
-# copy simulator.py into this folder
-pip install torch transformers accelerate pandas
+pip install -r requirements.txt
 ```
 
 To test the code without a GPU, use the built-in stand-in model:
 
 ```bash
-MOCK_LLM=1 python simulator.py --rounds 1 --n-test 3
+python simulator.py --mock --rounds 1 --n-test 3
 ```
-
-If `simulator.py` is not in the malrulelib folder, point it to the repo with `MALRULE_REPO=/path/to/malrulelib`.
 
 ## Usage
 
@@ -71,35 +78,39 @@ python simulator.py --rounds 0                         # baseline: explain once
 python simulator.py --rounds 2                         # full loop, 2 feedback rounds
 python simulator.py --rounds 2 --no-critic             # tutor reads raw wrong answers itself
 python simulator.py --rounds 2 --per-level             # one explanation per student
-python simulator.py --rounds 2 --category decimals     # another topic
+python simulator.py --rounds 2 --misconceptions Cancel-Across-Equals Variable-Letter-Has-Value "Distribute-Over-Non-Distributive Malrule"
 ```
 
 | Flag | Default | Meaning |
 |---|---|---|
-| `--category` | `fractions` | MalruleLib category to teach |
+| `--data` | `data/raw_data_algebra.csv` | Problems CSV |
+| `--category` | `algebra` | Category to teach |
+| `--misconceptions` | 3 most common | The 3 misconceptions to use; the novice holds the first two |
 | `--rounds` | `2` | Feedback rounds; `0` is the baseline |
 | `--no-critic` | off | Remove the critic |
 | `--per-level` | off | Tutor writes a separate explanation for each student |
 | `--n-practice` | `6` | Practice problems per misconception |
 | `--n-test` | `20` | Test problems per misconception |
 | `--seed` | `0` | Controls the practice/test split and the cache; run seeds 0, 1 and 2 for each setup |
+| `--mock` | off | Use a stand-in model to test the code without a GPU |
 
-Replies are cached in `cache_seed<N>.jsonl`, so rerunning the same setup costs no extra model calls. Delete the cache to get fresh replies.
+Replies are cached in `runs/cache_seed<N>.jsonl`, so rerunning the same setup costs no extra model calls. Delete the cache to get fresh replies. Mock runs use a separate cache.
 
 ## Output
 
-Each run saves `run_<category>_r<rounds>_<critic|nocritic>_<shared|perlevel>_s<seed>.json` and prints a summary per student:
+Each run saves `runs/run_<category>_r<rounds>_<critic|nocritic>_<shared|perlevel>_s<seed>.json` and prints a summary per student:
 
 | Field | Meaning |
 |---|---|
 | `pre`, `post` | Test accuracy before and after teaching |
 | `gain` | `post - pre` |
 | `normalized_gain` | `(post - pre) / (1 - pre)`, so students with little room to improve are compared fairly |
-| `pre_misconception_rate`, `post_misconception_rate` | Share of answers matching the misconception answer |
+| `pre_held_accuracy`, `post_held_accuracy` | Accuracy on problems that target a misconception the student holds (`null` for the advanced student) |
+| `pre_by_misconception`, `post_by_misconception` | Accuracy on each misconception's problems |
 
-Each round in the log also stores every practice answer, the students' questions, the critic's review, the tutor's explanations and `critic_accuracy`. Critic accuracy is the share of misconception-matching answers that the critic labeled with the correct misconception.
+Each round in the log also stores every practice answer, the students' questions, the critic's review, the tutor's explanations and `critic_accuracy`. Critic accuracy is scored on wrong answers to problems that target a misconception the student holds; the true label is that misconception. With `--data data/raw_data.csv`, which has a `malrule_answer` column, it is scored on answers that match the misconception answer instead, and the summary also reports `pre_misconception_rate` and `post_misconception_rate`.
 
-Answers are compared by value, so `3/1` matches `3` and `0.5` matches `1/2`.
+Answers are compared by value with sympy: `x = 3` matches `3`, `81 + 18x + x^2` matches `x² + 18x + 81`, and `x > 17/3` matches `x > 5.67` (numbers within 0.01 count as equal, to allow for rounding).
 
 ## Experiments
 
@@ -110,15 +121,15 @@ Answers are compared by value, so `3/1` matches `3` and `0.5` matches `1/2`.
 | With vs. without critic | `--rounds 2` vs. `--rounds 2 --no-critic` | Whether the critic adds anything |
 | Shared vs. per-level | `--rounds 2` vs. `--rounds 2 --per-level` | Whether tailoring to each student helps |
 
-Before running these, check the personas: on the pretest, accuracy should rank novice < intermediate < advanced, and the novice's misconception rate should be high. If not, fix the student prompts first.
+Before running these, check the personas: on the pretest, accuracy should rank novice < intermediate < advanced, and the novice's `pre_held_accuracy` should be low. If not, fix the student prompts first.
 
 ## Files
 
 ```
 simulator.py               # agents, session loop, metrics
-README.md
-cache_seed<N>.jsonl        # cached model replies (created on first run)
-run_*.json                 # one log per run
+data/raw_data_algebra.csv  # algebra problems used by default
+runs/cache_seed<N>.jsonl   # cached model replies (created on first run)
+runs/run_*.json            # one log per run
 ```
 
 ## Acknowledgments

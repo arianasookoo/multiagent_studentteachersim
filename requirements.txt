@@ -1,3 +1,6 @@
 transformers
 kernels
 torch
+accelerate
+pandas
+sympy
