@@ -6,7 +6,7 @@ model_id = "openai/gpt-oss-120b"
 pipe = pipeline(
     "text-generation",
     model=model_id,
-    torch_dtype="auto",
+    dtype="auto",
     device_map="auto",
 )
 
