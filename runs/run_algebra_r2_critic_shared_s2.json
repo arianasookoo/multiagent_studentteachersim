@@ -1,0 +1,3226 @@
+{
+  "config": {
+    "data": "C:\\Users\\raj28\\multiagent_studentteachersim\\data\\raw_data_algebra.csv",
+    "category": "algebra",
+    "misconceptions": null,
+    "rounds": 2,
+    "critic": true,
+    "per_level": false,
+    "n_practice": 6,
+    "n_test": 10,
+    "seed": 2,
+    "mock": false,
+    "backend": "ollama",
+    "gpu_layers": 6
+  },
+  "misconceptions": [
+    "Distribute-Over-Non-Distributive Malrule",
+    "Cancel-Across-Equals",
+    "Variable-Letter-Has-Value"
+  ],
+  "students": {
+    "novice": [
+      "Distribute-Over-Non-Distributive Malrule",
+      "Cancel-Across-Equals"
+    ],
+    "intermediate": [
+      "Distribute-Over-Non-Distributive Malrule"
+    ],
+    "advanced": []
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "practice": [
+        {
+          "student": "novice",
+          "problem_hash": "d0a97a0c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "A square tile has side (x-6) cm after trimming. What is the area in standard form?",
+          "correct_answer": "x² - 12x + 36",
+          "work": "(x-6)^2 = x^2-12x+36",
+          "answer": "x^2-12x+36",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "4d9ba721",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(4+5)",
+          "correct_answer": "3",
+          "work": "4+5=9, √9=3",
+          "answer": "3",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "24d9e641",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (b-7)²",
+          "correct_answer": "b² - 14b + 49",
+          "work": "Using the correct expansion rule for a binomial square: (b-7)^2 = b^2 - 2·b·7 + 7^2 = b^2 - 14b + 49",
+          "answer": "b^2 - 14b + 49",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "e19c0d1c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(5²+11²)",
+          "correct_answer": "12.08",
+          "work": "√(5²+11²) = √5² + √11² = 5 + 11 = 16",
+          "answer": "16",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "f7cdd83c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x+8)²",
+          "correct_answer": "x² + 16x + 64",
+          "work": "(x+8)^2 = x^2 + 8^2 = x^2 + 64",
+          "answer": "x^2 + 64",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "05c2ab35",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(4+8)",
+          "correct_answer": "3.46",
+          "work": "4+8 = 12, √12 = √(4×3) = 2√3 ≈ 3.464",
+          "answer": "3.464",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "f11fbf6a",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 3x = 2x + 3",
+          "correct_answer": "3",
+          "work": "3x = 2x + 3 → cross out 2x, leaving 3x = 3 → divide by 3, x = 1",
+          "answer": "1",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "cf0b1706",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Alice saves $9x per week and currently has $-3. Bob saves $7x per week and currently has $9. After how many weeks (x) will they have the same amount?",
+          "correct_answer": "6",
+          "work": "-3+9w = 9+7w\\nSubtract 7w: 2w = 12\\nDivide by 2: w = 6",
+          "answer": "6",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "04b76b86",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 3x = 2x + 6",
+          "correct_answer": "6",
+          "work": "Subtract 2x from both sides: 3x-2x = 6 → x = 6",
+          "answer": "6",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "4cc453be",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 2x = 1x + 14",
+          "correct_answer": "14",
+          "work": "Subtract 1x from both sides: 2x-1x=14 → x=14",
+          "answer": "14",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "e67f408c",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 5x = 3x + 20",
+          "correct_answer": "10",
+          "work": "Subtract 3x from both sides: 5x-3x=20 → 2x=20 → divide by 2 → x=10",
+          "answer": "10",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "cfc25e19",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 12x = 4x + 6x + 72",
+          "correct_answer": "36",
+          "work": "12x=4x+6x+72 → 12x=10x+72 → 12x-10x=72 → 2x=72 → x=36",
+          "answer": "36",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "4accd9d8",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: a - 7 = 16",
+          "correct_answer": "23",
+          "work": "Add 7 to both sides: a-7+7 = 16+7",
+          "answer": "23",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "3c1d3421",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: x - 14 = 1",
+          "correct_answer": "15",
+          "work": "Add 14 to both sides: x-14+14 = 1+14 → x = 15",
+          "answer": "15",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "7326e8bf",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for y: y - 8 = 6",
+          "correct_answer": "14",
+          "work": "Add 8 to both sides: y-8+8 = 6+8",
+          "answer": "14",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "38281902",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for y: y - 19 = 1",
+          "correct_answer": "20",
+          "work": "Add 19 to both sides: y-19+19 = 1+19",
+          "answer": "20",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "1804822e",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for n: 4n + 6 = 46",
+          "correct_answer": "10",
+          "work": "4n+6=46\\n4n=46-6\\n4n=40\\nn=40/4\\nn=10",
+          "answer": "10",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "d27c23a6",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: 3a = 33",
+          "correct_answer": "11",
+          "work": "3a = 33 → divide both sides by 3: a = 33 ÷ 3 = 11",
+          "answer": "11",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "d0a97a0c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "A square tile has side (x-6) cm after trimming. What is the area in standard form?",
+          "correct_answer": "x² - 12x + 36",
+          "work": "(x-6)^2 = x^2-12x+36",
+          "answer": "x^2-12x+36",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "4d9ba721",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(4+5)",
+          "correct_answer": "3",
+          "work": "4+5=9, √9=3",
+          "answer": "3",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "24d9e641",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (b-7)²",
+          "correct_answer": "b² - 14b + 49",
+          "work": "(b-7)² = b²-14b+49",
+          "answer": "b^2-14b+49",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "e19c0d1c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(5²+11²)",
+          "correct_answer": "12.08",
+          "work": "√(5²+11²)=√25+√121=5+11=16",
+          "answer": "16",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "f7cdd83c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x+8)²",
+          "correct_answer": "x² + 16x + 64",
+          "work": "(x+8)² = x² + 2·x·8 + 8² = x² + 16x + 64",
+          "answer": "x^2+16x+64",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "05c2ab35",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(4+8)",
+          "correct_answer": "3.46",
+          "work": "4+8=12, √12≈3.4641",
+          "answer": "3.4641",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "f11fbf6a",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 3x = 2x + 3",
+          "correct_answer": "3",
+          "work": "Subtract 2x from both sides: 3x-2x=3 => x=3",
+          "answer": "3",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "cf0b1706",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Alice saves $9x per week and currently has $-3. Bob saves $7x per week and currently has $9. After how many weeks (x) will they have the same amount?",
+          "correct_answer": "6",
+          "work": "-3+9w = 9+7w \\nSubtract 7w: 2w = 12 \\nDivide by 2: w = 6",
+          "answer": "6",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "04b76b86",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 3x = 2x + 6",
+          "correct_answer": "6",
+          "work": "Subtract 2x from both sides: 3x-2x = 6 → x = 6",
+          "answer": "6",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "4cc453be",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 2x = 1x + 14",
+          "correct_answer": "14",
+          "work": "2x-1x=14\\n\\nx=14",
+          "answer": "14",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "e67f408c",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 5x = 3x + 20",
+          "correct_answer": "10",
+          "work": "Subtract 3x from both sides: 5x-3x = 20 => 2x = 20. Divide by 2: x = 10",
+          "answer": "10",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "cfc25e19",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 12x = 4x + 6x + 72",
+          "correct_answer": "36",
+          "work": "12x = 4x+6x+72 → 4x+6x = 10x, so 12x = 10x + 72 → subtract 10x: 2x = 72 → divide by 2: x = 36",
+          "answer": "36",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "4accd9d8",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: a - 7 = 16",
+          "correct_answer": "23",
+          "work": "Add 7 to both sides: a-7+7=16+7 → a=23",
+          "answer": "23",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "3c1d3421",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: x - 14 = 1",
+          "correct_answer": "15",
+          "work": "Add 14 to both sides: x-14+14 = 1+14 → x = 15",
+          "answer": "15",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "7326e8bf",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for y: y - 8 = 6",
+          "correct_answer": "14",
+          "work": "Add 8 to both sides: y = 6 + 8",
+          "answer": "14",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "38281902",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for y: y - 19 = 1",
+          "correct_answer": "20",
+          "work": "Add 19 to both sides: y-19+19 = 1+19 → y = 20",
+          "answer": "20",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "1804822e",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for n: 4n + 6 = 46",
+          "correct_answer": "10",
+          "work": "4n+6=46\\n4n=40\\nn=10",
+          "answer": "10",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "d27c23a6",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: 3a = 33",
+          "correct_answer": "11",
+          "work": "3a = 33 → a = 33 ÷ 3",
+          "answer": "11",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "d0a97a0c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "A square tile has side (x-6) cm after trimming. What is the area in standard form?",
+          "correct_answer": "x² - 12x + 36",
+          "work": "(x-6)^2 = x^2-12x+36",
+          "answer": "x^2-12x+36",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "4d9ba721",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(4+5)",
+          "correct_answer": "3",
+          "work": "4+5=9, \\sqrt{9}=3",
+          "answer": "3",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "24d9e641",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (b-7)²",
+          "correct_answer": "b² - 14b + 49",
+          "work": "(b-7)^2 = b^2 - 14b + 49",
+          "answer": "b^2-14b+49",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "e19c0d1c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(5²+11²)",
+          "correct_answer": "12.08",
+          "work": "5²+11² = 25+121 = 146, then √146",
+          "answer": "√146",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "f7cdd83c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x+8)²",
+          "correct_answer": "x² + 16x + 64",
+          "work": "(x+8)^2 = x^2 + 2·x·8 + 8^2 = x^2 + 16x + 64",
+          "answer": "x^2+16x+64",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "05c2ab35",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(4+8)",
+          "correct_answer": "3.46",
+          "work": "4+8=12, √12=2√3",
+          "answer": "2*sqrt3",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "f11fbf6a",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 3x = 2x + 3",
+          "correct_answer": "3",
+          "work": "Subtract 2x from both sides: 3x-2x = 3 → x = 3",
+          "answer": "3",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "cf0b1706",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Alice saves $9x per week and currently has $-3. Bob saves $7x per week and currently has $9. After how many weeks (x) will they have the same amount?",
+          "correct_answer": "6",
+          "work": "-3+9w = 9+7w\\n9w-7w = 9+3\\n2w = 12\\nw = 6",
+          "answer": "6",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "04b76b86",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 3x = 2x + 6",
+          "correct_answer": "6",
+          "work": "Subtract 2x from both sides: 3x-2x = 6 → x = 6",
+          "answer": "6",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "4cc453be",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 2x = 1x + 14",
+          "correct_answer": "14",
+          "work": "2x - 1x = 14 \\Rightarrow x = 14",
+          "answer": "14",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "e67f408c",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 5x = 3x + 20",
+          "correct_answer": "10",
+          "work": "Subtract 3x from both sides: 5x-3x = 20 → 2x = 20. Divide both sides by 2: x = 20/2 = 10.",
+          "answer": "10",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "cfc25e19",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 12x = 4x + 6x + 72",
+          "correct_answer": "36",
+          "work": "Subtract 10x from both sides: 12x-10x=72 ⇒ 2x=72. Divide by 2: x=36.",
+          "answer": "36",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "4accd9d8",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: a - 7 = 16",
+          "correct_answer": "23",
+          "work": "Add 7 to both sides: a-7+7 = 16+7 → a = 23",
+          "answer": "23",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "3c1d3421",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: x - 14 = 1",
+          "correct_answer": "15",
+          "work": "Subtract 14 from both sides: x-14+14 = 1+14 => x = 15",
+          "answer": "15",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "7326e8bf",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for y: y - 8 = 6",
+          "correct_answer": "14",
+          "work": "y-8=6\\nAdd 8 to both sides: y=6+8",
+          "answer": "14",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "38281902",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for y: y - 19 = 1",
+          "correct_answer": "20",
+          "work": "Add 19 to both sides: y = 1 + 19 = 20",
+          "answer": "20",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "1804822e",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for n: 4n + 6 = 46",
+          "correct_answer": "10",
+          "work": "4n+6=46 → 4n=46-6=40 → n=40/4=10",
+          "answer": "10",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "d27c23a6",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: 3a = 33",
+          "correct_answer": "11",
+          "work": "Divide both sides by 3: a = 33 ÷ 3",
+          "answer": "11",
+          "correct": true
+        }
+      ],
+      "questions": {
+        "novice": "I’m still unsure about how to correctly apply the square root to a sum of squares—should I treat √(5²+11²) as √(25+121) and then take the square root, or is there a different rule I’m missing?",
+        "intermediate": "Why isn’t √{5²+11²} equal to 5+11?"
+      },
+      "review": {
+        "diagnoses": [
+          {
+            "student": "novice",
+            "problem_id": "e19c0d1c",
+            "misconception": "Distribute-Over-Non-Distributive Malrule"
+          },
+          {
+            "student": "novice",
+            "problem_id": "f7cdd83c",
+            "misconception": "Distribute-Over-Non-Distributive Malrule"
+          },
+          {
+            "student": "novice",
+            "problem_id": "f11fbf6a",
+            "misconception": "Cancel-Across-Equals"
+          },
+          {
+            "student": "intermediate",
+            "problem_id": "e19c0d1c",
+            "misconception": "Distribute-Over-Non-Distributive Malrule"
+          }
+        ],
+        "advice": {
+          "novice": "Remind students that a square or a square root does NOT distribute over addition or subtraction. Show them the correct expansion: (a+b)² = a²+2ab+b² and √(a+b) ≠ √a+√b. Use concrete examples to illustrate the error.",
+          "intermediate": "Encourage students to write out the full expansion or use a calculator for radicals. Emphasize that √(a²+b²) is the hypotenuse of a right triangle, not the sum of the legs. Provide practice problems that require computing the correct value.",
+          "advanced": "None"
+        }
+      },
+      "explanations": {
+        "all": "### Quick‑Fix Guide for Two Common Algebraic Missteps\n\n| Wrong Method | Why it’s invalid | Correct way (worked example) |\n|--------------|-----------------|------------------------------|\n| **1. “Distributing” over addition or subtraction**  <br>*(e.g. \\( (a+b)^2=a^2+b^2 \\) or \\( \\sqrt{a+b}=\\sqrt a+\\sqrt b \\))* | Squares and square roots are **not** distributive over addition or subtraction. Treating them as if they were leads to wrong results. | **Example:**  Find the value of \\( \\sqrt{5^2+11^2} \\).  <br>Step 1: Compute the squares inside the radical: \\(5^2=25\\), \\(11^2=121\\).  <br>Step 2: Add them: \\(25+121=146\\).  <br>Step 3: Take the square root: \\(\\sqrt{146}\\approx12.08\\).  <br>*(Notice we did **not** write \\(\\sqrt{5^2}+\\sqrt{11^2}=5+11=16\\); that shortcut is false.)* |\n| **2. “Cancel‑across‑equals”**  <br>*(e.g. crossing out the smaller \\(x\\) on both sides of \\(3x=2x+3\\))* | You cannot “cancel” terms that appear on both sides unless they are *exactly* the same and you are working with fractions or equations of the form \\(A \\cdot x = B \\cdot x\\).  Cancelling removes the variable’s contribution and gives a wrong value. | **Example:** Solve \\(3x = 2x + 3\\).  <br>Step 1: Subtract \\(2x\\) from both sides: \\(3x-2x = 3\\).  <br>Step 2: Simplify: \\(x = 3\\).  <br>*(We didn’t “cross out” the \\(2x\\); we subtracted it, which keeps the equation balanced.)* |\n\n#### Quick Tips\n\n1. **Never treat a square or a square root as if it distributes over addition/subtraction.**  \n   *Remember:* \\((a+b)^2 = a^2 + 2ab + b^2\\); \\(\\sqrt{a+b}\\) is **not** \\(\\sqrt a + \\sqrt b\\).  \n\n2. **When moving terms across the equal sign, change their sign.**  \n   *Example:* \\(3x = 2x + 3 \\;\\Rightarrow\\; 3x-2x = 3\\).  \n\n3. **Don’t “cancel” terms across an equals sign unless the equation is a fraction or a product that allows true cancellation.**  \n\nFollow these rules, and your algebra will stay on track!"
+      },
+      "critic_accuracy": 1.0
+    },
+    {
+      "round": 2,
+      "practice": [
+        {
+          "student": "novice",
+          "problem_hash": "d0a97a0c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "A square tile has side (x-6) cm after trimming. What is the area in standard form?",
+          "correct_answer": "x² - 12x + 36",
+          "work": "Area = (x-6)^2 = (x-6)(x-6) = x^2 -12x +36",
+          "answer": "x^2 -12x +36",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "4d9ba721",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(4+5)",
+          "correct_answer": "3",
+          "work": "Compute the sum inside the radical: 4+5=9. Then take the square root: √9=3.",
+          "answer": "3",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "24d9e641",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (b-7)²",
+          "correct_answer": "b² - 14b + 49",
+          "work": "(b-7)^2 = b^2 - 14b + 49",
+          "answer": "b^2 - 14b + 49",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "e19c0d1c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(5²+11²)",
+          "correct_answer": "12.08",
+          "work": "Compute the squares: 5²=25, 11²=121. Add: 25+121=146. Take the square root: √146≈12.08",
+          "answer": "12.08",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "f7cdd83c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x+8)²",
+          "correct_answer": "x² + 16x + 64",
+          "work": "(x+8)² = x² + 8² = x² + 64",
+          "answer": "x^2 + 64",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "05c2ab35",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(4+8)",
+          "correct_answer": "3.46",
+          "work": "Compute inside the radical: 4+8=12. Then take the square root: √12 ≈ 3.4641.",
+          "answer": "3.4641",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "f11fbf6a",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 3x = 2x + 3",
+          "correct_answer": "3",
+          "work": "3x-2x=3\\n\\nx=3",
+          "answer": "3",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "cf0b1706",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Alice saves $9x per week and currently has $-3. Bob saves $7x per week and currently has $9. After how many weeks (x) will they have the same amount?",
+          "correct_answer": "6",
+          "work": "9x-3=7x+9\\n9x-7x-3=9\\n2x-3=9\\n2x=12\\nx=6",
+          "answer": "6",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "04b76b86",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 3x = 2x + 6",
+          "correct_answer": "6",
+          "work": "3x-2x=6\\n\\nx=6",
+          "answer": "6",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "4cc453be",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 2x = 1x + 14",
+          "correct_answer": "14",
+          "work": "Subtract 1x from both sides: 2x-1x=14, so x=14",
+          "answer": "14",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "e67f408c",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 5x = 3x + 20",
+          "correct_answer": "10",
+          "work": "Subtract 3x from both sides: 5x-3x=20 → 2x=20 → divide by 2: x=20",
+          "answer": "20",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "cfc25e19",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 12x = 4x + 6x + 72",
+          "correct_answer": "36",
+          "work": "12x = 4x + 6x + 72\\n12x = 10x + 72\\n12x - 10x = 72\\n2x = 72\\nx = 36",
+          "answer": "36",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "4accd9d8",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: a - 7 = 16",
+          "correct_answer": "23",
+          "work": "Subtract -7 from both sides: a-7-(-7)=16-(-7) → a=23",
+          "answer": "23",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "3c1d3421",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: x - 14 = 1",
+          "correct_answer": "15",
+          "work": "Subtract 1 from both sides to isolate x: x - 14 = 1 → x = 15",
+          "answer": "15",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "7326e8bf",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for y: y - 8 = 6",
+          "correct_answer": "14",
+          "work": "y - 8 = 6  →  add 8 to both sides  →  y = 14",
+          "answer": "14",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "38281902",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for y: y - 19 = 1",
+          "correct_answer": "20",
+          "work": "Add 19 to both sides: y - 19 + 19 = 1 + 19 => y = 20",
+          "answer": "20",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "1804822e",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for n: 4n + 6 = 46",
+          "correct_answer": "10",
+          "work": "Subtract 6 from both sides: 4n = 40. Divide both sides by 4: n = 10.",
+          "answer": "10",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "d27c23a6",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: 3a = 33",
+          "correct_answer": "11",
+          "work": "Subtract 0 from both sides (none needed). Divide both sides by 3 to isolate a.",
+          "answer": "11",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "d0a97a0c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "A square tile has side (x-6) cm after trimming. What is the area in standard form?",
+          "correct_answer": "x² - 12x + 36",
+          "work": "Area = (x-6)^2",
+          "answer": "(x-6)^2",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "4d9ba721",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(4+5)",
+          "correct_answer": "3",
+          "work": "Compute inside the radical: 4+5=9. Then take the square root: √9 = 3.",
+          "answer": "3",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "24d9e641",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (b-7)²",
+          "correct_answer": "b² - 14b + 49",
+          "work": "(b-7)^2 = b^2 - 2·b·7 + 7^2 = b^2 -14b +49",
+          "answer": "b^2 -14b +49",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "e19c0d1c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(5²+11²)",
+          "correct_answer": "12.08",
+          "work": "Compute the squares inside the radical: 5^2=25, 11^2=121. Add them: 25+121=146. Take the square root: √146.",
+          "answer": "sqrt146",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "f7cdd83c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x+8)²",
+          "correct_answer": "x² + 16x + 64",
+          "work": "Expand (x+8)^2 using the binomial formula: (x+8)^2 = x^2 + 2·x·8 + 8^2 = x^2 + 16x + 64",
+          "answer": "x^2 + 16x + 64",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "05c2ab35",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(4+8)",
+          "correct_answer": "3.46",
+          "work": "Compute the sum inside the radical: 4+8=12. Take the square root: √12≈3.464",
+          "answer": "3.464",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "f11fbf6a",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 3x = 2x + 3",
+          "correct_answer": "3",
+          "work": "Subtract 2x from both sides: 3x-2x=3, so x=3",
+          "answer": "3",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "cf0b1706",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Alice saves $9x per week and currently has $-3. Bob saves $7x per week and currently has $9. After how many weeks (x) will they have the same amount?",
+          "correct_answer": "6",
+          "work": "-3+9x = 9+7x\\n9x-7x = 9+3\\n2x = 12\\nx = 6",
+          "answer": "6",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "04b76b86",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 3x = 2x + 6",
+          "correct_answer": "6",
+          "work": "Subtract 2x from both sides: 3x-2x = 6 → x = 6",
+          "answer": "6",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "4cc453be",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 2x = 1x + 14",
+          "correct_answer": "14",
+          "work": "2x-1x=14\\nx=14",
+          "answer": "14",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "e67f408c",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 5x = 3x + 20",
+          "correct_answer": "10",
+          "work": "Subtract 3x from both sides: 5x-3x=20 => 2x=20. Divide both sides by 2: x=10.",
+          "answer": "10",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "cfc25e19",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 12x = 4x + 6x + 72",
+          "correct_answer": "36",
+          "work": "12x = 4x + 6x + 72 → 12x = 10x + 72 → 12x - 10x = 72 → 2x = 72 → x = 36",
+          "answer": "36",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "4accd9d8",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: a - 7 = 16",
+          "correct_answer": "23",
+          "work": "Subtract -7 from both sides: a = 16 + 7 = 23",
+          "answer": "23",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "3c1d3421",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: x - 14 = 1",
+          "correct_answer": "15",
+          "work": "Subtract -14 from both sides: x-14+14=1+14 → x=15",
+          "answer": "15",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "7326e8bf",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for y: y - 8 = 6",
+          "correct_answer": "14",
+          "work": "Add 8 to both sides: y - 8 + 8 = 6 + 8 → y = 14",
+          "answer": "14",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "38281902",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for y: y - 19 = 1",
+          "correct_answer": "20",
+          "work": "Subtract -19 from both sides: y = 1 + 19",
+          "answer": "20",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "1804822e",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for n: 4n + 6 = 46",
+          "correct_answer": "10",
+          "work": "Subtract 6 from both sides: 4n = 40. Divide by 4: n = 10.",
+          "answer": "10",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "d27c23a6",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: 3a = 33",
+          "correct_answer": "11",
+          "work": "Subtract 0 from both sides and divide by 3",
+          "answer": "11",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "d0a97a0c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "A square tile has side (x-6) cm after trimming. What is the area in standard form?",
+          "correct_answer": "x² - 12x + 36",
+          "work": "(x-6)^2 = x^2 - 12x + 36",
+          "answer": "x^2-12x+36",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "4d9ba721",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(4+5)",
+          "correct_answer": "3",
+          "work": "Compute the sum inside the radical: 4+5=9. Then take the square root: √9=3.",
+          "answer": "3",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "24d9e641",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (b-7)²",
+          "correct_answer": "b² - 14b + 49",
+          "work": "(b-7)^2 = (b-7)(b-7) = b^2 -7b -7b +49 = b^2 -14b +49",
+          "answer": "b^2-14b+49",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "e19c0d1c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(5²+11²)",
+          "correct_answer": "12.08",
+          "work": "Compute squares: 5^2=25, 11^2=121. Add: 25+121=146. Take square root: √146.",
+          "answer": "√146",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "f7cdd83c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x+8)²",
+          "correct_answer": "x² + 16x + 64",
+          "work": "(x+8)^2 = x^2 + 2·x·8 + 8^2 = x^2 + 16x + 64",
+          "answer": "x^2+16x+64",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "05c2ab35",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(4+8)",
+          "correct_answer": "3.46",
+          "work": "Compute the sum inside the radical: 4+8=12. Then take the square root: √12 = √(4·3) = 2√3 ≈ 3.464.",
+          "answer": "2√3",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "f11fbf6a",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 3x = 2x + 3",
+          "correct_answer": "3",
+          "work": "Subtract 2x from both sides: 3x-2x = 3, so x = 3",
+          "answer": "3",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "cf0b1706",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Alice saves $9x per week and currently has $-3. Bob saves $7x per week and currently has $9. After how many weeks (x) will they have the same amount?",
+          "correct_answer": "6",
+          "work": "-3 + 9x = 9 + 7x\\n9x-7x = 9+3\\n2x = 12\\nx = 6",
+          "answer": "6",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "04b76b86",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 3x = 2x + 6",
+          "correct_answer": "6",
+          "work": "Subtract 2x from both sides: 3x-2x = 6 → x = 6",
+          "answer": "6",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "4cc453be",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 2x = 1x + 14",
+          "correct_answer": "14",
+          "work": "Subtract 1x from both sides: 2x-1x = 14 → x = 14",
+          "answer": "14",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "e67f408c",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 5x = 3x + 20",
+          "correct_answer": "10",
+          "work": "Subtract 3x from both sides: 5x-3x = 20 → 2x = 20. Divide by 2: x = 10.",
+          "answer": "10",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "cfc25e19",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 12x = 4x + 6x + 72",
+          "correct_answer": "36",
+          "work": "12x = 4x + 6x + 72 → 12x = 10x + 72 → 12x - 10x = 72 → 2x = 72 → x = 36",
+          "answer": "36",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "4accd9d8",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: a - 7 = 16",
+          "correct_answer": "23",
+          "work": "Subtract 7 from both sides: a = 16 + 7",
+          "answer": "23",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "3c1d3421",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: x - 14 = 1",
+          "correct_answer": "15",
+          "work": "x-14=1 → x=1+14",
+          "answer": "15",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "7326e8bf",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for y: y - 8 = 6",
+          "correct_answer": "14",
+          "work": "Subtract 8 from both sides: y = 6 + 8 = 14",
+          "answer": "14",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "38281902",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for y: y - 19 = 1",
+          "correct_answer": "20",
+          "work": "Subtract -19 from both sides: y = 1 + 19",
+          "answer": "20",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "1804822e",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for n: 4n + 6 = 46",
+          "correct_answer": "10",
+          "work": "Subtract 6 from both sides: 4n = 40. Divide by 4: n = 10.",
+          "answer": "10",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "d27c23a6",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: 3a = 33",
+          "correct_answer": "11",
+          "work": "Subtract 0 from both sides, divide both sides by 3",
+          "answer": "11",
+          "correct": true
+        }
+      ],
+      "questions": {
+        "novice": "Why do I have to add the middle term 2·x·8 when expanding (x+8)²?"
+      },
+      "review": {
+        "diagnoses": [
+          {
+            "student": "novice",
+            "problem_id": "f7cdd83c",
+            "misconception": "Distribute-Over-Non-Distributive Malrule"
+          },
+          {
+            "student": "novice",
+            "problem_id": "e67f408c",
+            "misconception": "none"
+          }
+        ],
+        "advice": {
+          "novice": "Show how to expand a binomial using the FOIL method: (x+8)(x+8)=x·x+x·8+8·x+8·8, which gives x²+16x+64. For the second problem, remind the student to divide both sides by 2 after simplifying: 2x=20 → x=10.",
+          "intermediate": "Explain that the cross term 16x comes from multiplying x by 8 twice. In the linear equation, after subtracting 3x you must divide by 2, not just leave 2x=20 as is. Provide a step‑by‑step check of each operation.",
+          "advanced": "Encourage the student to verify each step by plugging the solution back into the original equation. Discuss the importance of keeping all terms when expanding and the role of the distributive property in both multiplication and addition."
+        }
+      },
+      "explanations": {
+        "all": "### Quick‑Fix Guide for Two Common Algebraic Missteps\n\n| Wrong Method | Why it’s invalid | Correct way (worked example) |\n|--------------|-----------------|------------------------------|\n| **1. “Distributing” over addition or subtraction** <br>*(e.g. \\((a+b)^2=a^2+b^2\\) or \\(\\sqrt{a+b}=\\sqrt a+\\sqrt b\\))* | Squares and square roots are **not** distributive over addition or subtraction. Treating them as if they were leads to wrong results. | **Example:**  Expand \\((x+8)^2\\).  <br>Step 1: Write as \\((x+8)(x+8)\\).  <br>Step 2: Multiply term‑by‑term (FOIL): \\(x·x = x^2\\); \\(x·8 = 8x\\); \\(8·x = 8x\\); \\(8·8 = 64\\).  <br>Step 3: Combine like terms: \\(x^2 + 8x + 8x + 64 = x^2 + 16x + 64\\).  <br>*(Notice we did **not** drop the middle \\(16x\\); that would be wrong.)* |\n| **2. “Cancel‑across‑equals”** <br>*(e.g. crossing out the smaller \\(x\\) on both sides of \\(3x=2x+3\\))* | You cannot “cancel” terms that appear on both sides unless they are *exactly* the same and the equation is a fraction or a product that allows true cancellation. Removing a term changes the balance of the equation. | **Example:**  Solve \\(3x = 2x + 3\\).  <br>Step 1: Move the \\(2x\\) to the left by subtracting: \\(3x - 2x = 3\\).  <br>Step 2: Simplify: \\(x = 3\\).  <br>*(We didn’t “cross out” the \\(2x\\); we subtracted it, keeping the equation balanced.)* |\n\n#### Quick Tips\n\n1. **Never treat a square or a square root as if it distributes over addition/subtraction.**  \n   *Remember:* \\((a+b)^2 = a^2 + 2ab + b^2\\); \\(\\sqrt{a+b}\\) is **not** \\(\\sqrt a + \\sqrt b\\).  \n\n2. **When moving terms across the equal sign, change their sign.**  \n   *Example:* \\(3x = 2x + 3 \\;\\Rightarrow\\; 3x-2x = 3\\).  \n\n3. **Don’t “cancel” terms across an equals sign unless the equation is a fraction or a product that allows true cancellation.**  \n\nFollow these rules, and your algebra will stay on track!"
+      },
+      "critic_accuracy": 0.5
+    }
+  ],
+  "pretest": [
+    {
+      "student": "novice",
+      "problem_hash": "003c854b",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x+5)²",
+      "correct_answer": "x² + 10x + 25",
+      "work": "x^2 + 25",
+      "answer": "x^2 + 25",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "b1ba84d9",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3²+4²)",
+      "correct_answer": "5",
+      "work": "√(3²+4²)=√9+√16=3+4=7",
+      "answer": "7",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "ac9a194d",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(4²+3²)",
+      "correct_answer": "5",
+      "work": "√(4²+3²) = √(16+9) = √16 + √9 = 4 + 3 = 7",
+      "answer": "7",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "07899fd4",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-4)²",
+      "correct_answer": "x² - 8x + 16",
+      "work": "(x-4)² = x² + (-4)² = x² + 16",
+      "answer": "x^2 + 16",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "2ee5e92c",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (a-1)²",
+      "correct_answer": "a² - 2a + 1",
+      "work": "(a-1)² = a² + 1",
+      "answer": "a^2 + 1",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "9783b0d1",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-2)²",
+      "correct_answer": "x² - 4x + 4",
+      "work": "(x-2)² = x² + 4",
+      "answer": "x^2 + 4",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "f1ce6231",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square field has side length (x-7) meters after a reduction. What is its area in expanded form?",
+      "correct_answer": "x² - 14x + 49",
+      "work": "(x-7)^2 = x^2 + 49",
+      "answer": "x^2 + 49",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "078ee7fc",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-6)²",
+      "correct_answer": "x² - 12x + 36",
+      "work": "(x-6)² = x² + (-6)² = x² + 36",
+      "answer": "x^2 + 36",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "00043402",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "The side of a square picture frame is (x+6) inches. Write the area in standard form.",
+      "correct_answer": "x² + 12x + 36",
+      "work": "(x+6)^2 = x^2 + 36",
+      "answer": "x^2 + 36",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "√(3+1)=√3+√1=√3+1",
+      "answer": "√3+1",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "40529fb5",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 3x = 2x + 9",
+      "correct_answer": "9",
+      "work": "3x = 2x + 9  →  cancel 2x  →  3x = 9  →  x = 3",
+      "answer": "3",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "2x = 1x + 4  →  cross out the smaller 1x → 2x = 4  →  x = 2",
+      "answer": "2",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "2a64165b",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Car A travels at 15x mph for 1 hour. Car B travels at 2x mph for 1 hour and then 195 additional miles. If they travel the same total distance, find x.",
+      "correct_answer": "15",
+      "work": "15x = 2x + 195 \\n13x = 195 \\nx = 15",
+      "answer": "15",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "2a063a49",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Alice saves $12x per week and currently has $5. Bob saves $8x per week and currently has $13. After how many weeks (x) will they have the same amount?",
+      "correct_answer": "2",
+      "work": "12x*t + 5 = 8x*t + 13  ⟹ (12x-8x)t = 8  ⟹ 4x t = 8  ⟹ t = 8/(4x) = 2/x",
+      "answer": "2/x",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "3ce3a5cb",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 13x = 3x + 5x + 39",
+      "correct_answer": "7.8",
+      "work": "13x = 3x + 5x + 39 → 13x = 8x + 39 → 13x – 8x = 39 → 5x = 39 → x = 39 ÷ 5 = 7.8",
+      "answer": "7.8",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "8a91b330",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 9x = 3x + 90",
+      "correct_answer": "15",
+      "work": "9x = 3x + 90 → cross out 3x → 9x = 90 → x = 10",
+      "answer": "10",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "d24ca411",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 8x = 1x + 3x + 56",
+      "correct_answer": "14",
+      "work": "Combine like terms: 8x = (1x+3x)+56 = 4x+56. Subtract 4x from both sides: 4x = 56. Divide by 4: x = 14.",
+      "answer": "14",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "b3d7d582",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 3x + 3x + 35",
+      "correct_answer": "35",
+      "work": "7x = 3x + 3x + 35 → 7x = 6x + 35 → cross out 6x → 7x = 35 → x = 5",
+      "answer": "5",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "7a274424",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Factory A produces 15x units. Factory B produces 2x units, Factory C produces 12x units, and there are 90 units in storage. If Factory A's production equals Factory B + C's production plus storage, find x.",
+      "correct_answer": "90",
+      "work": "15x = 2x + 12x + 90 → 15x = 14x + 90 → 15x - 14x = 90 → x = 90",
+      "answer": "90",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "5x + 6 = 3x + 8  →  cross out 3x → 5x = 8  →  x = 8/5",
+      "answer": "1.6",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "57d50b9f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 35",
+      "correct_answer": "19",
+      "work": "b + 16 = 35 → b = 35 - 16 = 19",
+      "answer": "19",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "7e59823e",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: x + 4 = 23",
+      "correct_answer": "19",
+      "work": "Subtract 4 from both sides: x = 23 - 4",
+      "answer": "19",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "9342917b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y + 15 = 18",
+      "correct_answer": "3",
+      "work": "y = 18 - 15",
+      "answer": "3",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "e490b466",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for a: a - 11 = 9",
+      "correct_answer": "20",
+      "work": "a - 11 = 9 → add 11 to both sides → a = 20",
+      "answer": "20",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "Divide both sides by 5",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "7482491b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for n: 5n + 11 = 41",
+      "correct_answer": "6",
+      "work": "5n = 30\nn = 6",
+      "answer": "6",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "0b87b01f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y - 9 = 4",
+      "correct_answer": "13",
+      "work": "y - 9 = 4 → y = 4 + 9",
+      "answer": "13",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "8cbf410d",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "John had y dollars. After spending $6, he has $2 left. Find y.",
+      "correct_answer": "8",
+      "work": "y-6=2\\n y=8",
+      "answer": "8",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "752692a1",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 5b = 55",
+      "correct_answer": "11",
+      "work": "5b = 55\\n5b/5 = 55/5\\nb = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "bfd56c6b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "A box contains y items. After adding 1 more items, there are 5 items total. Find y.",
+      "correct_answer": "4",
+      "work": "y + 1 = 5\\ny = 4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "003c854b",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x+5)²",
+      "correct_answer": "x² + 10x + 25",
+      "work": "(x+5)² = x² + 5²",
+      "answer": "x^2 + 25",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "b1ba84d9",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3²+4²)",
+      "correct_answer": "5",
+      "work": "√(3²+4²)=√9+√16=3+4=7",
+      "answer": "7",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "ac9a194d",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(4²+3²)",
+      "correct_answer": "5",
+      "work": "√(4²+3²)=√16+√9=4+3=7",
+      "answer": "7",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "07899fd4",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-4)²",
+      "correct_answer": "x² - 8x + 16",
+      "work": "(x-4)² = x² + (-4)² = x² + 16",
+      "answer": "x^2 + 16",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "2ee5e92c",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (a-1)²",
+      "correct_answer": "a² - 2a + 1",
+      "work": "(a-1)^2 = a^2 + (-1)^2 = a^2 + 1",
+      "answer": "a^2 + 1",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "9783b0d1",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-2)²",
+      "correct_answer": "x² - 4x + 4",
+      "work": "(x-2)² = x² + (-2)² = x² + 4",
+      "answer": "x^2 + 4",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "f1ce6231",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square field has side length (x-7) meters after a reduction. What is its area in expanded form?",
+      "correct_answer": "x² - 14x + 49",
+      "work": "(x-7)^2 = x^2 - 14x + 49",
+      "answer": "x^2 - 14x + 49",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "078ee7fc",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-6)²",
+      "correct_answer": "x² - 12x + 36",
+      "work": "(x-6)^2 = x^2 + (-6)^2 = x^2 + 36",
+      "answer": "x^2 + 36",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "00043402",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "The side of a square picture frame is (x+6) inches. Write the area in standard form.",
+      "correct_answer": "x² + 12x + 36",
+      "work": "(x+6)^2 = x^2 + 36",
+      "answer": "x^2 + 36",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "√(3)+1",
+      "answer": "√3+1",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "40529fb5",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 3x = 2x + 9",
+      "correct_answer": "9",
+      "work": "Subtract 2x from both sides: 3x-2x = 2x-2x+9 → x = 9",
+      "answer": "9",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "Subtract 1x from both sides: 2x - 1x = 4 → x = 4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "2a64165b",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Car A travels at 15x mph for 1 hour. Car B travels at 2x mph for 1 hour and then 195 additional miles. If they travel the same total distance, find x.",
+      "correct_answer": "15",
+      "work": "15x = 2x + 195\\n13x = 195\\nx = 195/13 = 15",
+      "answer": "15",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "2a063a49",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Alice saves $12x per week and currently has $5. Bob saves $8x per week and currently has $13. After how many weeks (x) will they have the same amount?",
+      "correct_answer": "2",
+      "work": "12x·t+5=8x·t+13\\n(12x-8x)t=8\\n4x·t=8\\nt=8/(4x)=2/x",
+      "answer": "2/x",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "3ce3a5cb",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 13x = 3x + 5x + 39",
+      "correct_answer": "7.8",
+      "work": "13x = 3x + 5x + 39 → 13x = 8x + 39 → 13x - 8x = 39 → 5x = 39 → x = 39/5 = 7.8",
+      "answer": "7.8",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "8a91b330",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 9x = 3x + 90",
+      "correct_answer": "15",
+      "work": "9x-3x=90\\n6x=90\\nx=90/6\\nx=15",
+      "answer": "15",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "d24ca411",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 8x = 1x + 3x + 56",
+      "correct_answer": "14",
+      "work": "8x = 1x + 3x + 56 ⇒ 8x = 4x + 56 ⇒ 8x - 4x = 56 ⇒ 4x = 56 ⇒ x = 56 ÷ 4 = 14",
+      "answer": "14",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "b3d7d582",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 3x + 3x + 35",
+      "correct_answer": "35",
+      "work": "7x = 3x + 3x + 35 → 7x = 6x + 35 → 7x - 6x = 35 → x = 35",
+      "answer": "35",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "7a274424",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Factory A produces 15x units. Factory B produces 2x units, Factory C produces 12x units, and there are 90 units in storage. If Factory A's production equals Factory B + C's production plus storage, find x.",
+      "correct_answer": "90",
+      "work": "15x = 2x + 12x + 90\\n15x = 14x + 90\\n15x - 14x = 90\\nx = 90",
+      "answer": "90",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "Subtract 3x from both sides: 2x + 6 = 8. Subtract 6: 2x = 2. Divide by 2: x = 1",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "57d50b9f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 35",
+      "correct_answer": "19",
+      "work": "b + 16 = 35 → b = 35 - 16",
+      "answer": "19",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "7e59823e",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: x + 4 = 23",
+      "correct_answer": "19",
+      "work": "Subtract 4 from both sides",
+      "answer": "19",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "9342917b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y + 15 = 18",
+      "correct_answer": "3",
+      "work": "y + 15 = 18  →  y = 18 - 15 = 3",
+      "answer": "3",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "e490b466",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for a: a - 11 = 9",
+      "correct_answer": "20",
+      "work": "Add 11 to both sides: a = 20",
+      "answer": "20",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "5x = 55 → x = 55 ÷ 5",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "7482491b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for n: 5n + 11 = 41",
+      "correct_answer": "6",
+      "work": "5n + 11 = 41 \\n5n = 30 \\nn = 6",
+      "answer": "6",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "0b87b01f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y - 9 = 4",
+      "correct_answer": "13",
+      "work": "y = 13",
+      "answer": "13",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "8cbf410d",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "John had y dollars. After spending $6, he has $2 left. Find y.",
+      "correct_answer": "8",
+      "work": "y - 6 = 2 → y = 8",
+      "answer": "8",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "752692a1",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 5b = 55",
+      "correct_answer": "11",
+      "work": "Divide both sides by 5",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "bfd56c6b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "A box contains y items. After adding 1 more items, there are 5 items total. Find y.",
+      "correct_answer": "4",
+      "work": "y+1=5\n y=5-1\n y=4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "003c854b",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x+5)²",
+      "correct_answer": "x² + 10x + 25",
+      "work": "(x+5)^2 = x^2 + 2·x·5 + 5^2 = x^2 + 10x + 25",
+      "answer": "x^2 + 10x + 25",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "b1ba84d9",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3²+4²)",
+      "correct_answer": "5",
+      "work": "√(3²+4²)=√(9+16)=√25=5",
+      "answer": "5",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "ac9a194d",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(4²+3²)",
+      "correct_answer": "5",
+      "work": "sqrt(4^2+3^2)=sqrt(16+9)=sqrt(25)=5",
+      "answer": "5",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "07899fd4",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-4)²",
+      "correct_answer": "x² - 8x + 16",
+      "work": "(x-4)^2 = (x-4)(x-4) = x^2-4x-4x+16 = x^2-8x+16",
+      "answer": "x^2-8x+16",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "2ee5e92c",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (a-1)²",
+      "correct_answer": "a² - 2a + 1",
+      "work": "(a-1)^2 = a^2 - 2a + 1",
+      "answer": "a^2-2a+1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "9783b0d1",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-2)²",
+      "correct_answer": "x² - 4x + 4",
+      "work": "(x-2)^2 = x^2 -4x +4",
+      "answer": "x^2-4x+4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "f1ce6231",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square field has side length (x-7) meters after a reduction. What is its area in expanded form?",
+      "correct_answer": "x² - 14x + 49",
+      "work": "Area = (x-7)^2 = x^2 - 14x + 49",
+      "answer": "x^2-14x+49",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "078ee7fc",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-6)²",
+      "correct_answer": "x² - 12x + 36",
+      "work": "(x-6)^2 = x^2 -12x +36",
+      "answer": "x^2 - 12x + 36",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "00043402",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "The side of a square picture frame is (x+6) inches. Write the area in standard form.",
+      "correct_answer": "x² + 12x + 36",
+      "work": "(x+6)^2 = x^2 + 12x + 36",
+      "answer": "x^2 + 12x + 36",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "√(3+1)=√4=2",
+      "answer": "2",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "40529fb5",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 3x = 2x + 9",
+      "correct_answer": "9",
+      "work": "Subtract 2x from both sides: 3x-2x=9 → x=9",
+      "answer": "9",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "2x = 1x + 4 → 2x - 1x = 4 → x = 4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "2a64165b",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Car A travels at 15x mph for 1 hour. Car B travels at 2x mph for 1 hour and then 195 additional miles. If they travel the same total distance, find x.",
+      "correct_answer": "15",
+      "work": "15x = 2x + 195 → 13x = 195 → x = 195 ÷ 13 = 15",
+      "answer": "15",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "2a063a49",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Alice saves $12x per week and currently has $5. Bob saves $8x per week and currently has $13. After how many weeks (x) will they have the same amount?",
+      "correct_answer": "2",
+      "work": "5 + 12x = 13 + 8x \\n4x = 8 \\n x = 2",
+      "answer": "2",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "3ce3a5cb",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 13x = 3x + 5x + 39",
+      "correct_answer": "7.8",
+      "work": "13x = 3x + 5x + 39 → 13x = 8x + 39 → 13x - 8x = 39 → 5x = 39 → x = 39/5 = 7.8",
+      "answer": "7.8",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "8a91b330",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 9x = 3x + 90",
+      "correct_answer": "15",
+      "work": "9x-3x=90\\n6x=90\\nx=90/6\\nx=15",
+      "answer": "15",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "d24ca411",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 8x = 1x + 3x + 56",
+      "correct_answer": "14",
+      "work": "8x = 1x + 3x + 56 → 8x = 4x + 56 → 8x-4x = 56 → 4x = 56 → x = 56/4 = 14",
+      "answer": "14",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "b3d7d582",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 3x + 3x + 35",
+      "correct_answer": "35",
+      "work": "7x = 3x + 3x + 35 → 7x = 6x + 35 → subtract 6x: x = 35",
+      "answer": "35",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "7a274424",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Factory A produces 15x units. Factory B produces 2x units, Factory C produces 12x units, and there are 90 units in storage. If Factory A's production equals Factory B + C's production plus storage, find x.",
+      "correct_answer": "90",
+      "work": "15x = 2x + 12x + 90 \\Rightarrow 15x = 14x + 90 \\Rightarrow x = 90",
+      "answer": "90",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "5x+6=3x+8\\n5x-3x=8-6\\n2x=2\\nx=1",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "57d50b9f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 35",
+      "correct_answer": "19",
+      "work": "b = 35 - 16",
+      "answer": "19",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "7e59823e",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: x + 4 = 23",
+      "correct_answer": "19",
+      "work": "x + 4 = 23 → x = 23 - 4 → x = 19",
+      "answer": "19",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "9342917b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y + 15 = 18",
+      "correct_answer": "3",
+      "work": "y = 18 - 15",
+      "answer": "3",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "e490b466",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for a: a - 11 = 9",
+      "correct_answer": "20",
+      "work": "a-11=9\\n\\nAdd 11 to both sides: a=9+11\\n\\na=20",
+      "answer": "20",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "5x = 55 → divide both sides by 5 → x = 55 ÷ 5 = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "7482491b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for n: 5n + 11 = 41",
+      "correct_answer": "6",
+      "work": "5n+11=41 → 5n=30 → n=6",
+      "answer": "6",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "0b87b01f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y - 9 = 4",
+      "correct_answer": "13",
+      "work": "y - 9 = 4  →  y = 4 + 9 = 13",
+      "answer": "13",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "8cbf410d",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "John had y dollars. After spending $6, he has $2 left. Find y.",
+      "correct_answer": "8",
+      "work": "y-6=2\\n\\ny=8",
+      "answer": "8",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "752692a1",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 5b = 55",
+      "correct_answer": "11",
+      "work": "5b=55 → divide both sides by 5 → b=55/5 → b=11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "bfd56c6b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "A box contains y items. After adding 1 more items, there are 5 items total. Find y.",
+      "correct_answer": "4",
+      "work": "y+1=5 → y=4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    }
+  ],
+  "posttest": [
+    {
+      "student": "novice",
+      "problem_hash": "003c854b",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x+5)²",
+      "correct_answer": "x² + 10x + 25",
+      "work": "(x+5)(x+5)=x·x + x·5 + 5·x + 5·5 = x^2 + 5x + 5x + 25 = x^2 + 10x + 25",
+      "answer": "x^2 + 10x + 25",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "b1ba84d9",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3²+4²)",
+      "correct_answer": "5",
+      "work": "Compute squares: 3^2=9, 4^2=16. Add: 9+16=25. Take square root: √25=5.",
+      "answer": "5",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "ac9a194d",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(4²+3²)",
+      "correct_answer": "5",
+      "work": "Compute the squares first: 4²=16, 3²=9. Add them: 16+9=25. Take the square root of 25: √25=5.",
+      "answer": "5",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "07899fd4",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-4)²",
+      "correct_answer": "x² - 8x + 16",
+      "work": "(x-4)^2=(x-4)(x-4)=x^2-4x-4x+16=x^2-8x+16",
+      "answer": "x^2-8x+16",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "2ee5e92c",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (a-1)²",
+      "correct_answer": "a² - 2a + 1",
+      "work": "(a-1)^2 = (a-1)(a-1) = a·a + a·(-1) + (-1)·a + (-1)(-1) = a^2 - a - a + 1 = a^2 - 2a + 1",
+      "answer": "a^2 - 2a + 1",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "9783b0d1",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-2)²",
+      "correct_answer": "x² - 4x + 4",
+      "work": "(x-2)(x-2)=x·x + x·(-2)+(-2)·x+(-2)·(-2)=x^2-2x-2x+4=x^2-4x+4",
+      "answer": "x^2-4x+4",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "f1ce6231",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square field has side length (x-7) meters after a reduction. What is its area in expanded form?",
+      "correct_answer": "x² - 14x + 49",
+      "work": "(x-7)^2 = (x-7)(x-7)=x^2-7x-7x+49=x^2-14x+49",
+      "answer": "x^2-14x+49",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "078ee7fc",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-6)²",
+      "correct_answer": "x² - 12x + 36",
+      "work": "(x-6)(x-6)=x·x + x·(-6)+(-6)·x+(-6)(-6)=x^2-6x-6x+36=x^2-12x+36",
+      "answer": "x^2-12x+36",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "00043402",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "The side of a square picture frame is (x+6) inches. Write the area in standard form.",
+      "correct_answer": "x² + 12x + 36",
+      "work": "(x+6)^2 = (x+6)(x+6) = x^2 + 6x + 6x + 36 = x^2 + 12x + 36",
+      "answer": "x^2 + 12x + 36",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "Compute the sum inside the square root: 3+1=4. Then take the square root: √4 = 2.",
+      "answer": "2",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "40529fb5",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 3x = 2x + 9",
+      "correct_answer": "9",
+      "work": "Subtract 2x from both sides: 3x-2x=9 → x=9",
+      "answer": "9",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "Subtract 1x from both sides: 2x-1x=4, so x=4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "2a64165b",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Car A travels at 15x mph for 1 hour. Car B travels at 2x mph for 1 hour and then 195 additional miles. If they travel the same total distance, find x.",
+      "correct_answer": "15",
+      "work": "15x=2x+195\\n13x=195\\nx=15",
+      "answer": "15",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "2a063a49",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Alice saves $12x per week and currently has $5. Bob saves $8x per week and currently has $13. After how many weeks (x) will they have the same amount?",
+      "correct_answer": "2",
+      "work": "12x+5=8x+13\\n12x-8x=13-5\\n4x=8\\nx=2",
+      "answer": "2",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "3ce3a5cb",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 13x = 3x + 5x + 39",
+      "correct_answer": "7.8",
+      "work": "13x = 3x + 5x + 39 → 13x = 8x + 39 → 13x - 8x = 39 → 5x = 39 → x = 39/5 = 7.8",
+      "answer": "7.8",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "8a91b330",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 9x = 3x + 90",
+      "correct_answer": "15",
+      "work": "Subtract 3x from both sides: 9x-3x=90 → 6x=90. Divide by 6: x=15.",
+      "answer": "15",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "d24ca411",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 8x = 1x + 3x + 56",
+      "correct_answer": "14",
+      "work": "8x = 1x + 3x + 56 → 8x = 4x + 56 → 8x – 4x = 56 → 4x = 56 → x = 56 ÷ 4 = 14",
+      "answer": "14",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "b3d7d582",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 3x + 3x + 35",
+      "correct_answer": "35",
+      "work": "7x = 3x + 3x + 35  →  7x = 6x + 35  →  7x - 6x = 35  →  x = 35",
+      "answer": "35",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "7a274424",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Factory A produces 15x units. Factory B produces 2x units, Factory C produces 12x units, and there are 90 units in storage. If Factory A's production equals Factory B + C's production plus storage, find x.",
+      "correct_answer": "90",
+      "work": "15x = 2x + 12x + 90\\n15x = 14x + 90\\n15x-14x = 90\\nx = 90",
+      "answer": "90",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "5x+6=3x+8\\nSubtract 3x: 2x+6=8\\nSubtract 6: 2x=2\\nDivide by 2: x=1",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "57d50b9f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 35",
+      "correct_answer": "19",
+      "work": "Subtract 16 from both sides: b + 16 - 16 = 35 - 16",
+      "answer": "19",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "7e59823e",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: x + 4 = 23",
+      "correct_answer": "19",
+      "work": "Subtract 4 from both sides: x + 4 - 4 = 23 - 4",
+      "answer": "19",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "9342917b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y + 15 = 18",
+      "correct_answer": "3",
+      "work": "y + 15 = 18\\nSubtract 15 from both sides: y = 18 - 15\\nSimplify: y = 3",
+      "answer": "3",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "e490b466",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for a: a - 11 = 9",
+      "correct_answer": "20",
+      "work": "a-11=9\\nAdd 11 to both sides:\\na=9+11\\na=20",
+      "answer": "20",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "5x = 55\nSubtract 0x from both sides (none needed). Divide both sides by 5.\nx = 55 ÷ 5 = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "7482491b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for n: 5n + 11 = 41",
+      "correct_answer": "6",
+      "work": "Subtract 11 from both sides: 5n = 30. Divide by 5: n = 6.",
+      "answer": "6",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "0b87b01f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y - 9 = 4",
+      "correct_answer": "13",
+      "work": "Add 9 to both sides: y-9+9 = 4+9 → y = 13",
+      "answer": "13",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "8cbf410d",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "John had y dollars. After spending $6, he has $2 left. Find y.",
+      "correct_answer": "8",
+      "work": "y-6=2 → y=8",
+      "answer": "8",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "752692a1",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 5b = 55",
+      "correct_answer": "11",
+      "work": "5b = 55  →  divide both sides by 5  →  b = 55 ÷ 5  →  b = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "bfd56c6b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "A box contains y items. After adding 1 more items, there are 5 items total. Find y.",
+      "correct_answer": "4",
+      "work": "y + 1 = 5\\nSubtract 1 from both sides: y = 4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "003c854b",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x+5)²",
+      "correct_answer": "x² + 10x + 25",
+      "work": "(x+5)(x+5)=x^2+5x+5x+25=x^2+10x+25",
+      "answer": "x^2+10x+25",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "b1ba84d9",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3²+4²)",
+      "correct_answer": "5",
+      "work": "sqrt(3^2+4^2)=sqrt(9+16)=sqrt(25)=5",
+      "answer": "5",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "ac9a194d",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(4²+3²)",
+      "correct_answer": "5",
+      "work": "sqrt(4^2+3^2)=sqrt(16+9)=sqrt(25)=5",
+      "answer": "5",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "07899fd4",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-4)²",
+      "correct_answer": "x² - 8x + 16",
+      "work": "(x-4)^2 = (x-4)(x-4) = x^2 -4x -4x +16 = x^2 -8x +16",
+      "answer": "x^2 -8x +16",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "2ee5e92c",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (a-1)²",
+      "correct_answer": "a² - 2a + 1",
+      "work": "(a-1)(a-1)=a^2-a-a+1=a^2-2a+1",
+      "answer": "a^2-2a+1",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "9783b0d1",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-2)²",
+      "correct_answer": "x² - 4x + 4",
+      "work": "(x-2)(x-2)=x·x + x·(-2)+(-2)·x+(-2)(-2)=x^2-2x-2x+4=x^2-4x+4",
+      "answer": "x^2-4x+4",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "f1ce6231",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square field has side length (x-7) meters after a reduction. What is its area in expanded form?",
+      "correct_answer": "x² - 14x + 49",
+      "work": "(x-7)^2 = (x-7)(x-7) = x^2 -7x -7x +49 = x^2 -14x +49",
+      "answer": "x^2 -14x +49",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "078ee7fc",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-6)²",
+      "correct_answer": "x² - 12x + 36",
+      "work": "(x-6)(x-6)=x^2-6x-6x+36=x^2-12x+36",
+      "answer": "x^2-12x+36",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "00043402",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "The side of a square picture frame is (x+6) inches. Write the area in standard form.",
+      "correct_answer": "x² + 12x + 36",
+      "work": "(x+6)^2 = (x+6)(x+6) = x^2 + 6x + 6x + 36 = x^2 + 12x + 36",
+      "answer": "x^2 + 12x + 36",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "sqrt(3+1)=sqrt(4)=2",
+      "answer": "2",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "40529fb5",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 3x = 2x + 9",
+      "correct_answer": "9",
+      "work": "Subtract 2x from both sides: 3x-2x=9",
+      "answer": "1",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "2x-1x=4\nx=4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "2a64165b",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Car A travels at 15x mph for 1 hour. Car B travels at 2x mph for 1 hour and then 195 additional miles. If they travel the same total distance, find x.",
+      "correct_answer": "15",
+      "work": "15x = 2x + 195\\n13x = 195\\nx = 195/13 = 15",
+      "answer": "15",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "2a063a49",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Alice saves $12x per week and currently has $5. Bob saves $8x per week and currently has $13. After how many weeks (x) will they have the same amount?",
+      "correct_answer": "2",
+      "work": "Set up equations: Alice: 5+12t, Bob: 13+8t.  Solve 5+12t = 13+8t → 12t-8t = 13-5 → 4t = 8 → t = 2.",
+      "answer": "2",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "3ce3a5cb",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 13x = 3x + 5x + 39",
+      "correct_answer": "7.8",
+      "work": "13x = 3x + 5x + 39 → 13x = 8x + 39 → 13x-8x = 39 → 5x = 39 → x = 39/5 = 7.8",
+      "answer": "7.8",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "8a91b330",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 9x = 3x + 90",
+      "correct_answer": "15",
+      "work": "9x-3x=90\\n6x=90\\nx=15",
+      "answer": "15",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "d24ca411",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 8x = 1x + 3x + 56",
+      "correct_answer": "14",
+      "work": "8x-1x-3x=56\\n4x=56\\nx=14",
+      "answer": "14",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "b3d7d582",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 3x + 3x + 35",
+      "correct_answer": "35",
+      "work": "7x = 3x + 3x + 35 → 7x = 6x + 35 → 7x – 6x = 35 → x = 35",
+      "answer": "35",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "7a274424",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Factory A produces 15x units. Factory B produces 2x units, Factory C produces 12x units, and there are 90 units in storage. If Factory A's production equals Factory B + C's production plus storage, find x.",
+      "correct_answer": "90",
+      "work": "15x = 2x + 12x + 90 → 15x = 14x + 90 → 15x - 14x = 90 → x = 90",
+      "answer": "90",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "5x+6=3x+8\\n5x-3x=8-6\\n2x=2\\nx=1",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "57d50b9f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 35",
+      "correct_answer": "19",
+      "work": "b = 35 - 16",
+      "answer": "19",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "7e59823e",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: x + 4 = 23",
+      "correct_answer": "19",
+      "work": "Subtract 4 from both sides: x = 23 - 4",
+      "answer": "19",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "9342917b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y + 15 = 18",
+      "correct_answer": "3",
+      "work": "Subtract 15 from both sides",
+      "answer": "3",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "e490b466",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for a: a - 11 = 9",
+      "correct_answer": "20",
+      "work": "a - 11 = 9 → a = 9 + 11",
+      "answer": "20",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "5x = 55 ⇒ x = 55 ÷ 5 = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "7482491b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for n: 5n + 11 = 41",
+      "correct_answer": "6",
+      "work": "Subtract 11 from both sides: 5n = 30. Divide by 5: n = 6.",
+      "answer": "6",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "0b87b01f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y - 9 = 4",
+      "correct_answer": "13",
+      "work": "y - 9 = 4 → add 9 to both sides → y = 13",
+      "answer": "13",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "8cbf410d",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "John had y dollars. After spending $6, he has $2 left. Find y.",
+      "correct_answer": "8",
+      "work": "y - 6 = 2 \\n\\n y = 2 + 6 \\n\\n y = 8",
+      "answer": "8",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "752692a1",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 5b = 55",
+      "correct_answer": "11",
+      "work": "5b = 55\nDivide both sides by 5: b = 55/5 = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "bfd56c6b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "A box contains y items. After adding 1 more items, there are 5 items total. Find y.",
+      "correct_answer": "4",
+      "work": "y + 1 = 5\\ny = 5 - 1\\ny = 4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "003c854b",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x+5)²",
+      "correct_answer": "x² + 10x + 25",
+      "work": "(x+5)^2=(x+5)(x+5)=x·x+x·5+5·x+5·5=x^2+5x+5x+25=x^2+10x+25",
+      "answer": "x^2+10x+25",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "b1ba84d9",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3²+4²)",
+      "correct_answer": "5",
+      "work": "9+16=25, sqrt(25)=5",
+      "answer": "5",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "ac9a194d",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(4²+3²)",
+      "correct_answer": "5",
+      "work": "Compute 4^2+3^2=16+9=25, then sqrt(25)=5",
+      "answer": "5",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "07899fd4",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-4)²",
+      "correct_answer": "x² - 8x + 16",
+      "work": "(x-4)^2=(x-4)(x-4)=x·x + x·(-4)+(-4)·x+(-4)(-4)=x^2-4x-4x+16=x^2-8x+16",
+      "answer": "x^2-8x+16",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "2ee5e92c",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (a-1)²",
+      "correct_answer": "a² - 2a + 1",
+      "work": "(a-1)^2 = (a-1)(a-1) = a·a + a·(-1) + (-1)·a + (-1)·(-1) = a^2 - a - a + 1 = a^2 - 2a + 1",
+      "answer": "a^2-2a+1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "9783b0d1",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-2)²",
+      "correct_answer": "x² - 4x + 4",
+      "work": "(x-2)^2=(x-2)(x-2)=x·x + x·(-2) + (-2)·x + (-2)(-2)=x^2-2x-2x+4=x^2-4x+4",
+      "answer": "x^2-4x+4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "f1ce6231",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square field has side length (x-7) meters after a reduction. What is its area in expanded form?",
+      "correct_answer": "x² - 14x + 49",
+      "work": "(x-7)^2 = x^2-14x+49",
+      "answer": "x^2-14x+49",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "078ee7fc",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x-6)²",
+      "correct_answer": "x² - 12x + 36",
+      "work": "(x-6)^2 = (x-6)(x-6) = x·x + x·(-6)+(-6)·x+(-6)(-6) = x^2 -6x -6x +36 = x^2 -12x +36",
+      "answer": "x^2-12x+36",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "00043402",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "The side of a square picture frame is (x+6) inches. Write the area in standard form.",
+      "correct_answer": "x² + 12x + 36",
+      "work": "Area = (x+6)^2 = (x+6)(x+6) = x^2 + 6x + 6x + 36 = x^2 + 12x + 36",
+      "answer": "x^2 + 12x + 36",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "√(3+1)=√4=2",
+      "answer": "2",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "40529fb5",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 3x = 2x + 9",
+      "correct_answer": "9",
+      "work": "Subtract 2x from both sides: 3x-2x = 9 → x = 9",
+      "answer": "9",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "Subtract 1x from both sides: 2x-1x = 4 → x = 4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "2a64165b",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Car A travels at 15x mph for 1 hour. Car B travels at 2x mph for 1 hour and then 195 additional miles. If they travel the same total distance, find x.",
+      "correct_answer": "15",
+      "work": "15x = 2x + 195 \\Rightarrow 13x = 195 \\Rightarrow x = 195/13 = 15",
+      "answer": "15",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "2a063a49",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Alice saves $12x per week and currently has $5. Bob saves $8x per week and currently has $13. After how many weeks (x) will they have the same amount?",
+      "correct_answer": "2",
+      "work": "12x t + 5 = 8x t + 13\\n12x t - 8x t = 13 - 5\\n4x t = 8\\nt = 8/(4x) = 2/x",
+      "answer": "2/x",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "3ce3a5cb",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 13x = 3x + 5x + 39",
+      "correct_answer": "7.8",
+      "work": "13x = 3x + 5x + 39 → 13x = 8x + 39 → 13x - 8x = 39 → 5x = 39 → x = 39/5 = 7.8",
+      "answer": "7.8",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "8a91b330",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 9x = 3x + 90",
+      "correct_answer": "15",
+      "work": "9x-3x=90\\n6x=90\\nx=15",
+      "answer": "15",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "d24ca411",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 8x = 1x + 3x + 56",
+      "correct_answer": "14",
+      "work": "8x = 1x + 3x + 56 → 8x = 4x + 56 → 8x - 4x = 56 → 4x = 56 → x = 14",
+      "answer": "14",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "b3d7d582",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 3x + 3x + 35",
+      "correct_answer": "35",
+      "work": "Subtract 6x from both sides: 7x-6x=35 → x=35",
+      "answer": "35",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "7a274424",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Factory A produces 15x units. Factory B produces 2x units, Factory C produces 12x units, and there are 90 units in storage. If Factory A's production equals Factory B + C's production plus storage, find x.",
+      "correct_answer": "90",
+      "work": "15x = 2x + 12x + 90 → 15x = 14x + 90 → 15x - 14x = 90 → x = 90",
+      "answer": "90",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "Subtract 3x from both sides: 2x+6=8. Subtract 6: 2x=2. Divide by 2: x=1",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "57d50b9f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 35",
+      "correct_answer": "19",
+      "work": "Subtract 16 from both sides",
+      "answer": "19",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "7e59823e",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: x + 4 = 23",
+      "correct_answer": "19",
+      "work": "Subtract 4 from both sides: x = 23 - 4",
+      "answer": "19",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "9342917b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y + 15 = 18",
+      "correct_answer": "3",
+      "work": "Subtract 15 from both sides: y = 18 - 15",
+      "answer": "3",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "e490b466",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for a: a - 11 = 9",
+      "correct_answer": "20",
+      "work": "Subtract -11 from both sides: a = 9 + 11 = 20",
+      "answer": "20",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "5x = 55  →  divide both sides by 5  →  x = 55/5  →  x = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "7482491b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for n: 5n + 11 = 41",
+      "correct_answer": "6",
+      "work": "5n + 11 = 41 → 5n = 30 → n = 6",
+      "answer": "6",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "0b87b01f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y - 9 = 4",
+      "correct_answer": "13",
+      "work": "Subtract -9 from both sides: y = 4 + 9",
+      "answer": "13",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "8cbf410d",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "John had y dollars. After spending $6, he has $2 left. Find y.",
+      "correct_answer": "8",
+      "work": "y-6=2\\n\\ny=8",
+      "answer": "8",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "752692a1",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 5b = 55",
+      "correct_answer": "11",
+      "work": "5b = 55 \\implies b = 55/5 = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "bfd56c6b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "A box contains y items. After adding 1 more items, there are 5 items total. Find y.",
+      "correct_answer": "4",
+      "work": "y+1=5\\n\\ny=5-1\\ny=4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    }
+  ],
+  "results": {
+    "novice": {
+      "pre": 0.4666666666666667,
+      "post": 1.0,
+      "gain": 0.5333333333333333,
+      "normalized_gain": 1.0,
+      "pre_held_accuracy": 0.2,
+      "post_held_accuracy": 1.0,
+      "pre_by_misconception": {
+        "Cancel-Across-Equals": 0.4,
+        "Distribute-Over-Non-Distributive Malrule": 0.0,
+        "Variable-Letter-Has-Value": 1.0
+      },
+      "post_by_misconception": {
+        "Cancel-Across-Equals": 1.0,
+        "Distribute-Over-Non-Distributive Malrule": 1.0,
+        "Variable-Letter-Has-Value": 1.0
+      }
+    },
+    "intermediate": {
+      "pre": 0.6666666666666666,
+      "post": 0.9666666666666667,
+      "gain": 0.30000000000000004,
+      "normalized_gain": 0.9,
+      "pre_held_accuracy": 0.1,
+      "post_held_accuracy": 1.0,
+      "pre_by_misconception": {
+        "Cancel-Across-Equals": 0.9,
+        "Distribute-Over-Non-Distributive Malrule": 0.1,
+        "Variable-Letter-Has-Value": 1.0
+      },
+      "post_by_misconception": {
+        "Cancel-Across-Equals": 0.9,
+        "Distribute-Over-Non-Distributive Malrule": 1.0,
+        "Variable-Letter-Has-Value": 1.0
+      }
+    },
+    "advanced": {
+      "pre": 1.0,
+      "post": 0.9666666666666667,
+      "gain": -0.033333333333333326,
+      "normalized_gain": null,
+      "pre_held_accuracy": null,
+      "post_held_accuracy": null,
+      "pre_by_misconception": {
+        "Cancel-Across-Equals": 1.0,
+        "Distribute-Over-Non-Distributive Malrule": 1.0,
+        "Variable-Letter-Has-Value": 1.0
+      },
+      "post_by_misconception": {
+        "Cancel-Across-Equals": 0.9,
+        "Distribute-Over-Non-Distributive Malrule": 1.0,
+        "Variable-Letter-Has-Value": 1.0
+      }
+    }
+  }
+}

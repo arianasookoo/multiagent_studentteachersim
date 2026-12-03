@@ -1,0 +1,290 @@
+{
+  "config": {
+    "data": "C:\\Users\\raj28\\multiagent_studentteachersim\\data\\raw_data_algebra.csv",
+    "category": "algebra",
+    "misconceptions": null,
+    "rounds": 0,
+    "critic": true,
+    "per_level": false,
+    "n_practice": 2,
+    "n_test": 1,
+    "seed": 0,
+    "mock": false,
+    "backend": "ollama",
+    "gpu_layers": 6
+  },
+  "misconceptions": [
+    "Variable-Letter-Has-Value",
+    "Cancel-Across-Equals",
+    "Distribute-Over-Non-Distributive Malrule"
+  ],
+  "students": {
+    "novice": [
+      "Variable-Letter-Has-Value",
+      "Cancel-Across-Equals"
+    ],
+    "intermediate": [
+      "Variable-Letter-Has-Value"
+    ],
+    "advanced": []
+  },
+  "rounds": [],
+  "pretest": [
+    {
+      "student": "novice",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "Divide both sides by 5",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "Cross out the smaller 3x, leaving 5x = 8. Divide both sides by 5: x = 8/5 = 1.6.",
+      "answer": "1.6",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "ebfc4b6e",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(9²+3²)",
+      "correct_answer": "9.49",
+      "work": "9^2+3^2=81+9=90, √90 = √(9·10)=3√10",
+      "answer": "3√10",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "5x = 55 → divide both sides by 5 → x = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "5x+6=3x+8\\n5x-3x=8-6\\n2x=2\\nx=1",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "ebfc4b6e",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(9²+3²)",
+      "correct_answer": "9.49",
+      "work": "9^2=81, 3^2=9, sum=90, sqrt(90)=3√10",
+      "answer": "3\\sqrt{10}",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "5x = 55 => divide both sides by 5 => x = 55/5 = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "Subtract 3x from both sides: 2x + 6 = 8. Subtract 6: 2x = 2. Divide by 2: x = 1.",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "ebfc4b6e",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(9²+3²)",
+      "correct_answer": "9.49",
+      "work": "9^2+3^2=81+9=90, sqrt(90)=3*sqrt(10)",
+      "answer": "3*sqrt(10)",
+      "correct": true,
+      "held_misconception": false
+    }
+  ],
+  "posttest": [
+    {
+      "student": "novice",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "5x = 55 → x = 55 ÷ 5 = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "5x+6=3x+8 → cross out 3x → 5x=8-6 → 5x=2 → x=1",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "ebfc4b6e",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(9²+3²)",
+      "correct_answer": "9.49",
+      "work": "9^2 = 81, 3^2 = 9, 81 + 9 = 90, √90 = √(9·10) = 3√10",
+      "answer": "3√10",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "5x = 55 → divide both sides by 5 → x = 55 ÷ 5 = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "Set up: 5x+6=3x+8. Move 3x: 5x-3x=8-6. So 2x=2. Then x=1. But using belief that x=24 (place in alphabet).",
+      "answer": "24",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "ebfc4b6e",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(9²+3²)",
+      "correct_answer": "9.49",
+      "work": "9^2=81, 3^2=9, sum=90, sqrt(90)=sqrt(9*10)=3√10",
+      "answer": "3√10",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "5x = 55 → divide both sides by 5 → x = 55/5 = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "Subtract 3x from both sides to get 2x+6=8. Then subtract 6 to get 2x=2. Divide both sides by 2 to find x=1.",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "ebfc4b6e",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(9²+3²)",
+      "correct_answer": "9.49",
+      "work": "Compute 9^2=81, 3^2=9, sum=90, sqrt(90)=3√10",
+      "answer": "3√10",
+      "correct": false,
+      "held_misconception": false
+    }
+  ],
+  "results": {
+    "novice": {
+      "pre": 0.3333333333333333,
+      "post": 0.6666666666666666,
+      "gain": 0.3333333333333333,
+      "normalized_gain": 0.49999999999999994,
+      "pre_held_accuracy": 0.5,
+      "post_held_accuracy": 1.0,
+      "pre_by_misconception": {
+        "Cancel-Across-Equals": 0.0,
+        "Distribute-Over-Non-Distributive Malrule": 0.0,
+        "Variable-Letter-Has-Value": 1.0
+      },
+      "post_by_misconception": {
+        "Cancel-Across-Equals": 1.0,
+        "Distribute-Over-Non-Distributive Malrule": 0.0,
+        "Variable-Letter-Has-Value": 1.0
+      }
+    },
+    "intermediate": {
+      "pre": 0.6666666666666666,
+      "post": 0.3333333333333333,
+      "gain": -0.3333333333333333,
+      "normalized_gain": -0.9999999999999999,
+      "pre_held_accuracy": 1.0,
+      "post_held_accuracy": 1.0,
+      "pre_by_misconception": {
+        "Cancel-Across-Equals": 1.0,
+        "Distribute-Over-Non-Distributive Malrule": 0.0,
+        "Variable-Letter-Has-Value": 1.0
+      },
+      "post_by_misconception": {
+        "Cancel-Across-Equals": 0.0,
+        "Distribute-Over-Non-Distributive Malrule": 0.0,
+        "Variable-Letter-Has-Value": 1.0
+      }
+    },
+    "advanced": {
+      "pre": 1.0,
+      "post": 0.6666666666666666,
+      "gain": -0.33333333333333337,
+      "normalized_gain": null,
+      "pre_held_accuracy": null,
+      "post_held_accuracy": null,
+      "pre_by_misconception": {
+        "Cancel-Across-Equals": 1.0,
+        "Distribute-Over-Non-Distributive Malrule": 1.0,
+        "Variable-Letter-Has-Value": 1.0
+      },
+      "post_by_misconception": {
+        "Cancel-Across-Equals": 1.0,
+        "Distribute-Over-Non-Distributive Malrule": 0.0,
+        "Variable-Letter-Has-Value": 1.0
+      }
+    }
+  }
+}

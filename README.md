@@ -41,21 +41,26 @@ We use the algebra problems from [MalruleLib](https://github.com/sonkar-lab/malr
 
 | Misconception | Problems | Example |
 |---|---|---|
-| `Variable-Letter-Has-Value` | 50 | `a + 1 = 9` gives `a = 1` (a is the 1st letter) |
-| `Cancel-Across-Equals` | 46 | `3x = 2x + 3`: cross out 2x, so `x = 1` |
-| `Distribute-Over-Non-Distributive Malrule` | 45 | `(x+9)²` gives `x² + 81` |
+| `Variable-Letter-Has-Value` | 49 | `a + 1 = 9` gives `a = 1` (a is the 1st letter) |
+| `Distribute-Over-Non-Distributive Malrule` | 45 | `(x+9)²` gives `x² + 81`; `√(9+16)` gives `3 + 4 = 7` |
+| `Cancel-Across-Equals` | 36 | `3x = 2x + 3`: cross out 2x, so `x = 1` |
 | `Change-Side-Change-Sign` | 10 | `3x + 9 = 117` gives `3x = 117 + 9` |
 | `Divide-One-Term-Only` | 10 | `4x + 18 = 58` gives `x + 18 = 14.5` |
-| `Forget-Negative-Division` | 10 | `-3x < -17` gives `x < 5.67` |
+| `Forget-Negative-Division` | 7 | `-3x < -17` gives `x < 5.67` |
 
-Counts are after removing duplicate problems. The plain-English description of each misconception, used in the student personas and the critic's catalog, is in `DESCRIPTIONS` at the top of `simulator.py`.
+Counts are after removing three kinds of problem, which leaves 157:
+- duplicates;
+- 6 problems whose answer key is a sentence (e.g. `6x = 2x + 16 has larger solution`), which cannot be graded by value;
+- 8 problems whose answer key is wrong, listed in `BAD_KEYS` in `problems.py` (e.g. `14x + -29 = 7x + 13` has key −2.29, but the answer is 6).
+
+The plain-English description of each misconception, used in the student personas and the critic's catalog, is in `DESCRIPTIONS` in `prompts.py`, next to the system prompt of every agent.
 
 The algebra file has no problem ID or misconception-answer column, so the script:
 - makes a problem ID from a hash of the problem text,
 - fixes text garbled by a wrong encoding (`(x+9)Â²` becomes `(x+9)²`),
 - scores the critic against the misconception we gave the student (see [Output](#output)).
 
-For each run, the script takes the 3 most common misconceptions (`Variable-Letter-Has-Value`, `Cancel-Across-Equals`, `Distribute-Over-Non-Distributive Malrule`) and splits their problems into 6 practice and 20 test problems per misconception, so no test problem appears during practice. The novice holds the first two misconceptions and the intermediate student holds the first. Use `--misconceptions` to pick others.
+For each run, the script takes the 3 most common misconceptions and splits their problems into 6 practice and 20 test problems per misconception, so no test problem appears during practice. They are ordered `Distribute-Over-Non-Distributive Malrule`, `Cancel-Across-Equals`, `Variable-Letter-Has-Value` (`DEFAULT_ORDER` in `problems.py`). The novice holds the first two and the intermediate student holds the first; no student holds the third, so its problems act as a control. `Variable-Letter-Has-Value` is the control because the model would not hold it naturally: in pilots it either ignored the belief or announced it ("y = 4, but using my belief y = 25"). Use `--misconceptions` to pick others.
 
 ## Setup
 
@@ -76,7 +81,7 @@ python simulator.py --mock --rounds 1 --n-test 3
 ```bash
 python simulator.py --rounds 0                         # baseline: explain once
 python simulator.py --rounds 2                         # full loop, 2 feedback rounds
-python simulator.py --rounds 2 --no-critic             # tutor reads raw wrong answers itself
+python simulator.py --rounds 2 --no-critic             # baseline: tutor reads the wrong work itself
 python simulator.py --rounds 2 --per-level             # one explanation per student
 python simulator.py --rounds 2 --misconceptions Cancel-Across-Equals Variable-Letter-Has-Value "Distribute-Over-Non-Distributive Malrule"
 ```
@@ -110,23 +115,45 @@ Each run saves `runs/run_<category>_r<rounds>_<critic|nocritic>_<shared|perlevel
 
 Each round in the log also stores every practice answer, the students' questions, the critic's review, the tutor's explanations and `critic_accuracy`. Critic accuracy is scored on wrong answers to problems that target a misconception the student holds; the true label is that misconception. With `--data data/raw_data.csv`, which has a `malrule_answer` column, it is scored on answers that match the misconception answer instead, and the summary also reports `pre_misconception_rate` and `post_misconception_rate`.
 
-Answers are compared by value with sympy: `x = 3` matches `3`, `81 + 18x + x^2` matches `x² + 18x + 81`, and `x > 17/3` matches `x > 5.67` (numbers within 0.01 count as equal, to allow for rounding).
+Answers are compared by value with sympy: `x = 3` matches `3`, `81 + 18x + x^2` matches `x² + 18x + 81`, and `x > 17/3` matches `x > 5.67` (numbers within 0.01 count as equal, to allow for rounding), and `√14` or `\sqrt{14}` matches `3.74`.
+
+## Viewing a session
+
+`viewer.html` replays a saved run step by step: pretest, the tutor's explanation, practice and questions, the critic's review, the revised explanation, posttest and results. It can show two runs side by side, e.g. the critic run next to the baseline.
+
+```bash
+python make_viewer_data.py   # collects runs/run_*.json into viewer_data.js
+```
+
+Then open `viewer.html` in a browser. It needs no model, GPU or server.
+
+`classroom.html` plays the same runs as a pixel-art classroom scene: the tutor at the board, the three students at their desks and the critic at the back, with a dialogue box, a running log and each student's score before and after. Use it for the demo and `viewer.html` for the full detail. Run the script again after new runs finish. Mock runs are left out.
 
 ## Experiments
 
 | Comparison | Command flags | What it shows |
 |---|---|---|
-| Baseline vs. full loop | `--rounds 0` vs. `--rounds 2` | Whether the feedback loop helps |
-| Number of rounds | `--rounds 0/1/2/3` | How many rounds are worth the cost |
-| With vs. without critic | `--rounds 2` vs. `--rounds 2 --no-critic` | Whether the critic adds anything |
+| **Tutor alone vs. tutor with critic (main)** | `--rounds 2 --no-critic` vs. `--rounds 2` | Whether the critic adds anything |
+| No feedback (reference) | `--rounds 0` | What one explanation achieves on its own |
+| Number of rounds | `--rounds 1/2/3` | How many rounds are worth the cost |
 | Shared vs. per-level | `--rounds 2` vs. `--rounds 2 --per-level` | Whether tailoring to each student helps |
+
+The main comparison holds the amount of instruction equal: both tutors get the same number of rounds, the same student questions and the same closing instruction, and the tutor without a critic reads the students' wrong work directly. The only difference is the critic's diagnosis. `--rounds 0` gets less instruction, so it is a reference point, not the baseline.
 
 Before running these, check the personas: on the pretest, accuracy should rank novice < intermediate < advanced, and the novice's `pre_held_accuracy` should be low. If not, fix the student prompts first.
 
 ## Files
 
 ```
-simulator.py               # agents, session loop, metrics
+simulator.py               # runs one session and scores it (the entry point)
+prompts.py                 # the text each agent is given
+agents.py                  # tutor, students and critic: one function per job
+llm.py                     # the model and its reply cache
+problems.py                # loading and splitting the problems
+grading.py                 # comparing answers by value
+viewer.html                # step-by-step replay of saved runs
+classroom.html             # the same runs as a pixel-art classroom scene
+make_viewer_data.py        # builds viewer_data.js for the viewer
 data/raw_data_algebra.csv  # algebra problems used by default
 runs/cache_seed<N>.jsonl   # cached model replies (created on first run)
 runs/run_*.json            # one log per run

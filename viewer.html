@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutoring session replay</title>
+<style>
+:root {
+  --desk: #E4E8EB;
+  --paper: #FFFFFF;
+  --ink: #1B2430;
+  --muted: #5A6572;
+  --rule: #C9D1D8;
+  --board: #1E3A33;
+  --board-edge: #8A6A45;
+  --chalk: #EEF4EC;
+  --chalk-dim: #B9CCC0;
+  --right: #1A7A48;
+  --right-bg: #E3F3EA;
+  --wrong: #C0302A;
+  --wrong-bg: #FBE7E5;
+  --pen: #2646A6;
+  --pen-bg: #E8EDFA;
+  --held: #8A5A00;
+  --held-bg: #FFF1CF;
+  --slab: Rockwell, "Roboto Slab", "Rockwell Nova", Georgia, serif;
+  --body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --math: Cambria, "Cambria Math", "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body { margin: 0; background: var(--desk); color: var(--ink); font-family: var(--body); line-height: 1.5; }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+
+.top { background: var(--paper); border-bottom: 1px solid var(--rule); padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: end; }
+.top h1 { font-family: var(--slab); font-size: 1.5rem; font-weight: 700; margin: 0; line-height: 1.2; }
+.top p { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
+.pickers { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-left: auto; align-items: end; }
+.pickers label { display: grid; gap: 3px; font-size: .8rem; color: var(--muted); }
+.pickers select { padding: 6px 8px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); max-width: 22rem; }
+.check { display: flex !important; grid-auto-flow: column; align-items: center; gap: 6px !important; font-size: .9rem !important; color: var(--ink) !important; padding-bottom: 6px; }
+
+.layout { display: grid; grid-template-columns: 15.5rem 1fr; gap: 0; min-height: calc(100vh - 80px); }
+.steps { background: var(--paper); border-right: 1px solid var(--rule); padding: 16px 0; }
+.steps ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; }
+.steps ol button { width: 100%; text-align: left; background: none; border: 0; border-left: 4px solid transparent; padding: 9px 16px 9px 14px; cursor: pointer; display: grid; grid-template-columns: 1.6rem 1fr; gap: 4px; }
+.steps ol button::before { content: counter(s); font-family: var(--slab); color: var(--muted); }
+.steps ol button small { grid-column: 2; color: var(--muted); font-size: .78rem; line-height: 1.3; }
+.steps ol button:hover { background: #F3F5F7; }
+.steps ol button[aria-current="step"] { border-left-color: var(--board); background: #EDF2F0; font-weight: 600; }
+.steps ol button[aria-current="step"] small { font-weight: 400; }
+.nav { display: flex; gap: 8px; padding: 14px 16px 0; }
+.nav button { flex: 1; padding: 7px; border: 1px solid var(--rule); background: var(--paper); border-radius: 4px; cursor: pointer; }
+.nav button:disabled { opacity: .4; cursor: default; }
+.hint { padding: 8px 16px 0; color: var(--muted); font-size: .78rem; }
+
+main { padding: 20px 24px 60px; min-width: 0; }
+.panes { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.panes.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.pane > h2 { font-family: var(--slab); font-size: 1.25rem; margin: 0 0 2px; }
+.pane > .runname { color: var(--muted); font-size: .85rem; margin: 0 0 10px; }
+.sees { background: #F4F6F8; border-left: 4px solid var(--rule); padding: 8px 12px; margin: 0 0 16px; font-size: .9rem; max-width: 62rem; }
+.empty { background: var(--paper); border: 1px dashed var(--rule); padding: 18px; color: var(--muted); border-radius: 4px; }
+
+/* The tutor speaks on a chalkboard. */
+.board { background: var(--board); color: var(--chalk); border: 7px solid var(--board-edge); border-radius: 3px; padding: 18px 22px; font-family: var(--math); font-size: 1.06rem; line-height: 1.6; max-width: 62rem; overflow-x: auto; }
+.board h3, .board h4 { font-family: var(--slab); font-weight: 700; margin: 1.1em 0 .3em; color: #fff; }
+.board h3 { font-size: 1.2rem; } .board h4 { font-size: 1.05rem; }
+.board > :first-child { margin-top: 0; } .board > :last-child { margin-bottom: 0; }
+.board p { margin: .5em 0; max-width: 46rem; }
+.board ul, .board ol { margin: .4em 0; padding-left: 1.4em; max-width: 46rem; }
+.board hr { border: 0; border-top: 1px dashed var(--chalk-dim); margin: 1em 0; }
+.board table { border-collapse: collapse; margin: .6em 0; font-size: .95rem; }
+.board th, .board td { border: 1px solid #55756A; padding: 6px 9px; vertical-align: top; text-align: left; }
+.board th { color: #fff; font-family: var(--body); font-weight: 600; font-size: .85rem; }
+.board .eq { display: block; margin: .35em 0 .35em 1.2em; }
+.boardlabel { font-size: .85rem; color: var(--muted); margin: 14px 0 5px; }
+
+/* Students write on worksheets. */
+.students { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.panes.two .students { grid-template-columns: minmax(0, 1fr); }
+.sheet { background: var(--paper); border: 1px solid var(--rule); border-top: 5px solid var(--ink); border-radius: 2px; padding: 12px 14px 14px; }
+.sheet h3 { font-family: var(--slab); font-size: 1.1rem; margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.sheet h3 .name { text-transform: capitalize; }
+.sheet h3 .score { font-family: var(--body); font-size: .95rem; font-weight: 600; }
+.holds { margin: 6px 0 10px; font-size: .82rem; color: var(--muted); }
+.chip { display: inline-block; background: var(--held-bg); color: var(--held); border-radius: 3px; padding: 1px 6px; margin: 2px 4px 2px 0; font-size: .8rem; }
+.chip.none { background: #EEF1F3; color: var(--muted); }
+details.group { border-top: 1px solid var(--rule); }
+details.group > summary { cursor: pointer; padding: 7px 0; font-size: .88rem; display: flex; justify-content: space-between; gap: 8px; }
+details.group > summary b { font-weight: 600; }
+.item { padding: 8px 0 9px 10px; border-left: 3px solid var(--rule); margin: 0 0 8px; }
+.item.ok { border-left-color: var(--right); } .item.no { border-left-color: var(--wrong); }
+.item .q { font-size: .9rem; }
+.item .work { font-family: var(--math); font-size: .98rem; color: #333D49; margin: 3px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.item .ans { font-size: .9rem; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.mark { font-weight: 700; } .ok .mark { color: var(--right); } .no .mark { color: var(--wrong); }
+.key { color: var(--muted); }
+.tag { font-size: .76rem; border-radius: 3px; padding: 1px 6px; }
+.tag.fixed { background: var(--right-bg); color: var(--right); }
+.tag.broke { background: var(--wrong-bg); color: var(--wrong); }
+.tag.same { background: #EEF1F3; color: var(--muted); }
+.ask { background: #F4F6F8; border-radius: 3px; padding: 8px 10px; margin-top: 10px; font-size: .9rem; }
+.ask b { display: block; font-size: .8rem; color: var(--muted); font-weight: 600; }
+
+/* The critic writes in blue pen. */
+.critic { background: var(--paper); border: 1px solid var(--rule); border-top: 5px solid var(--pen); border-radius: 2px; padding: 14px 16px; max-width: 62rem; }
+.critic h3 { font-family: var(--slab); font-size: 1.05rem; margin: 0 0 8px; color: var(--pen); }
+.critic table { border-collapse: collapse; width: 100%; font-size: .9rem; margin-bottom: 14px; }
+.critic th { text-align: left; font-weight: 600; font-size: .8rem; color: var(--muted); border-bottom: 1px solid var(--rule); padding: 5px 8px 5px 0; }
+.critic td { border-bottom: 1px solid #E6EAEE; padding: 6px 8px 6px 0; vertical-align: top; }
+.critic td.m { font-family: var(--math); font-size: .97rem; }
+.diag { color: var(--pen); font-weight: 600; }
+.advice { border-left: 3px solid var(--pen); background: var(--pen-bg); padding: 8px 12px; margin: 8px 0; font-size: .92rem; }
+.advice b { text-transform: capitalize; }
+.raw { font-family: var(--math); white-space: pre-wrap; font-size: .95rem; margin: 0; overflow-wrap: anywhere; }
+
+/* Results */
+.results { background: var(--paper); border: 1px solid var(--rule); border-radius: 2px; padding: 14px 16px; max-width: 62rem; }
+.results table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.results th { text-align: left; font-weight: 600; font-size: .8rem; color: var(--muted); border-bottom: 1px solid var(--rule); padding: 6px 10px 6px 0; }
+.results td { border-bottom: 1px solid #E6EAEE; padding: 8px 10px 8px 0; vertical-align: middle; }
+.results td:first-child { text-transform: capitalize; font-weight: 600; }
+.results tr.sub td { font-weight: 400; text-transform: none; color: var(--muted); padding-top: 4px; padding-bottom: 4px; font-size: .85rem; }
+.results tr.sub td:first-child { padding-left: 14px; font-weight: 400; }
+.bars { display: grid; gap: 3px; min-width: 9rem; }
+.bar { height: 9px; background: #E6EAEE; border-radius: 2px; position: relative; }
+.bar i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: #8A96A3; }
+.bar.post i { background: var(--board); }
+.legend { font-size: .8rem; color: var(--muted); margin: 10px 0 0; display: flex; gap: 16px; flex-wrap: wrap; }
+.legend span::before { content: ""; display: inline-block; width: 18px; height: 8px; border-radius: 2px; margin-right: 5px; background: #8A96A3; }
+.legend span.post::before { background: var(--board); }
+.up { color: var(--right); font-weight: 600; } .down { color: var(--wrong); font-weight: 600; }
+.note { font-size: .88rem; color: var(--muted); max-width: 62rem; margin: 12px 0 0; }
+
+.nodata { max-width: 40rem; margin: 60px auto; background: var(--paper); border: 1px solid var(--rule); padding: 24px 28px; border-radius: 3px; }
+.nodata h2 { font-family: var(--slab); margin: 0 0 8px; }
+.nodata code { background: #EEF1F3; padding: 2px 6px; border-radius: 3px; }
+
+@media (max-width: 1100px) { .students { grid-template-columns: minmax(0, 1fr); } .panes.two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .steps { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .pickers { margin-left: 0; }
+  main { padding: 16px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Tutoring session replay</h1>
+    <p id="sub">A tutor, three students and a critic work through an algebra lesson.</p>
+  </div>
+  <div class="pickers">
+    <label>Session
+      <select id="runA"></select>
+    </label>
+    <label>Compare with
+      <select id="runB"></select>
+    </label>
+    <label class="check"><input type="checkbox" id="wrongOnly"> Show wrong answers only</label>
+  </div>
+</header>
+<div class="layout" id="layout">
+  <nav class="steps" aria-label="Session steps">
+    <ol id="steps"></ol>
+    <div class="nav">
+      <button id="prev" type="button">Back</button>
+      <button id="next" type="button">Next step</button>
+    </div>
+    <p class="hint">You can also use the left and right arrow keys.</p>
+  </nav>
+  <main id="main"></main>
+</div>
+
+<script src="viewer_data.js"></script>
+<script>
+"use strict";
+const RUNS = window.RUNS || [];
+const ORDER = ["novice", "intermediate", "advanced"];
+const state = { a: 0, b: -1, step: "pretest", wrongOnly: false };
+
+// ---------- small helpers
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => x == null ? "n/a" : Math.round(x * 100) + "%";
+const shortName = m => m.replace(" Malrule", "").replace(/-/g, " ").toLowerCase();
+const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+// The model sometimes writes a line break in its working as the two characters "\n".
+const lines = (w, sep) => String(w ?? "").replace(/\\n(?![a-z])/g, sep);
+const students = run => ORDER.filter(s => s in run.students).concat(Object.keys(run.students).filter(s => !ORDER.includes(s)));
+
+// Turn the LaTeX the tutor writes into plain readable maths.
+function math(t) {
+  let s = t;
+  for (let i = 0; i < 3; i++) {
+    s = s.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "($1)/($2)")
+         .replace(/\\sqrt\s*\{([^{}]*)\}/g, "√($1)")
+         .replace(/\\(?:text|mathrm|mathbf|textbf|boxed)\s*\{([^{}]*)\}/g, "$1")
+         .replace(/\\stackrel\s*\{[^{}]*\}\s*\{([^{}]*)\}/g, "≟");
+  }
+  const map = { neq: "≠", ne: "≠", approx: "≈", cdot: "·", times: "×", div: "÷", pm: "±", leq: "≤", le: "≤", geq: "≥", ge: "≥",
+    Rightarrow: "⇒", Longrightarrow: "⟹", rightarrow: "→", to: "→", implies: "⟹", quad: "  ", qquad: "   ", sqrt: "√", ldots: "…", dots: "…",
+    checkmark: "✓", left: "", right: "", displaystyle: "", "!": "" };
+  s = s.replace(/\\([A-Za-z]+|!)/g, (m, w) => w in map ? map[w] : m).replace(/\\[;,: ]/g, " ").replace(/\\\$/g, "$");
+  s = s.replace(/\^\{([^{}]*)\}/g, "<sup>$1</sup>").replace(/\^(-?\w)/g, "<sup>$1</sup>").replace(/_\{([^{}]*)\}/g, "<sub>$1</sub>");
+  s = s.replace(/\\\\/g, "<br>");  // LaTeX line break
+  return s.replace(/\\\[([\s\S]*?)\\\]/g, '<span class="eq">$1</span>').replace(/\\\(([\s\S]*?)\\\)/g, "$1");
+}
+function inline(t) {
+  return math(esc(t)).replace(/&lt;br\s*\/?&gt;/g, "<br>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/(^|[\s(])\*([^*\n]+?)\*(?=[\s).,:;!?]|$)/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "$1");
+}
+// A small Markdown reader: headings, lists, tables, rules, paragraphs.
+function md(text) {
+  if (!text) return '<p>(This explanation was not saved with the run.)</p>';
+  const lines = String(text).replace(/\r/g, "").split("\n");
+  const out = []; let i = 0;
+  const cells = l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+  while (i < lines.length) {
+    const l = lines[i];
+    if (!l.trim()) { i++; continue; }
+    if (/^\s*([-*_])\1{2,}\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
+    let m = l.match(/^(#{1,6})\s+(.*)$/);
+    if (m) { out.push(`<${m[1].length <= 2 ? "h3" : "h4"}>${inline(m[2])}</${m[1].length <= 2 ? "h3" : "h4"}>`); i++; continue; }
+    if (l.trim().startsWith("|") && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i + 1]) && lines[i + 1].includes("-")) {
+      const head = cells(l); i += 2; const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) rows.push(cells(lines[i++]));
+      out.push("<table><thead><tr>" + head.map(c => `<th>${inline(c)}</th>`).join("") + "</tr></thead><tbody>" +
+        rows.map(r => "<tr>" + r.map(c => `<td>${inline(c)}</td>`).join("") + "</tr>").join("") + "</tbody></table>");
+      continue;
+    }
+    m = l.match(/^\s*([-*•]|\d+[.)])\s+(.*)$/);
+    if (m) {
+      const tag = /\d/.test(m[1]) ? "ol" : "ul"; const items = [];
+      while (i < lines.length) {
+        const mm = lines[i].match(/^\s*([-*•]|\d+[.)])\s+(.*)$/);
+        if (mm) { items.push(mm[2]); i++; }
+        else if (lines[i].trim() && /^\s{2,}/.test(lines[i]) && items.length) { items[items.length - 1] += "<br>" + lines[i].trim(); i++; }
+        else break;
+      }
+      out.push(`<${tag}>` + items.map(x => `<li>${inline(x)}</li>`).join("") + `</${tag}>`);
+      continue;
+    }
+    const para = [];
+    while (i < lines.length && lines[i].trim() && !/^(#{1,6})\s/.test(lines[i]) && !/^\s*([-*•]|\d+[.)])\s+/.test(lines[i]) && !lines[i].trim().startsWith("|") && !/^\s*([-*_])\1{2,}\s*$/.test(lines[i])) para.push(lines[i++]);
+    if (para.length) out.push("<p>" + inline(para.join("\n")).replace(/\n/g, "<br>") + "</p>"); else i++;
+  }
+  return out.join("");
+}
+
+// ---------- the steps of a session
+function stepsOf(run) {
+  const steps = [{ id: "pretest", title: "Pretest", sub: "Students answer with no teaching" },
+                 { id: "explain", title: "First explanation", sub: "The tutor teaches the topic" }];
+  run.rounds.forEach((r, i) => {
+    const n = i + 1, tail = run.rounds.length > 1 ? ", round " + n : "";
+    steps.push({ id: "practice" + n, title: "Practice" + tail, sub: "Students try new problems and ask questions" });
+    steps.push({ id: "review" + n, title: (run.config.critic ? "Critic review" : "Tutor reads the work") + tail,
+                 sub: run.config.critic ? "The critic names each wrong method" : "No critic: the tutor sees the wrong work" });
+    steps.push({ id: "revise" + n, title: "Revised explanation" + tail, sub: "The tutor rewrites the lesson" });
+  });
+  steps.push({ id: "posttest", title: "Posttest", sub: "The same test, with the final explanation" });
+  steps.push({ id: "results", title: "Results", sub: "Scores before and after" });
+  return steps;
+}
+// The explanation students have in front of them going into round n (1-based).
+function explanationBefore(run, n) { return n <= 1 ? run.first_explanation || {} : run.rounds[n - 2].explanations; }
+function finalExplanation(run) { return run.rounds.length ? run.rounds[run.rounds.length - 1].explanations : run.first_explanation || {}; }
+
+function board(expl, run) {
+  const keys = Object.keys(expl || {});
+  if (!keys.length) return `<div class="board">${md("")}</div>`;
+  if (keys.length === 1 && keys[0] === "all") return `<div class="board">${md(expl.all)}</div>`;
+  return students(run).filter(s => s in expl).map(s => `<p class="boardlabel">Written for the ${esc(s)} student</p><div class="board">${md(expl[s])}</div>`).join("");
+}
+
+function sheetHead(run, s, rows) {
+  const holds = run.students[s] || [];
+  const right = rows.filter(r => r.correct).length;
+  return `<h3><span class="name">${esc(s)}</span><span class="score">${right} of ${rows.length} right</span></h3>
+    <p class="holds">${holds.length ? "Holds: " + holds.map(m => `<span class="chip" title="${esc(run.descriptions?.[m] || "")}">${esc(shortName(m))}</span>`).join("") : '<span class="chip none">no misconceptions</span>'}</p>`;
+}
+function item(r, before) {
+  let tag = "";
+  if (before) {
+    if (!before.correct && r.correct) tag = '<span class="tag fixed">wrong before, right now</span>';
+    else if (before.correct && !r.correct) tag = '<span class="tag broke">right before, wrong now</span>';
+    else if (!before.correct && !r.correct) tag = '<span class="tag same">still wrong</span>';
+  }
+  return `<div class="item ${r.correct ? "ok" : "no"}">
+    <div class="q">${inline(r.problem_text)}</div>
+    ${r.work ? `<div class="work">${inline(lines(r.work, "\n"))}</div>` : ""}
+    <div class="ans"><span><span class="mark">${r.correct ? "✓" : "✗"}</span> Answer: <b>${r.answer ? inline(r.answer) : "(blank)"}</b></span>
+      ${r.correct ? "" : `<span class="key">Correct: ${inline(r.correct_answer)}</span>`}${tag}</div></div>`;
+}
+function sheets(run, rows, opts = {}) {
+  return `<div class="students">` + students(run).map(s => {
+    const mine = rows.filter(r => r.student === s);
+    const groups = run.misconceptions.map(m => {
+      const g = mine.filter(r => r.malrule_name === m);
+      if (!g.length) return "";
+      const shown = state.wrongOnly ? g.filter(r => !r.correct) : g;
+      const held = (run.students[s] || []).includes(m);
+      const ok = g.filter(r => r.correct).length;
+      const body = shown.length ? shown.map(r => item(r, opts.before?.[s + "|" + r.problem_hash])).join("") : '<p class="holds">All correct.</p>';
+      return `<details class="group" ${held || ok < g.length || g.length <= 4 ? "open" : ""}>
+        <summary><span><b>${esc(shortName(m))}</b>${held ? ' <span class="chip">holds this</span>' : ""}</span><span>${ok} of ${g.length}</span></summary>${body}</details>`;
+    }).join("");
+    const q = opts.questions?.[s];
+    return `<section class="sheet">${sheetHead(run, s, mine)}${groups}${q ? `<div class="ask"><b>Question for the tutor</b>${inline(q)}</div>` : ""}</section>`;
+  }).join("") + `</div>`;
+}
+
+function review(run, n) {
+  const rd = run.rounds[n - 1];
+  const wrong = rd.practice.filter(x => !x.correct);
+  if (!run.config.critic) {
+    const text = wrong.map(x => `${x.student}: ${x.problem_text} | work: ${lines(x.work, "; ")} | answer: ${x.answer}`).join("\n");
+    return `<div class="critic"><h3>What the tutor was given</h3>
+      ${wrong.length ? `<p class="raw">${inline(text)}</p>` : "<p>No practice answer was wrong, so the tutor kept its explanation.</p>"}</div>`;
+  }
+  const byKey = {}; rd.practice.forEach(x => byKey[x.student + "|" + x.problem_hash] = x);
+  const diags = (rd.review.diagnoses || []).filter(d => d && typeof d === "object");
+  const rows = diags.map(d => {
+    const x = byKey[d.student + "|" + d.problem_id];
+    const truth = x && !x.correct && (run.students[x.student] || []).includes(x.malrule_name) ? x.malrule_name : null;
+    const verdict = truth ? (d.misconception === truth ? '<span class="up">✓ matches</span>' : `<span class="down">✗ we gave: ${esc(shortName(truth))}</span>`) : '<span class="key">not scored</span>';
+    return `<tr><td style="text-transform:capitalize">${esc(d.student)}</td><td class="m">${x ? inline(x.problem_text) : esc(d.problem_id)}</td>
+      <td class="m">${x ? inline(x.answer) : ""}</td><td class="diag">${esc(shortName(String(d.misconception || "none")))}</td><td>${verdict}</td></tr>`;
+  }).join("");
+  const advice = rd.review.advice && typeof rd.review.advice === "object" ? rd.review.advice : {};
+  const adv = students(run).filter(s => advice[s]).map(s => `<div class="advice"><b>${esc(s)}:</b> ${inline(advice[s])}</div>`).join("");
+  return `<div class="critic"><h3>Diagnosis of the ${plural(wrong.length, "wrong practice answer")}</h3>
+    ${rows ? `<table><thead><tr><th>Student</th><th>Problem</th><th>Their answer</th><th>Critic says the wrong method is</th><th>Check</th></tr></thead><tbody>${rows}</tbody></table>` : "<p>The critic made no diagnosis this round.</p>"}
+    ${adv ? `<h3>Advice to the tutor</h3>${adv}` : ""}
+    ${rd.critic_accuracy != null ? `<p class="note">The critic named the right method on ${pct(rd.critic_accuracy)} of the answers we could check (wrong answers on a misconception the student holds).</p>` : ""}</div>`;
+}
+
+function results(run) {
+  const rows = students(run).map(s => {
+    const r = run.results[s]; const d = r.post - r.pre;
+    const change = d > 0.0001 ? `<span class="up">+${Math.round(d * 100)} points</span>` : d < -0.0001 ? `<span class="down">${Math.round(d * 100)} points</span>` : "no change";
+    const subs = run.misconceptions.map(m => {
+      const a = r.pre_by_misconception[m], b = r.post_by_misconception[m];
+      const held = (run.students[s] || []).includes(m);
+      return `<tr class="sub"><td>${esc(shortName(m))}${held ? ' <span class="chip">holds this</span>' : ""}</td><td>${pct(a)}</td><td>${pct(b)}</td><td colspan="2"></td></tr>`;
+    }).join("");
+    return `<tr><td>${esc(s)}</td><td>${pct(r.pre)}</td><td>${pct(r.post)}</td><td>${change}</td>
+      <td><div class="bars"><div class="bar"><i style="width:${r.pre * 100}%"></i></div><div class="bar post"><i style="width:${r.post * 100}%"></i></div></div></td></tr>${subs}`;
+  }).join("");
+  const acc = run.rounds.map((r, i) => r.critic_accuracy != null ? `round ${i + 1}: ${pct(r.critic_accuracy)}` : null).filter(Boolean);
+  return `<div class="results"><table><thead><tr><th>Student</th><th>Pretest</th><th>Posttest</th><th>Change</th><th>Before and after</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="legend"><span>Pretest</span><span class="post">Posttest</span></p></div>
+    ${acc.length ? `<p class="note">Critic named the right wrong method on: ${acc.join(", ")}.</p>` : ""}
+    <p class="note">Each student answered ${run.pretest.length / students(run).length} test problems (${run.config.n_test} per misconception). The students are simulated by a language model, so these scores show simulated behaviour, not learning by real students.</p>`;
+}
+
+const SEES = {
+  pretest: "Each student sees only the problem. Nobody has taught anything yet, so a student who holds a wrong method uses it.",
+  explain: "The tutor sees the topic and a few example problems with answers. It has not seen any student work or the test.",
+  practice: "Students see the tutor's explanation and a new set of practice problems. A student with a wrong answer asks the tutor one question.",
+  reviewC: "The critic sees the wrong practice answers, the answer keys and the list of known misconceptions. Students never see this, and the critic never sees the test.",
+  reviewN: "There is no critic in this session. The tutor reads the students' wrong work directly and has to work out what went wrong by itself.",
+  revise: "The tutor rewrites its explanation using the students' questions and the feedback from the previous step.",
+  posttest: "Students answer the pretest problems again, now with the tutor's final explanation in front of them. These problems never appeared in practice.",
+  results: "Test accuracy before and after teaching, overall and for each misconception.",
+};
+
+function renderStep(run, id) {
+  const steps = stepsOf(run); const st = steps.find(s => s.id === id);
+  if (!st) return `<div class="empty">This session has no such step. It ran ${plural(run.rounds.length, "feedback round")}.</div>`;
+  const n = parseInt(id.replace(/\D/g, ""), 10);
+  const kind = id.replace(/\d/g, "");
+  let sees = SEES[kind] || "", body = "";
+  if (kind === "pretest") body = sheets(run, run.pretest);
+  else if (kind === "explain") body = board(run.first_explanation, run);
+  else if (kind === "practice") body = sheets(run, run.rounds[n - 1].practice, { questions: run.rounds[n - 1].questions });
+  else if (kind === "review") { sees = run.config.critic ? SEES.reviewC : SEES.reviewN; body = review(run, n); }
+  else if (kind === "revise") {
+    const before = JSON.stringify(explanationBefore(run, n)), after = JSON.stringify(run.rounds[n - 1].explanations);
+    body = (before === after ? '<p class="note" style="margin:0 0 12px">Nothing needed fixing this round, so the tutor kept its explanation.</p>' : "") + board(run.rounds[n - 1].explanations, run);
+  }
+  else if (kind === "posttest") {
+    const before = {}; run.pretest.forEach(r => before[r.student + "|" + r.problem_hash] = r);
+    body = sheets(run, run.posttest, { before });
+  }
+  else if (kind === "results") body = results(run);
+  return `<h2>${esc(st.title)}</h2><p class="runname">${esc(run.label)}</p><p class="sees">${sees}</p>${body}`;
+}
+
+// ---------- page
+function render() {
+  const A = RUNS[state.a], B = state.b >= 0 ? RUNS[state.b] : null;
+  const steps = stepsOf(A.rounds.length >= (B ? B.rounds.length : 0) ? A : B);
+  if (!steps.some(s => s.id === state.step)) state.step = "pretest";
+  const idx = steps.findIndex(s => s.id === state.step);
+  document.getElementById("steps").innerHTML = steps.map(s =>
+    `<li><button type="button" data-step="${s.id}" ${s.id === state.step ? 'aria-current="step"' : ""}>${esc(s.title)}<small>${esc(s.sub)}</small></button></li>`).join("");
+  document.getElementById("prev").disabled = idx <= 0;
+  document.getElementById("next").disabled = idx >= steps.length - 1;
+  document.getElementById("main").innerHTML = `<div class="panes ${B ? "two" : ""}"><div class="pane">${renderStep(A, state.step)}</div>${B ? `<div class="pane">${renderStep(B, state.step)}</div>` : ""}</div>`;
+  const c = A.config;
+  document.getElementById("sub").textContent = `Topic: ${c.category}. ${c.n_practice} practice and ${c.n_test} test problems for each of ${A.misconceptions.length} misconceptions.`;
+  history.replaceState(null, "", `#a=${encodeURIComponent(A.file)}${B ? "&b=" + encodeURIComponent(B.file) : ""}&step=${state.step}${state.wrongOnly ? "&wrong=1" : ""}`);
+}
+function move(d) {
+  const A = RUNS[state.a], B = state.b >= 0 ? RUNS[state.b] : null;
+  const steps = stepsOf(A.rounds.length >= (B ? B.rounds.length : 0) ? A : B);
+  const i = steps.findIndex(s => s.id === state.step) + d;
+  if (i >= 0 && i < steps.length) { state.step = steps[i].id; render(); window.scrollTo(0, 0); }
+}
+function start() {
+  if (!RUNS.length) {
+    document.getElementById("layout").outerHTML = `<div class="nodata"><h2>No sessions to show yet</h2>
+      <p>This page reads the saved runs from <code>viewer_data.js</code>, which is missing or empty.</p>
+      <p>From the project folder, run <code>python make_viewer_data.py</code>, then reload this page.</p></div>`;
+    return;
+  }
+  const opts = RUNS.map((r, i) => `<option value="${i}">${esc(r.label)}</option>`).join("");
+  const a = document.getElementById("runA"), b = document.getElementById("runB");
+  a.innerHTML = opts; b.innerHTML = `<option value="-1">Nothing (one session)</option>` + opts;
+  const h = new URLSearchParams(location.hash.slice(1));
+  const find = f => RUNS.findIndex(r => r.file === f);
+  if (h.get("a") && find(h.get("a")) >= 0) state.a = find(h.get("a"));
+  else { const i = RUNS.findIndex(r => r.config.critic && r.rounds.length); if (i >= 0) state.a = i; }
+  if (h.get("b")) state.b = find(h.get("b"));
+  if (h.get("step")) state.step = h.get("step");
+  state.wrongOnly = h.get("wrong") === "1";
+  a.value = state.a; b.value = state.b; document.getElementById("wrongOnly").checked = state.wrongOnly;
+  a.onchange = () => { state.a = +a.value; render(); };
+  b.onchange = () => { state.b = +b.value; render(); };
+  document.getElementById("wrongOnly").onchange = e => { state.wrongOnly = e.target.checked; render(); };
+  document.getElementById("steps").onclick = e => { const t = e.target.closest("button[data-step]"); if (t) { state.step = t.dataset.step; render(); window.scrollTo(0, 0); } };
+  document.getElementById("prev").onclick = () => move(-1);
+  document.getElementById("next").onclick = () => move(1);
+  document.addEventListener("keydown", e => {
+    if (e.target.matches("select, input")) return;
+    if (e.key === "ArrowRight") move(1); else if (e.key === "ArrowLeft") move(-1);
+  });
+  render();
+}
+start();
+</script>
+</body>
+</html>

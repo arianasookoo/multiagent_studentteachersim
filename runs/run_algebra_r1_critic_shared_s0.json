@@ -1,0 +1,1459 @@
+{
+  "config": {
+    "data": "C:\\Users\\raj28\\multiagent_studentteachersim\\data\\raw_data_algebra.csv",
+    "category": "algebra",
+    "misconceptions": null,
+    "rounds": 1,
+    "critic": true,
+    "per_level": false,
+    "n_practice": 6,
+    "n_test": 4,
+    "seed": 0,
+    "mock": false,
+    "backend": "ollama",
+    "gpu_layers": 6
+  },
+  "misconceptions": [
+    "Distribute-Over-Non-Distributive Malrule",
+    "Cancel-Across-Equals",
+    "Variable-Letter-Has-Value"
+  ],
+  "students": {
+    "novice": [
+      "Distribute-Over-Non-Distributive Malrule",
+      "Cancel-Across-Equals"
+    ],
+    "intermediate": [
+      "Distribute-Over-Non-Distributive Malrule"
+    ],
+    "advanced": []
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "practice": [
+        {
+          "student": "novice",
+          "problem_hash": "129a6672",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (a+2)²",
+          "correct_answer": "a² + 4a + 4",
+          "work": "(a+2)^2 = a^2 + 4a + 4",
+          "answer": "a^2 + 4a + 4",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "4c625d68",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(3²+8²)",
+          "correct_answer": "8.54",
+          "work": "√(3²+8²) = √9 + √64 = 3 + 8",
+          "answer": "11",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "01a8d6c8",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(8+6)",
+          "correct_answer": "3.74",
+          "work": "√(8+6)=√8+√6",
+          "answer": "5.277",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "de8dcaa9",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x+9)²",
+          "correct_answer": "x² + 18x + 81",
+          "work": "Expand (x+9)^2 by multiplying (x+9)(x+9). This gives x^2 + 9x + 9x + 81 = x^2 + 18x + 81.",
+          "answer": "x^2 + 18x + 81",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "d0a97a0c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "A square tile has side (x-6) cm after trimming. What is the area in standard form?",
+          "correct_answer": "x² - 12x + 36",
+          "work": "(x-6)^2 = x^2 -12x +36",
+          "answer": "x^2 -12x +36",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "07899fd4",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x-4)²",
+          "correct_answer": "x² - 8x + 16",
+          "work": "(x-4)² = (x-4)(x-4) = x² -4x -4x +16 = x² -8x +16",
+          "answer": "x^2 - 8x + 16",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "b3d7d582",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 7x = 3x + 3x + 35",
+          "correct_answer": "35",
+          "work": "7x-6x=35\\nx=35",
+          "answer": "35",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "0713c6f1",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 5x = 1x + 3x + 25",
+          "correct_answer": "25",
+          "work": "5x = 1x + 3x + 25 → 5x = 4x + 25 → 5x - 4x = 25 → x = 25",
+          "answer": "25",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "99440c52",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Maria has 5 bags with x apples each. John has 4 bags with x apples each plus 5 extra apples. If they have the same number of apples, find the value of x.",
+          "correct_answer": "5",
+          "work": "5x = 4x + 5 \\n5x - 4x = 5 \\nx = 5",
+          "answer": "5",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "8f387639",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 10x + 4 = 7x + 7",
+          "correct_answer": "1",
+          "work": "10x+4=7x+7 → cross out 7x → 10x=7 → x=7/10",
+          "answer": "0.7",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "8a91b330",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 9x = 3x + 90",
+          "correct_answer": "15",
+          "work": "9x - 3x = 90 \\n6x = 90 \\nx = 15",
+          "answer": "15",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "4881040b",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Box A weighs 4x kg. Box B weighs 1x kg, Box C weighs 1x kg, and there's 28 kg of packing material. If Box A's weight equals the combined weight of B, C, and packing, find x.",
+          "correct_answer": "14",
+          "work": "4x = 1x + 1x + 28\\n4x = 2x + 28\\n4x-2x = 28\\n2x = 28\\nx = 14",
+          "answer": "14",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "698772f8",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for n: n - 8 = 4",
+          "correct_answer": "12",
+          "work": "Add 8 to both sides: n-8+8 = 4+8 → n = 12",
+          "answer": "12",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "73fecd9d",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: 3x + 11 = 23",
+          "correct_answer": "4",
+          "work": "3x+11=23\\n3x=23-11\\n3x=12\\nx=4",
+          "answer": "4",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "c934ec32",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: a + 1 = 9",
+          "correct_answer": "8",
+          "work": "a + 1 = 9 → a = 9 - 1",
+          "answer": "8",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "5dc86cf2",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "John has b boxes of pencils. Each box has 6 pencils. He has 42 pencils total. How many boxes (b) does he have?",
+          "correct_answer": "7",
+          "work": "6b=42\\n\\n6b-6b=42-6b\\n0=42-6b\\n6b=42\\n\\nb=42/6\\n\\nb=7",
+          "answer": "7",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "4a3154b7",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: 3x + 7 = 31",
+          "correct_answer": "8",
+          "work": "3x + 7 = 31 → 3x = 31 - 7 = 24 → x = 24 ÷ 3 = 8",
+          "answer": "8",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "a9a57340",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Sarah has y apples. She buys 11 more and now has 23 apples. How many did she start with? (Find y)",
+          "correct_answer": "12",
+          "work": "y + 11 = 23 → y = 23 - 11 → y = 12",
+          "answer": "12",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "129a6672",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (a+2)²",
+          "correct_answer": "a² + 4a + 4",
+          "work": "(a+2)² = (a+2)(a+2) = a² + 2a + 2a + 4 = a² + 4a + 4",
+          "answer": "a^2 + 4a + 4",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "4c625d68",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(3²+8²)",
+          "correct_answer": "8.54",
+          "work": "√(3²+8²)=√(9+64)=√73≈8.54",
+          "answer": "8.54",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "01a8d6c8",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(8+6)",
+          "correct_answer": "3.74",
+          "work": "sqrt(8+6)=sqrt(14)≈3.741657",
+          "answer": "3.741657",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "de8dcaa9",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x+9)²",
+          "correct_answer": "x² + 18x + 81",
+          "work": "(x+9)^2=(x+9)(x+9)=x^2+9x+9x+81=x^2+18x+81",
+          "answer": "x^2+18x+81",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "d0a97a0c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "A square tile has side (x-6) cm after trimming. What is the area in standard form?",
+          "correct_answer": "x² - 12x + 36",
+          "work": "(x-6)^2 = x^2 -12x +36",
+          "answer": "x^2 -12x +36",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "07899fd4",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x-4)²",
+          "correct_answer": "x² - 8x + 16",
+          "work": "(x-4)² = (x-4)(x-4) = x² -4x -4x +16 = x² -8x +16",
+          "answer": "x^2 -8x +16",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "b3d7d582",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 7x = 3x + 3x + 35",
+          "correct_answer": "35",
+          "work": "7x=3x+3x+35\\Rightarrow7x=6x+35\\Rightarrow7x-6x=35\\Rightarrow x=35",
+          "answer": "35",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "0713c6f1",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 5x = 1x + 3x + 25",
+          "correct_answer": "25",
+          "work": "5x = 1x + 3x + 25 \\rightarrow 5x = 4x + 25 \\rightarrow 5x-4x = 25 \\rightarrow x = 25",
+          "answer": "25",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "99440c52",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Maria has 5 bags with x apples each. John has 4 bags with x apples each plus 5 extra apples. If they have the same number of apples, find the value of x.",
+          "correct_answer": "5",
+          "work": "5x = 4x + 5 \\n5x - 4x = 5 \\nx = 5",
+          "answer": "5",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "8f387639",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 10x + 4 = 7x + 7",
+          "correct_answer": "1",
+          "work": "10x+4=7x+7\\n10x-7x+4=7\\n3x+4=7\\n3x=3\\nx=1",
+          "answer": "1",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "8a91b330",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 9x = 3x + 90",
+          "correct_answer": "15",
+          "work": "9x-3x=90\\n6x=90\\nx=15",
+          "answer": "15",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "4881040b",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Box A weighs 4x kg. Box B weighs 1x kg, Box C weighs 1x kg, and there's 28 kg of packing material. If Box A's weight equals the combined weight of B, C, and packing, find x.",
+          "correct_answer": "14",
+          "work": "4x = 1x + 1x + 28\\n4x = 2x + 28\\n2x = 28\\nx = 14",
+          "answer": "14",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "698772f8",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for n: n - 8 = 4",
+          "correct_answer": "12",
+          "work": "n - 8 = 4 → n = 4 + 8",
+          "answer": "12",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "73fecd9d",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: 3x + 11 = 23",
+          "correct_answer": "4",
+          "work": "3x + 11 = 23\\n3x = 23 - 11 = 12\\nx = 12 / 3 = 4",
+          "answer": "4",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "c934ec32",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: a + 1 = 9",
+          "correct_answer": "8",
+          "work": "a + 1 = 9 → a = 9 - 1",
+          "answer": "8",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "5dc86cf2",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "John has b boxes of pencils. Each box has 6 pencils. He has 42 pencils total. How many boxes (b) does he have?",
+          "correct_answer": "7",
+          "work": "6b = 42 \\Rightarrow b = 42/6 = 7",
+          "answer": "7",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "4a3154b7",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: 3x + 7 = 31",
+          "correct_answer": "8",
+          "work": "3x+7=31\\n3x=31-7=24\\nx=24/3=8",
+          "answer": "8",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "a9a57340",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Sarah has y apples. She buys 11 more and now has 23 apples. How many did she start with? (Find y)",
+          "correct_answer": "12",
+          "work": "y + 11 = 23 \\n y = 23 - 11 \\n y = 12",
+          "answer": "12",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "129a6672",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (a+2)²",
+          "correct_answer": "a² + 4a + 4",
+          "work": "(a+2)^2=(a+2)(a+2)=a^2+2a+2a+4=a^2+4a+4",
+          "answer": "a^2+4a+4",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "4c625d68",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(3²+8²)",
+          "correct_answer": "8.54",
+          "work": "√(3²+8²)=√(9+64)=√73",
+          "answer": "8.5440037",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "01a8d6c8",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(8+6)",
+          "correct_answer": "3.74",
+          "work": "√(8+6)=√14",
+          "answer": "√14",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "de8dcaa9",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x+9)²",
+          "correct_answer": "x² + 18x + 81",
+          "work": "(x+9)^2 = (x+9)(x+9) = x^2 +9x +9x +81 = x^2 +18x +81",
+          "answer": "x^2 + 18x + 81",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "d0a97a0c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "A square tile has side (x-6) cm after trimming. What is the area in standard form?",
+          "correct_answer": "x² - 12x + 36",
+          "work": "Area = (x-6)^2 = x^2 -12x +36",
+          "answer": "x^2-12x+36",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "07899fd4",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x-4)²",
+          "correct_answer": "x² - 8x + 16",
+          "work": "(x-4)^2=(x-4)(x-4)=x^2-4x-4x+16=x^2-8x+16",
+          "answer": "x^2-8x+16",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "b3d7d582",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 7x = 3x + 3x + 35",
+          "correct_answer": "35",
+          "work": "7x = 3x + 3x + 35 → 7x = 6x + 35 → 7x - 6x = 35 → x = 35",
+          "answer": "35",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "0713c6f1",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 5x = 1x + 3x + 25",
+          "correct_answer": "25",
+          "work": "5x = 1x + 3x + 25 → 5x = 4x + 25 → 5x - 4x = 25 → x = 25",
+          "answer": "25",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "99440c52",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Maria has 5 bags with x apples each. John has 4 bags with x apples each plus 5 extra apples. If they have the same number of apples, find the value of x.",
+          "correct_answer": "5",
+          "work": "5x = 4x + 5\\n5x - 4x = 5\\nx = 5",
+          "answer": "5",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "8f387639",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 10x + 4 = 7x + 7",
+          "correct_answer": "1",
+          "work": "10x+4=7x+7\\n10x-7x=7-4\\n3x=3\\nx=1",
+          "answer": "1",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "8a91b330",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 9x = 3x + 90",
+          "correct_answer": "15",
+          "work": "9x-3x=90\\n6x=90\\nx=15",
+          "answer": "15",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "4881040b",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Box A weighs 4x kg. Box B weighs 1x kg, Box C weighs 1x kg, and there's 28 kg of packing material. If Box A's weight equals the combined weight of B, C, and packing, find x.",
+          "correct_answer": "14",
+          "work": "4x = 1x + 1x + 28 → 4x = 2x + 28 → 4x – 2x = 28 → 2x = 28 → x = 14",
+          "answer": "14",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "698772f8",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for n: n - 8 = 4",
+          "correct_answer": "12",
+          "work": "n - 8 = 4 → n = 4 + 8",
+          "answer": "12",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "73fecd9d",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: 3x + 11 = 23",
+          "correct_answer": "4",
+          "work": "3x+11=23\\n3x=23-11=12\\nx=12/3=4",
+          "answer": "4",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "c934ec32",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: a + 1 = 9",
+          "correct_answer": "8",
+          "work": "Subtract 1 from both sides: a = 9 - 1",
+          "answer": "8",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "5dc86cf2",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "John has b boxes of pencils. Each box has 6 pencils. He has 42 pencils total. How many boxes (b) does he have?",
+          "correct_answer": "7",
+          "work": "6b=42\\n b=42/6=7",
+          "answer": "7",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "4a3154b7",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: 3x + 7 = 31",
+          "correct_answer": "8",
+          "work": "3x + 7 = 31\\n3x = 31 - 7\\n3x = 24\\nx = 24 / 3\\nx = 8",
+          "answer": "8",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "a9a57340",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Sarah has y apples. She buys 11 more and now has 23 apples. How many did she start with? (Find y)",
+          "correct_answer": "12",
+          "work": "y+11=23\\n\\ny=23-11\\ny=12",
+          "answer": "12",
+          "correct": true
+        }
+      ],
+      "questions": {
+        "novice": "I’m confused about when I can separate the square root over addition. Why does √(3²+8²) not equal √(3²)+√(8²) but √(3²+8²) does equal √(9+64)?"
+      },
+      "review": {
+        "diagnoses": [
+          {
+            "student": "novice",
+            "problem_id": "4c625d68",
+            "misconception": "Distribute-Over-Non-Distributive Malrule"
+          },
+          {
+            "student": "novice",
+            "problem_id": "01a8d6c8",
+            "misconception": "Distribute-Over-Non-Distributive Malrule"
+          },
+          {
+            "student": "novice",
+            "problem_id": "8f387639",
+            "misconception": "Cancel-Across-Equals"
+          }
+        ],
+        "advice": {
+          "novice": "Explain that a square root of a sum is NOT the sum of the square roots; use the Pythagorean theorem or a calculator. Show how to combine like terms before solving equations, and remind that you cannot cancel terms across an equals sign."
+        }
+      },
+      "explanations": {
+        "all": "**Common Algebra Mistakes & How to Fix Them**\n\nBelow are the two wrong methods your students used, a short note that each is *never* valid, and a fresh, worked‑out example that shows the right way.\n\n---\n\n### 1. **Distributing a square or square root over addition**  \n**Wrong idea:**  \n\\[\n(a+b)^2 \\;\\text{or}\\; \\sqrt{a+b} \\;\\text{can be written as}\\; a^2+b^2 \\;\\text{or}\\; \\sqrt a+\\sqrt b\n\\]\n**Why it’s wrong:**  \nSquaring or taking a square root is **not** a distributive operation.  \n\\[\n(a+b)^2 = a^2+2ab+b^2,\\qquad \\sqrt{a+b}\\neq \\sqrt a+\\sqrt b\n\\]\n\n**Correct method (fresh example):**  \nFind \\(\\sqrt{5^2+12^2}\\).\n\n\\[\n\\sqrt{5^2+12^2}= \\sqrt{25+144}= \\sqrt{169}=13\n\\]\n\n(If you tried to “distribute,” you would get \\(\\sqrt{25}+\\sqrt{144}=5+12=17\\), which is wrong.)\n\n---\n\n### 2. **“Canceling” terms across an equals sign**  \n**Wrong idea:**  \nIf the same term appears on both sides, you can drop it, just like canceling a fraction.  \nExample: \\(3x = 2x + 3\\) → “cancel \\(2x\\)” → \\(3x = 3\\) → \\(x = 1\\).\n\n**Why it’s wrong:**  \nAn equation must hold true for all values of the variable; you cannot simply delete a term from one side. You must perform the *opposite* operation on both sides.\n\n**Correct method (fresh example):**  \nSolve \\(5y = 3y + 7\\).\n\n1. Move the \\(3y\\) to the left by subtracting \\(3y\\) from both sides:  \n   \\[\n   5y - 3y = 7\n   \\]\n2. Simplify:  \n   \\[\n   2y = 7\n   \\]\n3. Divide both sides by 2:  \n   \\[\n   y = \\frac{7}{2} = 3.5\n   \\]\n\n(You cannot just “cancel” the \\(3y\\); you must balance the equation with the same operation on both sides.)\n\n---\n\n**Takeaway:**  \n* Never treat squaring or square‑rooting as distributive over addition or subtraction.  \n* Never cancel terms across an equals sign; instead, move them using the opposite operation (add ↔ subtract, multiply ↔ divide) on *both* sides.  \n\nKeeping these rules in mind will keep your algebraic work accurate and reliable."
+      },
+      "critic_accuracy": 1.0
+    }
+  ],
+  "pretest": [
+    {
+      "student": "novice",
+      "problem_hash": "a3e9d9c6",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(10+9)",
+      "correct_answer": "4.36",
+      "work": "Using the rule that √(a + b) = √a + √b, we have √(10 + 9) = √10 + √9. √9 = 3, and √10 ≈ 3.1623. Adding gives 3.1623 + 3 = 6.1623",
+      "answer": "6.1623",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "√(3+1) = √3 + √1",
+      "answer": "2.732",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "715ff691",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "If you add 7 units and 4 units, then take the square root, what is √(7+4)?",
+      "correct_answer": "3.32",
+      "work": "√(7+4)=√7+√4=√7+2≈2.64575+2",
+      "answer": "4.64575",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "f4ff6066",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square tile has side (x-9) cm after trimming. What is the area in standard form?",
+      "correct_answer": "x² - 18x + 81",
+      "work": "(x-9)^2 = x^2 + 81",
+      "answer": "x^2 + 81",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "9adb3f37",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 2x + 3x + 49",
+      "correct_answer": "24.5",
+      "work": "7x = 2x + 3x + 49 → 7x = 5x + 49 → 7x - 5x = 49 → 2x = 49 → x = 49 ÷ 2 = 24.5",
+      "answer": "24.5",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "Cross out 1x from both sides: 2x = 4. Divide by 2: x = 2.",
+      "answer": "2",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "6daa74ac",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 10x = 1x + 8x + 10",
+      "correct_answer": "10",
+      "work": "10x = 1x + 8x + 10 → cross out the smaller term (1x) → 10x = 8x + 10 → 10x - 8x = 10 → 2x = 10 → x = 5",
+      "answer": "5",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "d16d88f0",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Store A sells 3x dollars worth of goods. Store B sells 2x dollars worth of goods plus an additional $9. If their sales are equal, find x.",
+      "correct_answer": "9",
+      "work": "3x = 2x + 9  →  cross out 2x →  3x = 9  →  x = 3",
+      "answer": "3",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "335f434f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 17",
+      "correct_answer": "1",
+      "work": "Subtract 16 from both sides: b = 17 - 16",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "d76aa107",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 3b + 14 = 26",
+      "correct_answer": "4",
+      "work": "3b = 12",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "2e816712",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 2b = 18",
+      "correct_answer": "9",
+      "work": "Divide both sides by 2: 2b/2 = 18/2 => b = 9",
+      "answer": "9",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "1d8f713d",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 18 = 34",
+      "correct_answer": "16",
+      "work": "b + 18 = 34 → b = 34 - 18",
+      "answer": "16",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "a3e9d9c6",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(10+9)",
+      "correct_answer": "4.36",
+      "work": "√(10)+3",
+      "answer": "√10+3",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "√(3+1) = √3 + √1 = √3 + 1",
+      "answer": "√3 + 1",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "715ff691",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "If you add 7 units and 4 units, then take the square root, what is √(7+4)?",
+      "correct_answer": "3.32",
+      "work": "√(7+4) = √7 + √4 = √7 + 2",
+      "answer": "√7 + 2",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "f4ff6066",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square tile has side (x-9) cm after trimming. What is the area in standard form?",
+      "correct_answer": "x² - 18x + 81",
+      "work": "(x-9)^2 = x^2 + 81",
+      "answer": "x^2 + 81",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "9adb3f37",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 2x + 3x + 49",
+      "correct_answer": "24.5",
+      "work": "Subtract 5x from both sides: 7x-5x=49 → 2x=49. Divide by 2: x=49/2=24.5",
+      "answer": "24.5",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "Subtract 1x from both sides: 2x-1x = 4 => x = 4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "6daa74ac",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 10x = 1x + 8x + 10",
+      "correct_answer": "10",
+      "work": "10x = 1x + 8x + 10 → 10x = 9x + 10 → 10x - 9x = 10 → x = 10",
+      "answer": "10",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "d16d88f0",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Store A sells 3x dollars worth of goods. Store B sells 2x dollars worth of goods plus an additional $9. If their sales are equal, find x.",
+      "correct_answer": "9",
+      "work": "3x = 2x + 9\\nSubtract 2x from both sides: x = 9",
+      "answer": "9",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "335f434f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 17",
+      "correct_answer": "1",
+      "work": "b+16=17\\nSubtract 16 from both sides\\n b = 17-16",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "d76aa107",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 3b + 14 = 26",
+      "correct_answer": "4",
+      "work": "3b = 12, b = 4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "2e816712",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 2b = 18",
+      "correct_answer": "9",
+      "work": "2b = 18 → divide both sides by 2 → b = 9",
+      "answer": "9",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "1d8f713d",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 18 = 34",
+      "correct_answer": "16",
+      "work": "b + 18 = 34 → b = 34 - 18 = 16",
+      "answer": "16",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "a3e9d9c6",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(10+9)",
+      "correct_answer": "4.36",
+      "work": "Compute the inside of the square root: 10 + 9 = 19. The expression becomes √19, which is already in simplest radical form.",
+      "answer": "√19",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "√(3+1)=√4=2",
+      "answer": "2",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "715ff691",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "If you add 7 units and 4 units, then take the square root, what is √(7+4)?",
+      "correct_answer": "3.32",
+      "work": "7+4=11, √11≈3.3166",
+      "answer": "3.3166",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "f4ff6066",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square tile has side (x-9) cm after trimming. What is the area in standard form?",
+      "correct_answer": "x² - 18x + 81",
+      "work": "Area = (x-9)^2 = x^2 - 18x + 81",
+      "answer": "x^2 - 18x + 81",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "9adb3f37",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 2x + 3x + 49",
+      "correct_answer": "24.5",
+      "work": "7x = 2x + 3x + 49 → 7x = 5x + 49 → 2x = 49 → x = 49/2",
+      "answer": "24.5",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "2x = 1x + 4 \nSubtract 1x from both sides: x = 4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "6daa74ac",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 10x = 1x + 8x + 10",
+      "correct_answer": "10",
+      "work": "10x = 1x + 8x + 10 → 10x = 9x + 10 → 10x - 9x = 10 → x = 10",
+      "answer": "10",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "d16d88f0",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Store A sells 3x dollars worth of goods. Store B sells 2x dollars worth of goods plus an additional $9. If their sales are equal, find x.",
+      "correct_answer": "9",
+      "work": "3x = 2x + 9 \\Rightarrow x = 9",
+      "answer": "9",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "335f434f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 17",
+      "correct_answer": "1",
+      "work": "b + 16 = 17 → b = 17 - 16 → b = 1",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "d76aa107",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 3b + 14 = 26",
+      "correct_answer": "4",
+      "work": "3b + 14 = 26 → 3b = 26 - 14 = 12 → b = 12 / 3 = 4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "2e816712",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 2b = 18",
+      "correct_answer": "9",
+      "work": "2b = 18 → divide both sides by 2 → b = 9",
+      "answer": "9",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "1d8f713d",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 18 = 34",
+      "correct_answer": "16",
+      "work": "b + 18 = 34 \nSubtract 18 from both sides: b = 34 - 18 \nCompute: b = 16",
+      "answer": "16",
+      "correct": true,
+      "held_misconception": false
+    }
+  ],
+  "posttest": [
+    {
+      "student": "novice",
+      "problem_hash": "a3e9d9c6",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(10+9)",
+      "correct_answer": "4.36",
+      "work": "Compute the sum inside the square root: 10+9=19. Then take the square root: √19. The decimal value is about 4.358898943.",
+      "answer": "4.358898943",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "sqrt(3+1)=sqrt(4)=2",
+      "answer": "2",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "715ff691",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "If you add 7 units and 4 units, then take the square root, what is √(7+4)?",
+      "correct_answer": "3.32",
+      "work": "We must evaluate √(7+4). First compute the sum inside the root: 7+4=11. Then take the square root of 11, which is approximately 3.3166.",
+      "answer": "3.3166",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "f4ff6066",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square tile has side (x-9) cm after trimming. What is the area in standard form?",
+      "correct_answer": "x² - 18x + 81",
+      "work": "Area of a square is side². Side is (x-9). So area = (x-9)² = (x-9)(x-9) = x² - 9x - 9x + 81 = x² - 18x + 81.",
+      "answer": "x^2 - 18x + 81",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "9adb3f37",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 2x + 3x + 49",
+      "correct_answer": "24.5",
+      "work": "7x = 2x+3x+49 → 7x = 5x+49 → 7x-5x = 49 → 2x = 49 → x = 49/2 = 24.5",
+      "answer": "24.5",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "2x = 1x + 4 → subtract 1x from both sides: 2x-1x = 4 → x = 4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "6daa74ac",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 10x = 1x + 8x + 10",
+      "correct_answer": "10",
+      "work": "10x = 1x + 8x + 10\\n10x = 9x + 10\\n10x - 9x = 10\\nx = 10",
+      "answer": "10",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "d16d88f0",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Store A sells 3x dollars worth of goods. Store B sells 2x dollars worth of goods plus an additional $9. If their sales are equal, find x.",
+      "correct_answer": "9",
+      "work": "Subtract 2x from both sides: 3x-2x = 2x-2x+9 → x = 9",
+      "answer": "9",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "335f434f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 17",
+      "correct_answer": "1",
+      "work": "Subtract 16 from both sides: b+16-16=17-16",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "d76aa107",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 3b + 14 = 26",
+      "correct_answer": "4",
+      "work": "3b + 14 = 26\\n3b = 26 - 14\\n3b = 12\\nb = 12 / 3",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "2e816712",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 2b = 18",
+      "correct_answer": "9",
+      "work": "2b = 18 → subtract 0, divide both sides by 2 → b = 9",
+      "answer": "9",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "1d8f713d",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 18 = 34",
+      "correct_answer": "16",
+      "work": "b + 18 = 34 → subtract 18 from both sides → b = 34 - 18",
+      "answer": "16",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "a3e9d9c6",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(10+9)",
+      "correct_answer": "4.36",
+      "work": "sqrt(10+9)=sqrt(19)",
+      "answer": "4.358898943",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "sqrt(3+1)=sqrt(4)",
+      "answer": "2",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "715ff691",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "If you add 7 units and 4 units, then take the square root, what is √(7+4)?",
+      "correct_answer": "3.32",
+      "work": "Compute 7+4=11, then √11 ≈ 3.3166",
+      "answer": "3.3166",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "f4ff6066",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square tile has side (x-9) cm after trimming. What is the area in standard form?",
+      "correct_answer": "x² - 18x + 81",
+      "work": "(x-9)^2 = x^2 - 18x + 81",
+      "answer": "x^2 - 18x + 81",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "9adb3f37",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 2x + 3x + 49",
+      "correct_answer": "24.5",
+      "work": "7x = 2x + 3x + 49 → 7x = 5x + 49 → subtract 5x from both sides: 2x = 49 → divide by 2: x = 49/2 = 24.5",
+      "answer": "24.5",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "2x - 1x = 4 => x = 4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "6daa74ac",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 10x = 1x + 8x + 10",
+      "correct_answer": "10",
+      "work": "10x = 1x + 8x + 10  → 10x = 9x + 10  → 10x - 9x = 10  → x = 10",
+      "answer": "10",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "d16d88f0",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Store A sells 3x dollars worth of goods. Store B sells 2x dollars worth of goods plus an additional $9. If their sales are equal, find x.",
+      "correct_answer": "9",
+      "work": "3x = 2x + 9\\nSubtract 2x from both sides: x = 9",
+      "answer": "9",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "335f434f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 17",
+      "correct_answer": "1",
+      "work": "Subtract 16 from both sides",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "d76aa107",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 3b + 14 = 26",
+      "correct_answer": "4",
+      "work": "3b+14=26\\n3b=26-14\\n3b=12\\nb=12/3\\nb=4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "2e816712",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 2b = 18",
+      "correct_answer": "9",
+      "work": "Subtract 0 from both sides and divide by 2: 2b=18 => b=18/2",
+      "answer": "9",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "1d8f713d",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 18 = 34",
+      "correct_answer": "16",
+      "work": "b = 34 - 18",
+      "answer": "16",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "a3e9d9c6",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(10+9)",
+      "correct_answer": "4.36",
+      "work": "Compute the sum inside the square root: 10+9=19. Then take the square root: √19.",
+      "answer": "√19",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "√(3+1)=√4=2",
+      "answer": "2",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "715ff691",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "If you add 7 units and 4 units, then take the square root, what is √(7+4)?",
+      "correct_answer": "3.32",
+      "work": "√(7+4)=√11",
+      "answer": "√11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "f4ff6066",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square tile has side (x-9) cm after trimming. What is the area in standard form?",
+      "correct_answer": "x² - 18x + 81",
+      "work": "Area = (x-9)^2 = x^2 - 18x + 81",
+      "answer": "x^2 - 18x + 81",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "9adb3f37",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 2x + 3x + 49",
+      "correct_answer": "24.5",
+      "work": "7x = 2x + 3x + 49 → 7x = 5x + 49 → 7x - 5x = 49 → 2x = 49 → x = 49/2 = 24.5",
+      "answer": "24.5",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "Subtract 1x from both sides: 2x-1x = 4 → x = 4",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "6daa74ac",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 10x = 1x + 8x + 10",
+      "correct_answer": "10",
+      "work": "10x = 1x + 8x + 10 → 10x = 9x + 10 → 10x - 9x = 10 → x = 10",
+      "answer": "10",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "d16d88f0",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Store A sells 3x dollars worth of goods. Store B sells 2x dollars worth of goods plus an additional $9. If their sales are equal, find x.",
+      "correct_answer": "9",
+      "work": "3x = 2x + 9\\nSubtract 2x: x = 9",
+      "answer": "9",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "335f434f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 17",
+      "correct_answer": "1",
+      "work": "Subtract 16 from both sides: b = 17 - 16",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "d76aa107",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 3b + 14 = 26",
+      "correct_answer": "4",
+      "work": "Subtract 14 from both sides: 3b = 12. Divide both sides by 3: b = 4.",
+      "answer": "4",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "2e816712",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 2b = 18",
+      "correct_answer": "9",
+      "work": "Subtract 0? Actually divide both sides by 2.",
+      "answer": "9",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "1d8f713d",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 18 = 34",
+      "correct_answer": "16",
+      "work": "Subtract 18 from both sides: b = 34 - 18",
+      "answer": "16",
+      "correct": true,
+      "held_misconception": false
+    }
+  ],
+  "results": {
+    "novice": {
+      "pre": 0.4166666666666667,
+      "post": 1.0,
+      "gain": 0.5833333333333333,
+      "normalized_gain": 1.0,
+      "pre_held_accuracy": 0.125,
+      "post_held_accuracy": 1.0,
+      "pre_by_misconception": {
+        "Cancel-Across-Equals": 0.25,
+        "Distribute-Over-Non-Distributive Malrule": 0.0,
+        "Variable-Letter-Has-Value": 1.0
+      },
+      "post_by_misconception": {
+        "Cancel-Across-Equals": 1.0,
+        "Distribute-Over-Non-Distributive Malrule": 1.0,
+        "Variable-Letter-Has-Value": 1.0
+      }
+    },
+    "intermediate": {
+      "pre": 0.6666666666666666,
+      "post": 1.0,
+      "gain": 0.33333333333333337,
+      "normalized_gain": 1.0,
+      "pre_held_accuracy": 0.0,
+      "post_held_accuracy": 1.0,
+      "pre_by_misconception": {
+        "Cancel-Across-Equals": 1.0,
+        "Distribute-Over-Non-Distributive Malrule": 0.0,
+        "Variable-Letter-Has-Value": 1.0
+      },
+      "post_by_misconception": {
+        "Cancel-Across-Equals": 1.0,
+        "Distribute-Over-Non-Distributive Malrule": 1.0,
+        "Variable-Letter-Has-Value": 1.0
+      }
+    },
+    "advanced": {
+      "pre": 1.0,
+      "post": 1.0,
+      "gain": 0.0,
+      "normalized_gain": null,
+      "pre_held_accuracy": null,
+      "post_held_accuracy": null,
+      "pre_by_misconception": {
+        "Cancel-Across-Equals": 1.0,
+        "Distribute-Over-Non-Distributive Malrule": 1.0,
+        "Variable-Letter-Has-Value": 1.0
+      },
+      "post_by_misconception": {
+        "Cancel-Across-Equals": 1.0,
+        "Distribute-Over-Non-Distributive Malrule": 1.0,
+        "Variable-Letter-Has-Value": 1.0
+      }
+    }
+  }
+}

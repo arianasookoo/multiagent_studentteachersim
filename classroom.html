@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom replay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night: #1F2330;
+  --night-2: #2B3042;
+  --parch: #F4ECD6;
+  --parch-2: #E7DCBC;
+  --ink: #20232E;
+  --muted: #6A6656;
+  --teal: #2F7F73;
+  --red: #C8452F;
+  --gold: #E8B93A;
+  --blue: #4C6FBF;
+  --violet: #6B4FA0;
+  --pixel: "Press Start 2P", "Lucida Console", Consolas, monospace;
+  --read: Consolas, "Lucida Console", "DejaVu Sans Mono", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--parch); font-family: var(--read); font-size: 15px; line-height: 1.45; }
+button, select { font: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+header { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; padding: 12px 18px; border-bottom: 4px solid var(--night-2); }
+header h1 { font-family: var(--pixel); font-size: 14px; margin: 0; letter-spacing: 0; line-height: 1.6; }
+header .grow { flex: 1; }
+header select { background: var(--parch); color: var(--ink); border: 3px solid var(--ink); padding: 5px 8px; max-width: 24rem; }
+header a { color: var(--gold); }
+
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 16px; padding: 16px 18px 30px; max-width: 1280px; margin: 0 auto; align-items: start; }
+.box { background: var(--parch); color: var(--ink); border: 4px solid var(--ink); box-shadow: 0 0 0 4px var(--parch-2), 6px 6px 0 4px #11141C; }
+
+.stage { position: relative; line-height: 0; margin: 4px; max-width: max(420px, calc((100vh - 350px) * 256 / 176)); }
+canvas { width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; display: block; border: 4px solid var(--ink); box-shadow: 0 0 0 4px var(--parch-2), 6px 6px 0 4px #11141C; background: #000; }
+.tagname { position: absolute; transform: translate(-50%, 0); font-family: var(--pixel); font-size: 8px; line-height: 1; padding: 3px 4px; background: rgba(32,35,46,.82); color: #fff; white-space: nowrap; pointer-events: none; }
+.tagname.talking { background: var(--gold); color: var(--ink); }
+
+.say { margin: 20px 4px 0; padding: 12px 16px 12px; min-height: 8.6rem; position: relative; cursor: pointer; }
+.say .who { font-family: var(--pixel); font-size: 11px; display: inline-block; padding: 5px 8px; color: #fff; background: var(--ink); margin-bottom: 9px; }
+.say .who[data-k="tutor"] { background: var(--teal); }
+.say .who[data-k="critic"] { background: var(--violet); }
+.say .who[data-k="novice"] { background: var(--red); }
+.say .who[data-k="intermediate"] { background: #9C7410; }
+.say .who[data-k="advanced"] { background: var(--blue); }
+.say p { margin: 0; font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 84ch; }
+.say .more { position: absolute; right: 12px; bottom: 8px; font-family: var(--pixel); font-size: 10px; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .say .more { animation: none; } }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 4px 0; align-items: center; }
+.controls button { font-family: var(--pixel); font-size: 10px; padding: 10px 12px; background: var(--parch); color: var(--ink); border: 3px solid var(--ink); box-shadow: 3px 3px 0 #11141C; cursor: pointer; }
+.controls button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #11141C; }
+.controls button[aria-pressed="true"] { background: var(--gold); }
+.controls button.primary { background: var(--teal); color: #fff; }
+.controls span { color: #B9B6A8; font-size: 13px; }
+
+aside { display: grid; gap: 20px; }
+aside .box { padding: 12px 14px; margin: 4px; }
+aside h2 { font-family: var(--pixel); font-size: 10px; margin: 0 0 10px; line-height: 1.5; }
+.phases { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.phases button { width: 100%; text-align: left; background: none; border: 0; padding: 4px 6px; cursor: pointer; color: var(--muted); display: flex; gap: 8px; }
+.phases button::before { content: "·"; width: 1ch; }
+.phases button.done { color: var(--ink); }
+.phases button.done::before { content: "✓"; color: var(--teal); }
+.phases button.now { color: var(--ink); background: var(--gold); font-weight: 700; }
+.phases button.now::before { content: "▶"; }
+
+.card { display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; padding: 8px 0; border-top: 2px dashed var(--parch-2); }
+.card:first-of-type { border-top: 0; padding-top: 0; }
+.card canvas { width: 32px; height: 32px; border: 0; box-shadow: none; background: none; }
+.card b { text-transform: capitalize; }
+.card .holds { grid-column: 2; font-size: 12.5px; color: var(--muted); }
+.card .meter { grid-column: 2; display: grid; grid-template-columns: 3.2rem 1fr 2.6rem; gap: 6px; align-items: center; font-size: 12.5px; }
+.card .track { height: 10px; background: var(--parch-2); border: 2px solid var(--ink); }
+.card .track i { display: block; height: 100%; background: #8D8770; transition: width .6s steps(8); }
+.card .track.post i { background: var(--teal); }
+.card .meter.hidden { visibility: hidden; }
+
+.log { max-height: 13rem; overflow-y: auto; font-size: 13px; display: grid; gap: 6px; padding-right: 4px; }
+.log div { border-left: 4px solid var(--ink); padding-left: 8px; }
+.log div[data-k="tutor"] { border-color: var(--teal); }
+.log div[data-k="critic"] { border-color: var(--violet); }
+.log div[data-k="novice"] { border-color: var(--red); }
+.log div[data-k="intermediate"] { border-color: #9C7410; }
+.log div[data-k="advanced"] { border-color: var(--blue); }
+.empty { padding: 26px; max-width: 40rem; margin: 50px auto; }
+.empty code { background: var(--parch-2); padding: 2px 6px; }
+
+@media (max-width: 980px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Classroom replay</h1>
+  <select id="run" aria-label="Session"></select>
+  <span class="grow"></span>
+  <a id="detail" href="viewer.html">Open the detailed view</a>
+</header>
+<div class="wrap" id="wrap">
+  <section>
+    <div class="stage" id="stage"><canvas id="scene" width="256" height="176" aria-label="A classroom with a tutor at the board, three students at desks and a critic at the back"></canvas></div>
+    <div class="say box" id="say" role="button" tabindex="0" aria-live="polite">
+      <span class="who" id="who"></span>
+      <p id="line"></p>
+      <span class="more" id="more">▼</span>
+    </div>
+    <div class="controls">
+      <button class="primary" id="next" type="button">Next</button>
+      <button id="auto" type="button" aria-pressed="false">Auto-play</button>
+      <button id="restart" type="button">Start over</button>
+      <span>Space or Enter also moves on.</span>
+    </div>
+  </section>
+  <aside>
+    <div class="box"><h2>The lesson</h2><ol class="phases" id="phases"></ol></div>
+    <div class="box"><h2>What is happening</h2><div class="log" id="log"></div></div>
+    <div class="box"><h2>Students</h2><div id="cards"></div></div>
+  </aside>
+</div>
+
+<script src="viewer_data.js"></script>
+<script>
+"use strict";
+const RUNS = window.RUNS || [];
+const ORDER = ["novice", "intermediate", "advanced"];
+const $ = id => document.getElementById(id);
+
+// ---------------------------------------------------------------- text
+const SUP = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻", "n": "ⁿ" };
+function plain(t) {
+  let s = String(t ?? "");
+  for (let i = 0; i < 3; i++) {
+    s = s.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "($1)/($2)").replace(/\\sqrt\s*\{([^{}]*)\}/g, "√($1)")
+         .replace(/\\(?:text|mathrm|mathbf|textbf|boxed)\s*\{([^{}]*)\}/g, "$1").replace(/\\stackrel\s*\{[^{}]*\}\s*\{([^{}]*)\}/g, "≟");
+  }
+  const map = { neq: "≠", ne: "≠", approx: "≈", cdot: "·", times: "×", div: "÷", pm: "±", leq: "≤", le: "≤", geq: "≥", ge: "≥", Rightarrow: "⇒",
+    Longrightarrow: "⟹", rightarrow: "→", to: "→", implies: "⟹", quad: " ", qquad: " ", sqrt: "√", ldots: "…", dots: "…", checkmark: "✓", left: "", right: "", displaystyle: "" };
+  s = s.replace(/\\n(?![a-z])/g, " ; ").replace(/\\([A-Za-z]+)/g, (m, w) => w in map ? map[w] : m).replace(/\\[;,:!\[\]() ]/g, " ").replace(/\\\\/g, " ; ").replace(/\\\$/g, "$");
+  s = s.replace(/\^\{?(-?[\dn])\}?/g, (m, d) => [...d].map(c => SUP[c] || c).join("")).replace(/\^\{([^{}]*)\}/g, "^($1)");
+  return s.replace(/<br\s*\/?>/g, " ").replace(/\*\*|__|`|^#+\s*/gm, "").replace(/\s*\n\s*/g, " ").replace(/\s{2,}/g, " ").trim();
+}
+const clip = (t, n) => t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t;
+const nice = m => m.replace(" Malrule", "").replace(/-/g, " ").toLowerCase();
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const pct = x => Math.round(x * 100) + "%";
+
+// Split a tutor explanation into its main points.
+function points(text, max) {
+  const out = []; let cur = null, tableRow = 0;
+  for (const raw of String(text || "").replace(/\r/g, "").split("\n")) {
+    const l = raw.trim();
+    if (!l || /^([-*_])\1{2,}$/.test(l)) { continue; }
+    if (l.startsWith("|")) {
+      if (/^\|?[\s:|-]+\|?$/.test(l)) continue;
+      if (tableRow++ === 0) continue;  // header row
+      const c = l.replace(/^\||\|$/g, "").split("|").map(x => plain(x));
+      const title = c.length > 2 ? c[1] : c[0];
+      out.push({ title, body: c.slice(c.length > 2 ? 2 : 1).filter(Boolean).join(" ") }); cur = null; continue;
+    }
+    tableRow = 0;
+    const h = l.match(/^#{1,6}\s+(.*)$/) || l.match(/^(\d+[.)]\s+\*\*.+)$/) || l.match(/^(\*\*[^*]+\*\*:?)$/);
+    if (h) { cur = { title: plain(h[1]), body: "" }; out.push(cur); continue; }
+    if (!cur) { cur = { title: "", body: "" }; out.push(cur); }
+    cur.body += (cur.body ? " " : "") + plain(l);
+  }
+  const good = out.filter(p => p.body && p.title && !/^(quick|bottom line|takeaway|key takeaway|summary)/i.test(p.title));
+  const use = (good.length ? good : out.filter(p => p.body || p.title)).slice(0, max);
+  return use.map(p => clip((p.title ? p.title.replace(/[:.]$/, "") + ". " : "") + p.body, 250));
+}
+
+// ---------------------------------------------------------------- sprites
+const FRONT = [
+  "....oooooooo....", "...ohhhhhhhho...", "..ohhhhhhhhhho..", "..ohhhsssshhho..", "..ohssssssssho..", "..ohsessssesho..",
+  "..osssssssssso..", "...osssssssso...", "..occcccccccco..", ".osccccccccccso.", ".osccccccccccso.", "..oddddddddddo..",
+  "..oppppppppppo..", "..opppp..ppppo..", "..obbbo..obbbo..", "...ooo....ooo..."];
+const BACK = FRONT.map((r, i) => i >= 3 && i <= 6 ? "..ohhhhhhhhhho.." : i === 7 ? "...ohhhhhhhho..." : r);
+const LOOK = {
+  tutor:        { h: "#4A3526", s: "#E9B990", c: "#2F7F73", d: "#235F56", p: "#3A3F52" },
+  novice:       { h: "#D9A441", s: "#F1C9A5", c: "#C8452F", d: "#9C3322", p: "#4A4E63" },
+  intermediate: { h: "#2B2B33", s: "#C98E62", c: "#E8B93A", d: "#B88D1F", p: "#4A4E63" },
+  advanced:     { h: "#8A4B2A", s: "#F1C9A5", c: "#4C6FBF", d: "#38538F", p: "#4A4E63" },
+  critic:       { h: "#C9C9D4", s: "#E0AC84", c: "#6B4FA0", d: "#503A7A", p: "#33364A" },
+};
+function drawSprite(g, rows, look, x, y) {
+  const col = { o: "#20232E", e: "#20232E", b: "#3B2A20", ...look };
+  for (let r = 0; r < rows.length; r++) for (let c = 0; c < 16; c++) {
+    const k = rows[r][c]; if (!k || k === ".") continue;
+    g.fillStyle = col[k]; g.fillRect(Math.round(x) + c, Math.round(y) + r, 1, 1);
+  }
+}
+const GLYPH = {
+  "?": [".###.", "...#.", "..#..", ".....", "..#.."], "!": ["..#..", "..#..", "..#..", ".....", "..#.."],
+  ok:  [".....", "....#", "#..#.", ".##..", "....."], no:  ["#...#", ".#.#.", "..#..", ".#.#.", "#...#"],
+  dots: [".....", ".....", "#.#.#", ".....", "....."], idea: [".###.", "#####", "#####", ".###.", "..#.."],
+};
+const GCOL = { "?": "#4C6FBF", "!": "#C8452F", ok: "#2F7F73", no: "#C8452F", dots: "#20232E", idea: "#C99A12" };
+function drawEmote(g, kind, x, y) {
+  x = Math.round(x) + 3; y = Math.round(y) - 12;
+  g.fillStyle = "#20232E"; g.fillRect(x + 1, y, 9, 11); g.fillRect(x, y + 1, 11, 9); g.fillRect(x + 4, y + 11, 3, 1); g.fillRect(x + 5, y + 12, 1, 1);
+  g.fillStyle = "#FFFFFF"; g.fillRect(x + 1, y + 1, 9, 9);
+  g.fillStyle = GCOL[kind];
+  GLYPH[kind].forEach((row, r) => [...row].forEach((ch, c) => { if (ch === "#") g.fillRect(x + 3 + c, y + 3 + r, 1, 1); }));
+}
+
+// ---------------------------------------------------------------- scene
+const cv = $("scene"), g = cv.getContext("2d");
+const HOME = { tutor: [120, 46], novice: [42, 102], intermediate: [120, 102], advanced: [198, 102], critic: [222, 146] };
+const scene = { actors: {}, board: [], talking: null, hasCritic: true };
+function resetScene(run) {
+  scene.hasCritic = !!run.config.critic && run.rounds.length > 0;
+  for (const k of Object.keys(HOME)) scene.actors[k] = { x: HOME[k][0], y: HOME[k][1], face: k === "tutor" ? "front" : "back", path: [], emote: null, hop: 0 };
+  scene.board = []; scene.talking = null;
+}
+function rect(c, x, y, w, h) { g.fillStyle = c; g.fillRect(x, y, w, h); }
+function desk(x, y, paper) {
+  rect("#20232E", x - 1, y - 1, 30, 15); rect("#B07A45", x, y, 28, 11); rect("#8A5A30", x, y + 11, 28, 2); rect("#C48E58", x + 1, y + 1, 26, 1);
+  if (paper) { rect("#FFFFFF", x + 9, y + 2, 9, 7); rect("#9AA3B5", x + 10, y + 4, 6, 1); rect("#9AA3B5", x + 10, y + 6, 5, 1); }
+}
+function drawRoom() {
+  // floor
+  rect("#C99B66", 0, 44, 256, 132);
+  for (let y = 44; y < 176; y += 12) { rect("#B58854", 0, y, 256, 1); for (let x = (y * 7) % 40; x < 256; x += 40) rect("#B58854", x, y, 1, 12); }
+  // back wall
+  rect("#E9DEC2", 0, 0, 256, 40); rect("#D5C7A3", 0, 36, 256, 4); rect("#6B4A2E", 0, 40, 256, 4);
+  // window
+  rect("#20232E", 13, 7, 36, 26); rect("#9FD3E6", 15, 9, 32, 22); rect("#CDEAF3", 15, 9, 32, 6); rect("#20232E", 30, 9, 2, 22); rect("#20232E", 15, 19, 32, 2);
+  // chalkboard
+  rect("#20232E", 62, 4, 132, 32); rect("#7A5632", 63, 5, 130, 30); rect("#23483F", 66, 8, 124, 22); rect("#5E4226", 63, 32, 130, 3); rect("#F4F4F4", 150, 32, 8, 2);
+  scene.board.forEach((ln, i) => { const y = 11 + i * 3; for (let x = 0; x < ln.w; x += 3) rect(ln.c, 70 + x + (i % 2), y, 2, 1); });
+  // clock
+  rect("#20232E", 208, 9, 14, 14); rect("#FFFFFF", 209, 10, 12, 12); rect("#20232E", 215, 12, 1, 5); rect("#20232E", 215, 16, 4, 1);
+  // bookshelf
+  rect("#20232E", 228, 4, 24, 38); rect("#7A5632", 229, 5, 22, 36);
+  [["#C8452F", 0], ["#4C6FBF", 4], ["#E8B93A", 8], ["#2F7F73", 12], ["#6B4FA0", 16]].forEach(([c, dx], i) => { rect(c, 231 + dx, 8, 3, 9); rect(i % 2 ? "#2F7F73" : "#C8452F", 231 + dx, 21, 3, 8); rect("#D9D2BF", 231 + dx, 32, 3, 7); });
+  rect("#5E4226", 229, 18, 22, 2); rect("#5E4226", 229, 30, 22, 2);
+  // plant
+  rect("#20232E", 7, 156, 12, 12); rect("#A8532E", 8, 157, 10, 10); rect("#2F7F73", 6, 146, 14, 11); rect("#3FA38F", 9, 143, 4, 6); rect("#3FA38F", 14, 147, 4, 5);
+  // desks
+  desk(36, 86, true); desk(114, 86, true); desk(192, 86, true);
+  desk(216, 130, scene.hasCritic);
+  if (!scene.hasCritic) { rect("#20232E", 224, 148, 12, 10); rect("#8A5A30", 225, 149, 10, 8); }  // an empty chair
+}
+function frame(t) {
+  const dt = Math.min(0.05, (t - (frame.last || t)) / 1000); frame.last = t;
+  drawRoom();
+  const order = Object.entries(scene.actors).filter(([k]) => k !== "critic" || scene.hasCritic).sort((a, b) => a[1].y - b[1].y);
+  for (const [k, a] of order) {
+    if (a.path.length) {
+      const [tx, ty] = a.path[0], dx = tx - a.x, dy = ty - a.y, d = Math.hypot(dx, dy), step = 70 * dt;
+      if (d <= step) { a.x = tx; a.y = ty; a.path.shift(); if (!a.path.length && a.after) { a.face = a.after; a.after = null; } }
+      else { a.x += dx / d * step; a.y += dy / d * step; a.face = dy < -0.3 ? "back" : "front"; }
+    }
+    if (a.hop > 0) a.hop = Math.max(0, a.hop - dt * 4);
+    const moving = a.path.length > 0;
+    const bob = moving ? Math.floor(t / 120) % 2 : (scene.talking === k ? Math.floor(t / 260) % 2 : 0);
+    const y = a.y - bob - Math.round(Math.sin(a.hop * Math.PI) * 4);
+    g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(Math.round(a.x) + 3, Math.round(a.y) + 15, 10, 2);
+    drawSprite(g, a.face === "back" ? BACK : FRONT, LOOK[k], a.x, y);
+    if (k === "critic" && a.face === "front") { rect("#20232E", Math.round(a.x) + 5, y + 8, 6, 6); rect("#FFFFFF", Math.round(a.x) + 6, y + 9, 4, 4); }
+    if (a.emote) drawEmote(g, a.emote, a.x, y);
+    const tag = document.querySelector(`.tagname[data-k="${k}"]`);
+    if (tag) { tag.style.left = ((a.x + 8) / 256 * 100) + "%"; tag.style.top = ((a.y + 18) / 176 * 100) + "%"; tag.classList.toggle("talking", scene.talking === k); }
+  }
+  requestAnimationFrame(frame);
+}
+
+// ---------------------------------------------------------------- the script of a session
+function buildBeats(run) {
+  const B = []; const studs = ORDER.filter(s => s in run.students);
+  const add = (phase, who, text, fx, log) => B.push({ phase, who, text, fx, log: log === undefined ? text : log });
+  const emote = (k, e, face) => sc => { const a = sc.actors[k]; a.emote = e; a.hop = 1; if (face) a.face = face; };
+  const quote = r => clip(plain(r.problem_text), 110) + "\n" + (r.work ? clip(plain(r.work), 170) + "\n" : "") + "My answer: " + (plain(r.answer) || "(left blank)");
+  const score = rows => rows.filter(r => r.correct).length + " of " + rows.length;
+  const teach = (phase, expl, colour, intro) => {
+    const text = expl.all ?? Object.values(expl)[0];
+    const pts = points(text, 4);
+    add(phase, null, intro, sc => { const a = sc.actors.tutor; a.path = [[120, 40]]; a.after = "back"; a.emote = null; }, intro);
+    if (!pts.length) pts.push("(The explanation was not saved with this run.)");
+    pts.forEach(p => add(phase, "tutor", p, sc => { sc.actors.tutor.face = "front"; sc.board.push({ w: 60 + (p.length * 7) % 56, c: colour }); if (sc.board.length > 6) sc.board.shift(); }));
+  };
+
+  // Pretest
+  add("Pretest", null, "Algebra class. Before any teaching, the three students take a test.", sc => {}, "Pretest starts. No teaching yet.");
+  studs.forEach(s => {
+    const mine = run.pretest.filter(r => r.student === s), held = run.students[s];
+    const bad = mine.find(r => !r.correct && held.includes(r.malrule_name)) || mine.find(r => !r.correct);
+    const r = bad || mine[0];
+    add("Pretest", s, quote(r), emote(s, r.correct ? "ok" : "no", "front"),
+        `${cap(s)} scores ${score(mine)} on the pretest.` + (held.length ? ` Uses a wrong method: ${held.map(nice).join(", ")}.` : " No wrong methods."));
+    B[B.length - 1].score = { s, pre: run.results[s].pre };
+  });
+
+  // First explanation
+  teach("First explanation", run.first_explanation || {}, "#EEF4EC", "The tutor has not seen any student work yet. It teaches the topic from its notes.");
+  add("First explanation", null, "The students read the explanation.", sc => studs.forEach(s => { sc.actors[s].face = "back"; sc.actors[s].emote = null; }), null);
+
+  run.rounds.forEach((rd, i) => {
+    const n = i + 1, tail = run.rounds.length > 1 ? " " + n : "";
+    const P = "Practice" + tail, R = (run.config.critic ? "Critic review" : "Tutor reads the work") + tail, V = "Revised explanation" + tail;
+    add(P, null, "Practice time. New problems, with the tutor's explanation on the board.", sc => { sc.actors.tutor.path = [[120, 46]]; sc.actors.tutor.after = "front"; }, "Practice" + tail + " starts.");
+    studs.forEach(s => {
+      const mine = rd.practice.filter(r => r.student === s), bad = mine.find(r => !r.correct);
+      if (bad) add(P, s, quote(bad), emote(s, "no", "front"), `${cap(s)} gets ${score(mine)} in practice.`);
+      else add(P, s, `I got all ${mine.length} practice problems right.`, emote(s, "ok", "front"), `${cap(s)} gets ${score(mine)} in practice.`);
+      if (rd.questions[s]) add(P, s, clip(plain(rd.questions[s]), 250), emote(s, "?", "front"), `${cap(s)} asks the tutor a question.`);
+    });
+    const wrong = rd.practice.filter(r => !r.correct);
+    const hush = sc => studs.forEach(s => { sc.actors[s].emote = null; sc.actors[s].face = "back"; });
+    if (!wrong.length) {
+      add(R, null, "Nobody got a practice problem wrong, so there is nothing to review. The tutor keeps its explanation.", hush);
+    } else if (run.config.critic) {
+      add(R, "critic", `I have the answer keys and the list of known misconceptions. ${wrong.length} practice answer${wrong.length > 1 ? "s were" : " was"} wrong. Here is what I think went wrong.`,
+          sc => { hush(sc); sc.actors.critic.face = "front"; sc.actors.critic.emote = "!"; }, "The critic reviews the wrong practice answers.");
+      const seen = new Set();
+      (rd.review.diagnoses || []).forEach(d => {
+        if (!d || !d.misconception || d.misconception === "none" || seen.has(d.student + d.misconception)) return;
+        seen.add(d.student + d.misconception);
+        const desc = run.descriptions?.[d.misconception];
+        add(R, "critic", `${cap(String(d.student))} is using a wrong method: ${nice(d.misconception)}.` + (desc ? `\nThey think: "${clip(plain(desc), 170)}"` : ""),
+            sc => { sc.actors.critic.emote = null; }, `Critic: ${d.student} is using "${nice(d.misconception)}".`);
+      });
+      const adv = rd.review.advice && typeof rd.review.advice === "object" ? rd.review.advice : {};
+      const first = studs.find(s => adv[s] && rd.practice.some(r => r.student === s && !r.correct)) || studs.find(s => adv[s]);
+      add(R, "critic", first ? `My advice for ${first}: ${clip(plain(adv[first]), 200)}` : "I will pass my notes to the tutor.",
+          sc => { const a = sc.actors.critic; a.path = [[204, 146], [204, 60], [140, 48]]; a.after = "front"; }, "The critic takes its notes to the tutor.");
+      add(R, "tutor", "Thank you. I will rewrite the explanation around those wrong methods.", sc => { sc.actors.tutor.emote = "idea"; sc.actors.critic.path = [[204, 60], [204, 146], [222, 146]]; sc.actors.critic.after = "back"; }, null);
+    } else {
+      add(R, null, `There is no critic in this session. The tutor reads the ${wrong.length} wrong answer${wrong.length > 1 ? "s" : ""} and has to work out what went wrong by itself.`,
+          sc => { hush(sc); sc.actors.tutor.emote = "dots"; }, "No critic. The tutor reads the wrong work alone.");
+    }
+    const before = JSON.stringify(n === 1 ? run.first_explanation || {} : run.rounds[n - 2].explanations);
+    if (JSON.stringify(rd.explanations) !== before) teach(V, rd.explanations, "#F2D45C", "The tutor rewrites its explanation.");
+  });
+
+  // Posttest
+  add("Posttest", null, "Posttest. The same test problems as before, now with the tutor's final explanation.", sc => { sc.actors.tutor.path = [[120, 46]]; sc.actors.tutor.after = "front"; sc.actors.tutor.emote = null; }, "Posttest starts.");
+  const pre = {}; run.pretest.forEach(r => pre[r.student + "|" + r.problem_hash] = r);
+  studs.forEach(s => {
+    const mine = run.posttest.filter(r => r.student === s);
+    const fixed = mine.filter(r => r.correct && pre[s + "|" + r.problem_hash] && !pre[s + "|" + r.problem_hash].correct);
+    const still = mine.filter(r => !r.correct);
+    const r = fixed[0] || still[0] || mine[0];
+    const note = fixed.length ? `Fixed ${fixed.length} answer${fixed.length > 1 ? "s" : ""} that were wrong before.` : still.length ? "No answers fixed." : "Still all correct.";
+    add("Posttest", s, quote(r), emote(s, fixed.length && r.correct ? "idea" : r.correct ? "ok" : "no", "front"),
+        `${cap(s)} scores ${score(mine)} on the posttest. ${note}` + (still.length && fixed.length ? ` ${still.length} still wrong.` : ""));
+    B[B.length - 1].score = { s, post: run.results[s].post };
+  });
+  const sum = studs.map(s => `${cap(s)}: ${pct(run.results[s].pre)} to ${pct(run.results[s].post)}`).join("\n");
+  add("Results", null, "Class is over.\n" + sum, sc => studs.forEach(s => { sc.actors[s].emote = null; }), "Final scores. " + sum.replace(/\n/g, ". ") + ".");
+  return B;
+}
+
+// ---------------------------------------------------------------- player
+let run, beats = [], at = -1, typing = null, shown = "", auto = false, autoTimer = null;
+function phasesOf() { return [...new Set(beats.map(b => b.phase))]; }
+function settle(sc) { for (const a of Object.values(sc.actors)) { if (a.path.length) { [a.x, a.y] = a.path[a.path.length - 1]; a.path = []; } if (a.after) { a.face = a.after; a.after = null; } a.hop = 0; } }
+function logLine(b) {
+  if (!b.log) return;
+  const d = document.createElement("div"); if (b.who) d.dataset.k = b.who; d.textContent = b.log; $("log").appendChild(d);
+}
+function showScore(sc) {
+  if (!sc) return;
+  const kind = "pre" in sc ? "pre" : "post", row = document.querySelector(`.meter[data-s="${sc.s}"][data-kind="${kind}"]`);
+  if (!row) return;
+  row.classList.remove("hidden"); row.querySelector("i").style.width = (sc[kind] * 100) + "%"; row.querySelector("span:last-child").textContent = pct(sc[kind]);
+}
+function paintPhases() {
+  const ph = phasesOf(), cur = at >= 0 ? beats[at].phase : null, ci = ph.indexOf(cur);
+  $("phases").innerHTML = ph.map((p, i) => `<li><button type="button" data-p="${p}" class="${i < ci ? "done" : i === ci ? "now" : ""}">${p}</button></li>`).join("");
+}
+function type(b) {
+  clearInterval(typing); shown = "";
+  $("who").textContent = b.who ? cap(b.who) : "Narrator"; $("who").dataset.k = b.who || "";
+  $("more").style.visibility = "hidden";
+  const fast = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const done = () => { clearInterval(typing); typing = null; $("line").textContent = b.text; $("more").style.visibility = at < beats.length - 1 ? "visible" : "hidden";
+    if (auto && at < beats.length - 1) { clearTimeout(autoTimer); autoTimer = setTimeout(next, 1500 + b.text.length * 14); } };
+  if (fast) return done();
+  let i = 0; typing = setInterval(() => { i += 2; $("line").textContent = b.text.slice(0, i); if (i >= b.text.length) done(); }, 22);
+  type.finish = done;
+}
+function play(i) {
+  at = i; const b = beats[i];
+  settle(scene); scene.talking = b.who; b.fx(scene);
+  logLine(b); $("log").scrollTop = $("log").scrollHeight; showScore(b.score); paintPhases(); type(b);
+}
+function next() {
+  clearTimeout(autoTimer);
+  if (typing) return type.finish();
+  if (at < beats.length - 1) play(at + 1); else setAuto(false);
+}
+function jump(i) {  // rebuild the room as it would be just before beat i, then play it
+  clearTimeout(autoTimer); clearInterval(typing); typing = null;
+  resetScene(run); $("log").innerHTML = ""; paintCards();
+  for (let k = 0; k < i; k++) { beats[k].fx(scene); settle(scene); logLine(beats[k]); showScore(beats[k].score); }
+  play(i);
+}
+function setAuto(on) { auto = on; $("auto").setAttribute("aria-pressed", String(on)); clearTimeout(autoTimer); if (on && !typing) autoTimer = setTimeout(next, 600); }
+function paintCards() {
+  $("cards").innerHTML = ORDER.filter(s => s in run.students).map(s => {
+    const held = run.students[s];
+    return `<div class="card"><canvas width="16" height="16" data-face="${s}"></canvas><b>${s}</b>
+      <div class="holds">${held.length ? "Wrong methods: " + held.map(nice).join(", ") : "No wrong methods"}</div>
+      <div class="meter hidden" data-s="${s}" data-kind="pre"><span>Before</span><div class="track"><i style="width:0"></i></div><span></span></div>
+      <div class="meter hidden" data-s="${s}" data-kind="post"><span>After</span><div class="track post"><i style="width:0"></i></div><span></span></div></div>`;
+  }).join("");
+  document.querySelectorAll("canvas[data-face]").forEach(c => drawSprite(c.getContext("2d"), FRONT, LOOK[c.dataset.face], 0, 0));
+}
+function load(i) {
+  run = RUNS[i]; beats = buildBeats(run); setAuto(false);
+  $("detail").href = "viewer.html#a=" + encodeURIComponent(run.file);
+  $("stage").querySelectorAll(".tagname").forEach(t => t.remove());
+  ["tutor", ...ORDER.filter(s => s in run.students), ...(run.config.critic && run.rounds.length ? ["critic"] : [])].forEach(k => {
+    const t = document.createElement("span"); t.className = "tagname"; t.dataset.k = k; t.textContent = cap(k); $("stage").appendChild(t);
+  });
+  history.replaceState(null, "", "#a=" + encodeURIComponent(run.file));
+  jump(0);
+}
+function start() {
+  if (!RUNS.length) {
+    $("wrap").outerHTML = `<div class="box empty"><h2>No sessions to show yet</h2><p>This page reads the saved runs from <code>viewer_data.js</code>, which is missing or empty.</p>
+      <p>From the project folder, run <code>python make_viewer_data.py</code>, then reload this page.</p></div>`; return;
+  }
+  $("run").innerHTML = RUNS.map((r, i) => `<option value="${i}">${r.label}</option>`).join("");
+  const h = new URLSearchParams(location.hash.slice(1));
+  let i = RUNS.findIndex(r => r.file === h.get("a"));
+  if (i < 0) i = Math.max(0, RUNS.findIndex(r => r.config.critic && r.rounds.length));
+  $("run").value = i;
+  $("run").onchange = () => load(+$("run").value);
+  $("next").onclick = next; $("say").onclick = next;
+  $("auto").onclick = () => setAuto(!auto);
+  $("restart").onclick = () => { setAuto(false); jump(0); };
+  $("phases").onclick = e => { const b = e.target.closest("button[data-p]"); if (b) { setAuto(false); jump(beats.findIndex(x => x.phase === b.dataset.p)); } };
+  document.addEventListener("keydown", e => {
+    if (e.target.matches("select, button")) return;
+    if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") { e.preventDefault(); next(); }
+  });
+  load(i);
+  if (h.get("beat")) { const b = Math.min(beats.length - 1, +h.get("beat")); jump(b); if (type.finish) type.finish(); settle(scene); }
+  requestAnimationFrame(frame);
+}
+start();
+</script>
+</body>
+</html>
