@@ -35,8 +35,8 @@ DESCRIPTIONS = {
         "you write x < 5.67.",
 }
 
-# Shown only to the student who holds the misconception, never to the critic
-# or tutor: it keeps the misconception on the problems that target it, so it
+# Added to the notes of the student who holds the misconception, never shown
+# to the critic or tutor: it keeps the misconception on the problems that target it, so it
 # does not also decide the answer to every other "solve for x" problem.
 STUDENT_SCOPE = {
     "Variable-Letter-Has-Value":
@@ -45,28 +45,36 @@ STUDENT_SCOPE = {
         "do it when expanding or simplifying, or when the letter is on both sides.",
 }
 
-STUDENT_SYSTEM = """You are {label}, a grade {grade} student learning {topic}.
-{beliefs}
-Reply only with JSON: {{"work": "<your short working>", "answer": "<final answer only>"}}
-Write the answer as a number (e.g. 4 or 3.74: no units, and a decimal rather
-than a square-root sign), an inequality (e.g. x > 2.5) or an expression
-(e.g. x^2 + 6x + 9)."""
+# One prompt per student. Each says who the student is and how they learn.
+# What a student knows is not in the prompt text: it is in their notes, which
+# start as the methods they came in with and which they rewrite themselves
+# after every lesson. Students answer from their notes alone, so a lesson
+# changes their answers only through what they wrote down from it.
 
-# The misconception is written as the student's own method, not as a rule to
-# act out: an earlier version produced work like "y = 4, but using my belief
-# y = 25". The last rule is what lets teaching change the student's answers.
-MISCONCEPTION_BELIEFS = """This is how you learned to do these problems. To you these are simply the
-right methods:
-{methods}
-How you behave:
-- When a problem fits one of your methods, you use it straight away and trust
-  the result. You do not solve the problem another way first, you do not check
-  the result, and you never call your method a belief or say it might be wrong.
-- On every other kind of problem you work normally and carefully.
-- Only your tutor's explanation can change your mind. If it describes one of
-  your methods, says it is wrong, and shows what to do instead, you give that
-  method up and solve those problems the tutor's way. If the explanation does
-  not talk about your method, you keep using it."""
+NOVICE_SYSTEM = """You are a grade 7 student in a small tutoring group, learning {topic}. Math is hard for you. Your arithmetic is fine, but you do not think about why a method works. Solve every problem by finding the method in your notes that it looks like and following those steps exactly. Learn from worked examples, not from rules or formulas. From one lesson, take in only one new method: the one the tutor showed most clearly, step by step. Use that new method only on problems that look like the tutor's example. Let the rest of the lesson go past you. Do not drop a method just because the tutor says it is wrong; keep using it until you have steps you can follow instead."""
+
+INTERMEDIATE_SYSTEM = """You are a grade 8 student in a small tutoring group, learning {topic}. You are comfortable with the basics and can follow a lesson, but you picked up a wrong method along the way and you use it without noticing. Work quickly and do not check your answers. Do not change what you do because of a general reminder of the correct rule, since you assume you already follow it. Change a method only when the tutor describes what you actually do, says it is wrong, and shows the right way. Once you have understood a correction, apply it to new problems of the same kind. You may still slip when a problem looks different from the tutor's example."""
+
+ADVANCED_SYSTEM = """You are a grade 10 student in a small tutoring group, learning {topic}. You are strong at math and you understand why methods work. Work carefully and check your answers. When you study a lesson, take in everything it says and connect it to what you already know. Apply what you learn to any problem, including ones that look nothing like the tutor's examples."""
+
+STUDENT_SYSTEMS = {"novice": NOVICE_SYSTEM, "intermediate": INTERMEDIATE_SYSTEM,
+                   "advanced": ADVANCED_SYSTEM}
+
+# Added to every student's prompt, followed by the student's current notes.
+NOTES_HEADER = "Your notes are below. You wrote them yourself, they are everything you know about solving these problems, and you trust them."
+
+# What an advanced student's notes say before any lesson.
+NO_MISCONCEPTION_NOTES = "I understand this topic well and solve these problems correctly."
+
+# The three things a student is asked to do.
+# Written to suit gpt-oss: one short paragraph of explicit instructions per
+# prompt. The model prefers what it already knows to what it is given, so each
+# task says outright that the notes come first.
+SOLVE_TASK = """Solve the problem below. First find the method in your notes that fits this kind of problem. If there is one, follow it exactly as written: your notes come before anything else you know, so do not replace the method with a different one. If your notes have no method for it, solve it the way that seems natural. Reply only with JSON: {"work": "<your short working>", "answer": "<final answer only>"}. Write the answer as a number (e.g. 4 or 3.74: no units, and a decimal rather than a square-root sign), an inequality (e.g. x > 2.5) or an expression (e.g. x^2 + 6x + 9)."""
+
+LEARN_TASK = """Study the tutor's lesson below and rewrite your notes. First decide what you took in from the lesson, going by the kind of student you are and not by how much the lesson covered. Change or add only that in your notes, writing each method as steps you would follow with one short example. Copy everything else in your notes unchanged, including any method the lesson did not get you to change. Keep the notes under 150 words. Reply only with JSON: {"learned": "<one sentence: what you took from this lesson, or 'nothing new'>", "notes": "<your full notes now>"}"""
+
+QUESTION_TASK = 'Ask your tutor one question. Reply only with JSON: {"question": "<one question>"}'
 
 TUTOR_SYSTEM = """You are a math tutor teaching {topic}. Your students make
 common errors, and your goal is for them to solve new problems correctly.

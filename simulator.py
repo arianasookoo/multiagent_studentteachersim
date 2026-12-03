@@ -32,7 +32,7 @@ import os
 import pandas as pd
 
 from agents import (critic_feedback, critic_review, make_students, student_answer,
-                    student_question, tutor_explain)
+                    student_learn, student_question, tutor_explain)
 from grading import same
 from llm import LLM
 from problems import DEFAULT_DATA, ROOT, load_problems, load_split
@@ -52,12 +52,12 @@ def true_misconception(record, students):
     return record["malrule_name"] if record["malrule_name"] in students[record["student"]]["holds"] else None
 
 
-def take_test(llm, students, topic, test, explanations=None):
+def take_test(llm, students, topic, test):
+    """Each student answers from their own notes; no lesson is in view."""
     out = []
     for name, student in students.items():
-        expl = None if explanations is None else explanations.get(name, explanations.get("all"))
         for p in test:
-            a = student_answer(llm, student, topic, p, expl)
+            a = student_answer(llm, student, topic, p)
             row = {"student": name, "problem_hash": p["problem_hash"],
                    "malrule_name": p["malrule_name"], "problem_text": p["problem_text"],
                    "correct_answer": p["correct_answer"], **a,
@@ -67,6 +67,21 @@ def take_test(llm, students, topic, test, explanations=None):
                 row["followed_misconception"] = same(a["answer"], p["malrule_answer"])
             out.append(row)
     return out
+
+
+def study(llm, students, topic, expl, only=None):
+    """Each student studies the lesson meant for them and rewrites their
+    notes. Returns what each said they learned."""
+    learned = {}
+    for name, student in students.items():
+        audience = name if name in expl else "all"
+        if only is None or audience in only:
+            learned[name] = student_learn(llm, student, topic, expl[audience])
+    return learned
+
+
+def notes_of(students):
+    return {name: s["notes"] for name, s in students.items()}
 
 
 def summarize(records):
@@ -99,20 +114,23 @@ def run(args):
            "students": {n: s["holds"] for n, s in students.items()}, "rounds": []}
     print("Misconceptions:", misconceptions)
 
-    # 1. Pretest: no explanation at all.
+    # 1. Pretest: the students answer from the notes they came in with.
+    log["notes_start"] = notes_of(students)
     pre = take_test(llm, students, topic, test)
 
-    # 2. Teach.
+    # 2. Teach: the tutor explains, then each student rewrites their notes.
     levels = list(students) if args.per_level else ["all"]
     expl = {lv: tutor_explain(llm, topic, practice, level=None if lv == "all" else lv) for lv in levels}
+    log["first_explanation"] = dict(expl)
+    log["first_learned"] = study(llm, students, topic, expl)
+    log["first_notes"] = notes_of(students)
 
     # 3-5. Practice, questions, critique, revise.
     for r in range(args.rounds):
         records = []
         for name, student in students.items():
-            e = expl.get(name, expl.get("all"))
             for p in practice:
-                a = student_answer(llm, student, topic, p, e)
+                a = student_answer(llm, student, topic, p)
                 records.append({"student": name, **p, **a,
                                 "correct": same(a["answer"], p["correct_answer"])})
         questions = {}
@@ -123,6 +141,7 @@ def run(args):
                                                    expl.get(name, expl.get("all")), wrong[0])
         review = (critic_review(llm, topic, records, misconceptions)
                   if args.critic else {"advice": {}})
+        rewritten = []
         for lv in levels:
             # Nothing went wrong for this audience: keep the explanation. Asking
             # for a rewrite with no errors to fix made the tutor invent some.
@@ -139,6 +158,9 @@ def run(args):
             expl[lv] = tutor_explain(llm, topic, practice, level=None if lv == "all" else lv,
                                      previous=expl[lv], feedback=fb, questions=qs,
                                      feedback_label=label)
+            rewritten.append(lv)
+        # Students study only a lesson that changed.
+        learned = study(llm, students, topic, expl, only=rewritten)
         # Critic accuracy: only on wrong answers whose misconception we know.
         by_key = {(x["student"], str(x["problem_hash"])): x for x in records}
         hits = total = 0
@@ -150,10 +172,11 @@ def run(args):
                 hits += d.get("misconception") == truth
         log["rounds"].append({"round": r + 1, "practice": records, "questions": questions,
                               "review": review, "explanations": dict(expl),
+                              "learned": learned, "notes": notes_of(students),
                               "critic_accuracy": hits / total if total else None})
 
-    # 6. Posttest with the final explanation in context.
-    post = take_test(llm, students, topic, test, expl)
+    # 6. Posttest: from the students' final notes, with no lesson in view.
+    post = take_test(llm, students, topic, test)
 
     pre_s, post_s = summarize(pre), summarize(post)
     results = {}

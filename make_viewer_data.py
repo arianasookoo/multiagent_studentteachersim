@@ -79,7 +79,8 @@ def main():
         log["config"]["data"] = os.path.basename(log["config"].get("data", ""))
         log["file"] = os.path.basename(path)
         log["label"] = label(log["config"])
-        log["first_explanation"] = first_explanation(log)
+        if "first_explanation" not in log:  # runs saved before it was logged
+            log["first_explanation"] = first_explanation(log)
         log["descriptions"] = {m: DESCRIPTIONS.get(m, "") for m in log["misconceptions"]}
         runs.append(log)
         print("added", log["file"], "-", log["label"])

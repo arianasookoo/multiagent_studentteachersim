@@ -4,44 +4,62 @@ agent's prompt from only the information the agent is allowed to see."""
 from collections import Counter
 
 from llm import parse_json
-from prompts import (CRITIC_SYSTEM, DESCRIPTIONS, MISCONCEPTION_BELIEFS, STUDENT_SCOPE,
-                     STUDENT_SYSTEM, TUTOR_SYSTEM)
+from prompts import (CRITIC_SYSTEM, DESCRIPTIONS, LEARN_TASK, NO_MISCONCEPTION_NOTES,
+                     NOTES_HEADER, QUESTION_TASK, SOLVE_TASK, STUDENT_SCOPE,
+                     STUDENT_SYSTEMS, TUTOR_SYSTEM)
 
 
 def make_students(misconceptions):
+    """The three students. `holds` is what each was given at the start and
+    never changes; `notes` is what the student knows now and changes whenever
+    the student studies a lesson."""
     a, b, _ = misconceptions
-    def beliefs(names):
+    def notes(names):
         if not names:
-            return "You understand this topic well and solve problems carefully and correctly."
-        lines = [f"- {DESCRIPTIONS.get(n, n)} {STUDENT_SCOPE.get(n, '')}".rstrip() for n in names]
-        return MISCONCEPTION_BELIEFS.format(methods="\n".join(lines))
+            return NO_MISCONCEPTION_NOTES
+        return "\n".join(f"- {DESCRIPTIONS.get(n, n)} {STUDENT_SCOPE.get(n, '')}".rstrip()
+                         for n in names)
     return {
-        "novice": {"label": "novice", "grade": 7, "holds": [a, b], "beliefs": beliefs([a, b])},
-        "intermediate": {"label": "intermediate", "grade": 8, "holds": [a], "beliefs": beliefs([a])},
-        "advanced": {"label": "advanced", "grade": 10, "holds": [], "beliefs": beliefs([])},
+        "novice": {"label": "novice", "holds": [a, b], "notes": notes([a, b])},
+        "intermediate": {"label": "intermediate", "holds": [a], "notes": notes([a])},
+        "advanced": {"label": "advanced", "holds": [], "notes": notes([])},
     }
 
 
-def student_system(student, topic):
-    return STUDENT_SYSTEM.format(topic=topic, label=student["label"],
-                                 grade=student["grade"], beliefs=student["beliefs"])
+def student_system(student, topic, task):
+    """Who the student is, what they know right now, and what to do."""
+    persona = STUDENT_SYSTEMS[student["label"]].format(topic=topic)
+    return f"{persona}\n\n{NOTES_HEADER}\n{student['notes']}\n\n{task}"
 
 
-def student_answer(llm, student, topic, problem, explanation=None):
-    user = (f"Your tutor explained:\n{explanation}\n\n" if explanation else "") + \
-           f"Problem: {problem['problem_text']}"
-    reply = parse_json(llm.chat(student_system(student, topic), user,
+def student_answer(llm, student, topic, problem):
+    """The student sees the problem and their own notes, never the lesson."""
+    reply = parse_json(llm.chat(student_system(student, topic, SOLVE_TASK),
+                                f"Problem: {problem['problem_text']}",
                                 max_new_tokens=512, tag=student["label"]))
     return {"work": str(reply.get("work", "")), "answer": str(reply.get("answer", ""))}
 
 
+def student_learn(llm, student, topic, lesson):
+    """The student studies a lesson and rewrites their notes. Returns the
+    student's one-sentence account of what they took from it."""
+    reply = parse_json(llm.chat(student_system(student, topic, LEARN_TASK),
+                                f"The tutor's lesson:\n{lesson}",
+                                max_new_tokens=768, tag="learn-" + student["label"]))
+    notes = reply.get("notes")
+    if isinstance(notes, list):
+        notes = "\n".join(str(n) for n in notes)
+    if isinstance(notes, str) and notes.strip():  # an unreadable reply changes nothing
+        student["notes"] = notes.strip()
+    return str(reply.get("learned", ""))
+
+
 def student_question(llm, student, topic, explanation, record):
-    system = student_system(student, topic).split("Reply only")[0] + \
-        'Reply only with JSON: {"question": "<one question>"}'
     user = (f"Your tutor explained:\n{explanation}\n\nYou answered "
             f"'{record['problem_text']}' with {record['answer']}. "
             "Ask the tutor the one question you are most confused about.")
-    return parse_json(llm.chat(system, user, max_new_tokens=256, tag="q")).get("question", "")
+    return parse_json(llm.chat(student_system(student, topic, QUESTION_TASK), user,
+                               max_new_tokens=256, tag="q")).get("question", "")
 
 
 def critic_feedback(review, level=None):
