@@ -2,18 +2,24 @@
 
 Run from the project root, any time after a run finishes:
     python make_viewer_data.py
-Then open viewer.html in a browser. Nothing in runs/ is modified.
+To show runs saved in another folder (e.g. results made on another machine):
+    python make_viewer_data.py runs_friend
+Then open viewer.html in a browser. Nothing in the runs folder is modified.
 """
 
 import glob
 import hashlib
 import json
 import os
+import sys
 
 import simulator as sim
 from agents import tutor_explain
 from problems import DEFAULT_DATA, ROOT, load_problems, load_split
 from prompts import DESCRIPTIONS
+
+
+RUNS_DIR = sim.OUT_DIR
 
 
 class CacheOnly:
@@ -46,7 +52,7 @@ def first_explanation(log):
         _, practice, _ = load_split(df, cfg["n_practice"], cfg["n_test"], cfg["seed"],
                                         cfg.get("misconceptions"))
         cache = f"cache_seed{cfg['seed']}{'_mock' if cfg.get('mock') else ''}.jsonl"
-        llm = CacheOnly(os.path.join(sim.OUT_DIR, cache))
+        llm = CacheOnly(os.path.join(RUNS_DIR, cache))
         levels = list(log["students"]) if cfg.get("per_level") else ["all"]
         topic = cfg["category"].replace("_", " ")
         return {lv: tutor_explain(llm, topic, practice, level=None if lv == "all" else lv)
@@ -68,8 +74,13 @@ def label(cfg):
 
 
 def main():
+    global RUNS_DIR
+    if len(sys.argv) > 1:
+        RUNS_DIR = os.path.abspath(sys.argv[1])
+    if not os.path.isdir(RUNS_DIR):
+        sys.exit(f"No such folder: {RUNS_DIR}")
     runs = []
-    for path in sorted(glob.glob(os.path.join(sim.OUT_DIR, "run_*.json"))):
+    for path in sorted(glob.glob(os.path.join(RUNS_DIR, "run_*.json"))):
         if path.endswith("_mock.json"):
             continue
         with open(path, encoding="utf-8") as f:

@@ -133,6 +133,7 @@ details.group > summary b { font-weight: 600; }
 .legend span::before { content: ""; display: inline-block; width: 18px; height: 8px; border-radius: 2px; margin-right: 5px; background: #8A96A3; }
 .legend span.post::before { background: var(--board); }
 .up { color: var(--right); font-weight: 600; } .down { color: var(--wrong); font-weight: 600; }
+.nbtitle { font-size: 1rem; margin: 22px 0 10px; }
 .note { font-size: .88rem; color: var(--muted); max-width: 62rem; margin: 12px 0 0; }
 
 .nodata { max-width: 40rem; margin: 60px auto; background: var(--paper); border: 1px solid var(--rule); padding: 24px 28px; border-radius: 3px; }
@@ -262,7 +263,7 @@ function stepsOf(run) {
                  sub: run.config.critic ? "The critic names each wrong method" : "No critic: the tutor sees the wrong work" });
     steps.push({ id: "revise" + n, title: "Revised explanation" + tail, sub: "The tutor rewrites the lesson" });
   });
-  steps.push({ id: "posttest", title: "Posttest", sub: "The same test, with the final explanation" });
+  steps.push({ id: "posttest", title: "Posttest", sub: run.notes_start ? "The same test, from the students' final notes" : "The same test, with the final explanation" });
   steps.push({ id: "results", title: "Results", sub: "Scores before and after" });
   return steps;
 }
@@ -275,6 +276,18 @@ function board(expl, run) {
   if (!keys.length) return `<div class="board">${md("")}</div>`;
   if (keys.length === 1 && keys[0] === "all") return `<div class="board">${md(expl.all)}</div>`;
   return students(run).filter(s => s in expl).map(s => `<p class="boardlabel">Written for the ${esc(s)} student</p><div class="board">${md(expl[s])}</div>`).join("");
+}
+
+// What each student wrote in their notes (runs where students keep notes).
+function notebooks(run, notes, learned, title) {
+  if (!notes) return "";
+  return `<h3 class="nbtitle">${esc(title)}</h3><div class="students">` + students(run).map(s => {
+    const took = learned ? learned[s] : null;
+    const studied = !learned || s in learned;
+    return `<section class="sheet"><h3><span class="name">${esc(s)}</span></h3>
+      ${learned ? `<p class="holds">${studied ? "Took from the lesson: <b>" + inline(took || "nothing new") + "</b>" : "The lesson did not change, so the notes stay as they were."}</p>` : ""}
+      <div class="work">${inline(lines(notes[s] || "", "\n"))}</div></section>`;
+  }).join("") + `</div>`;
 }
 
 function sheetHead(run, s, rows) {
@@ -369,23 +382,35 @@ const SEES = {
   results: "Test accuracy before and after teaching, overall and for each misconception.",
 };
 
+// Runs where students keep notes: they answer from the notes, not the lesson.
+const SEES_NOTES = {
+  pretest: "Each student sees only the problem and their own notes. Nobody has taught anything yet, so a student whose notes hold a wrong method uses it.",
+  practice: "Students see a new set of practice problems and their own notes. The tutor's lesson is not in front of them: they use only what they wrote down from it. A student with a wrong answer asks the tutor one question.",
+  revise: "The tutor rewrites its lesson using the students' questions and the feedback from the previous step. Each student then studies it and rewrites their notes.",
+  posttest: "Students answer the pretest problems again from their final notes, with no lesson in front of them. These problems never appeared in practice.",
+};
+
 function renderStep(run, id) {
   const steps = stepsOf(run); const st = steps.find(s => s.id === id);
   if (!st) return `<div class="empty">This session has no such step. It ran ${plural(run.rounds.length, "feedback round")}.</div>`;
   const n = parseInt(id.replace(/\D/g, ""), 10);
   const kind = id.replace(/\d/g, "");
   let sees = SEES[kind] || "", body = "";
-  if (kind === "pretest") body = sheets(run, run.pretest);
-  else if (kind === "explain") body = board(run.first_explanation, run);
+  const hasNotes = !!run.notes_start;
+  if (hasNotes && SEES_NOTES[kind]) sees = SEES_NOTES[kind];
+  if (kind === "pretest") body = notebooks(run, run.notes_start, null, "The notes each student starts with") + sheets(run, run.pretest);
+  else if (kind === "explain") body = board(run.first_explanation, run) + notebooks(run, run.first_notes, run.first_learned, "Each student's notes after studying this lesson");
   else if (kind === "practice") body = sheets(run, run.rounds[n - 1].practice, { questions: run.rounds[n - 1].questions });
   else if (kind === "review") { sees = run.config.critic ? SEES.reviewC : SEES.reviewN; body = review(run, n); }
   else if (kind === "revise") {
     const before = JSON.stringify(explanationBefore(run, n)), after = JSON.stringify(run.rounds[n - 1].explanations);
-    body = (before === after ? '<p class="note" style="margin:0 0 12px">Nothing needed fixing this round, so the tutor kept its explanation.</p>' : "") + board(run.rounds[n - 1].explanations, run);
+    body = (before === after ? '<p class="note" style="margin:0 0 12px">Nothing needed fixing this round, so the tutor kept its explanation.</p>' : "") + board(run.rounds[n - 1].explanations, run)
+      + notebooks(run, run.rounds[n - 1].notes, run.rounds[n - 1].learned, "Each student's notes after studying this lesson");
   }
   else if (kind === "posttest") {
     const before = {}; run.pretest.forEach(r => before[r.student + "|" + r.problem_hash] = r);
-    body = sheets(run, run.posttest, { before });
+    const last = run.rounds.length ? run.rounds[run.rounds.length - 1].notes : run.first_notes;
+    body = notebooks(run, last, null, "The notes each student takes into the test") + sheets(run, run.posttest, { before });
   }
   else if (kind === "results") body = results(run);
   return `<h2>${esc(st.title)}</h2><p class="runname">${esc(run.label)}</p><p class="sees">${sees}</p>${body}`;

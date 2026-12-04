@@ -1,0 +1,136 @@
+=== 18:47:55 pilot seed 0 --rounds 2 n-test 5
+Misconceptions: ['Distribute-Over-Non-Distributive Malrule', 'Cancel-Across-Equals', 'Variable-Letter-Has-Value']
+
+
+=== 18:50:20 pilot 2 seed 0 --rounds 2 n-test 5
+Misconceptions: ['Distribute-Over-Non-Distributive Malrule', 'Cancel-Across-Equals', 'Variable-Letter-Has-Value']
+
+
+=== 18:51:52 pilot 3 (paragraph prompts) seed 0 --rounds 2 n-test 5
+Misconceptions: ['Distribute-Over-Non-Distributive Malrule', 'Cancel-Across-Equals', 'Variable-Letter-Has-Value']
+
+
+=== 19:08:52 pilot 4 (replace old method) seed 0 --rounds 2 n-test 5
+Misconceptions: ['Distribute-Over-Non-Distributive Malrule', 'Cancel-Across-Equals', 'Variable-Letter-Has-Value']
+
+
+
+{
+
+  "novice": {
+
+    "pre": 0.4666666666666667,
+
+    "post": 1.0,
+
+    "gain": 0.5333333333333333,
+
+    "normalized_gain": 1.0,
+
+    "pre_held_accuracy": 0.2,
+
+    "post_held_accuracy": 1.0,
+
+    "pre_by_misconception": {
+
+      "Cancel-Across-Equals": 0.4,
+
+      "Distribute-Over-Non-Distributive Malrule": 0.0,
+
+      "Variable-Letter-Has-Value": 1.0
+
+    },
+
+    "post_by_misconception": {
+
+      "Cancel-Across-Equals": 1.0,
+
+      "Distribute-Over-Non-Distributive Malrule": 1.0,
+
+      "Variable-Letter-Has-Value": 1.0
+
+    }
+
+  },
+
+  "intermediate": {
+
+    "pre": 0.6666666666666666,
+
+    "post": 1.0,
+
+    "gain": 0.33333333333333337,
+
+    "normalized_gain": 1.0,
+
+    "pre_held_accuracy": 0.0,
+
+    "post_held_accuracy": 1.0,
+
+    "pre_by_misconception": {
+
+      "Cancel-Across-Equals": 1.0,
+
+      "Distribute-Over-Non-Distributive Malrule": 0.0,
+
+      "Variable-Letter-Has-Value": 1.0
+
+    },
+
+    "post_by_misconception": {
+
+      "Cancel-Across-Equals": 1.0,
+
+      "Distribute-Over-Non-Distributive Malrule": 1.0,
+
+      "Variable-Letter-Has-Value": 1.0
+
+    }
+
+  },
+
+  "advanced": {
+
+    "pre": 1.0,
+
+    "post": 1.0,
+
+    "gain": 0.0,
+
+    "normalized_gain": null,
+
+    "pre_held_accuracy": null,
+
+    "post_held_accuracy": null,
+
+    "pre_by_misconception": {
+
+      "Cancel-Across-Equals": 1.0,
+
+      "Distribute-Over-Non-Distributive Malrule": 1.0,
+
+      "Variable-Letter-Has-Value": 1.0
+
+    },
+
+    "post_by_misconception": {
+
+      "Cancel-Across-Equals": 1.0,
+
+      "Distribute-Over-Non-Distributive Malrule": 1.0,
+
+      "Variable-Letter-Has-Value": 1.0
+
+    }
+
+  }
+
+}
+
+Saved C:\Users\raj28\multiagent_studentteachersim\runs\run_algebra_r2_critic_shared_s0.json
+
+=== 19:43:31 pilot 4 done
+=== 19:43:57 seed 0 --rounds 2
+Misconceptions: ['Distribute-Over-Non-Distributive Malrule', 'Cancel-Across-Equals', 'Variable-Letter-Has-Value']
+
+

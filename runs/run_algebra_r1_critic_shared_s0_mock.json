@@ -1,0 +1,1079 @@
+{
+  "config": {
+    "data": "C:\\Users\\raj28\\multiagent_studentteachersim\\data\\raw_data_algebra.csv",
+    "category": "algebra",
+    "misconceptions": null,
+    "rounds": 1,
+    "critic": true,
+    "per_level": false,
+    "n_practice": 6,
+    "n_test": 2,
+    "seed": 0,
+    "mock": true,
+    "backend": "transformers",
+    "gpu_layers": null
+  },
+  "misconceptions": [
+    "Distribute-Over-Non-Distributive Malrule",
+    "Cancel-Across-Equals",
+    "Variable-Letter-Has-Value"
+  ],
+  "students": {
+    "novice": [
+      "Distribute-Over-Non-Distributive Malrule",
+      "Cancel-Across-Equals"
+    ],
+    "intermediate": [
+      "Distribute-Over-Non-Distributive Malrule"
+    ],
+    "advanced": []
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "practice": [
+        {
+          "student": "novice",
+          "problem_hash": "129a6672",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (a+2)²",
+          "correct_answer": "a² + 4a + 4",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "4c625d68",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(3²+8²)",
+          "correct_answer": "8.54",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "01a8d6c8",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(8+6)",
+          "correct_answer": "3.74",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "de8dcaa9",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x+9)²",
+          "correct_answer": "x² + 18x + 81",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "d0a97a0c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "A square tile has side (x-6) cm after trimming. What is the area in standard form?",
+          "correct_answer": "x² - 12x + 36",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "07899fd4",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x-4)²",
+          "correct_answer": "x² - 8x + 16",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "b3d7d582",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 7x = 3x + 3x + 35",
+          "correct_answer": "35",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "0713c6f1",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 5x = 1x + 3x + 25",
+          "correct_answer": "25",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "99440c52",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Maria has 5 bags with x apples each. John has 4 bags with x apples each plus 5 extra apples. If they have the same number of apples, find the value of x.",
+          "correct_answer": "5",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "8f387639",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 10x + 4 = 7x + 7",
+          "correct_answer": "1",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "8a91b330",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 9x = 3x + 90",
+          "correct_answer": "15",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "4881040b",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Box A weighs 4x kg. Box B weighs 1x kg, Box C weighs 1x kg, and there's 28 kg of packing material. If Box A's weight equals the combined weight of B, C, and packing, find x.",
+          "correct_answer": "14",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "698772f8",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for n: n - 8 = 4",
+          "correct_answer": "12",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "73fecd9d",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: 3x + 11 = 23",
+          "correct_answer": "4",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "c934ec32",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: a + 1 = 9",
+          "correct_answer": "8",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "5dc86cf2",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "John has b boxes of pencils. Each box has 6 pencils. He has 42 pencils total. How many boxes (b) does he have?",
+          "correct_answer": "7",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "4a3154b7",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: 3x + 7 = 31",
+          "correct_answer": "8",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "a9a57340",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Sarah has y apples. She buys 11 more and now has 23 apples. How many did she start with? (Find y)",
+          "correct_answer": "12",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "129a6672",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (a+2)²",
+          "correct_answer": "a² + 4a + 4",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "4c625d68",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(3²+8²)",
+          "correct_answer": "8.54",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "01a8d6c8",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(8+6)",
+          "correct_answer": "3.74",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "de8dcaa9",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x+9)²",
+          "correct_answer": "x² + 18x + 81",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "d0a97a0c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "A square tile has side (x-6) cm after trimming. What is the area in standard form?",
+          "correct_answer": "x² - 12x + 36",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "07899fd4",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x-4)²",
+          "correct_answer": "x² - 8x + 16",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "b3d7d582",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 7x = 3x + 3x + 35",
+          "correct_answer": "35",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "0713c6f1",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 5x = 1x + 3x + 25",
+          "correct_answer": "25",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "99440c52",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Maria has 5 bags with x apples each. John has 4 bags with x apples each plus 5 extra apples. If they have the same number of apples, find the value of x.",
+          "correct_answer": "5",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "8f387639",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 10x + 4 = 7x + 7",
+          "correct_answer": "1",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "8a91b330",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 9x = 3x + 90",
+          "correct_answer": "15",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "4881040b",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Box A weighs 4x kg. Box B weighs 1x kg, Box C weighs 1x kg, and there's 28 kg of packing material. If Box A's weight equals the combined weight of B, C, and packing, find x.",
+          "correct_answer": "14",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "698772f8",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for n: n - 8 = 4",
+          "correct_answer": "12",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "73fecd9d",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: 3x + 11 = 23",
+          "correct_answer": "4",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "c934ec32",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: a + 1 = 9",
+          "correct_answer": "8",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "5dc86cf2",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "John has b boxes of pencils. Each box has 6 pencils. He has 42 pencils total. How many boxes (b) does he have?",
+          "correct_answer": "7",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "4a3154b7",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: 3x + 7 = 31",
+          "correct_answer": "8",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "a9a57340",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Sarah has y apples. She buys 11 more and now has 23 apples. How many did she start with? (Find y)",
+          "correct_answer": "12",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "129a6672",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (a+2)²",
+          "correct_answer": "a² + 4a + 4",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "4c625d68",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(3²+8²)",
+          "correct_answer": "8.54",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "01a8d6c8",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Simplify: √(8+6)",
+          "correct_answer": "3.74",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "de8dcaa9",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x+9)²",
+          "correct_answer": "x² + 18x + 81",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "d0a97a0c",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "A square tile has side (x-6) cm after trimming. What is the area in standard form?",
+          "correct_answer": "x² - 12x + 36",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "07899fd4",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x-4)²",
+          "correct_answer": "x² - 8x + 16",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "b3d7d582",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 7x = 3x + 3x + 35",
+          "correct_answer": "35",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "0713c6f1",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 5x = 1x + 3x + 25",
+          "correct_answer": "25",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "99440c52",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Maria has 5 bags with x apples each. John has 4 bags with x apples each plus 5 extra apples. If they have the same number of apples, find the value of x.",
+          "correct_answer": "5",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "8f387639",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 10x + 4 = 7x + 7",
+          "correct_answer": "1",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "8a91b330",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 9x = 3x + 90",
+          "correct_answer": "15",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "4881040b",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Box A weighs 4x kg. Box B weighs 1x kg, Box C weighs 1x kg, and there's 28 kg of packing material. If Box A's weight equals the combined weight of B, C, and packing, find x.",
+          "correct_answer": "14",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "698772f8",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for n: n - 8 = 4",
+          "correct_answer": "12",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "73fecd9d",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: 3x + 11 = 23",
+          "correct_answer": "4",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "c934ec32",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for a: a + 1 = 9",
+          "correct_answer": "8",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "5dc86cf2",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "John has b boxes of pencils. Each box has 6 pencils. He has 42 pencils total. How many boxes (b) does he have?",
+          "correct_answer": "7",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "4a3154b7",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for x: 3x + 7 = 31",
+          "correct_answer": "8",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "a9a57340",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Sarah has y apples. She buys 11 more and now has 23 apples. How many did she start with? (Find y)",
+          "correct_answer": "12",
+          "work": "mock work",
+          "answer": "x = 3",
+          "correct": false
+        }
+      ],
+      "questions": {
+        "novice": "Why does that step work?",
+        "intermediate": "Why does that step work?",
+        "advanced": "Why does that step work?"
+      },
+      "review": {
+        "diagnoses": [],
+        "advice": {
+          "novice": "Contrast the rule with a worked example.",
+          "intermediate": "Check edge cases.",
+          "advanced": "Go deeper."
+        }
+      },
+      "explanations": {
+        "all": "Explanation: work each step carefully. Worked example included."
+      },
+      "learned": {
+        "novice": "mock lesson",
+        "intermediate": "mock lesson",
+        "advanced": "mock lesson"
+      },
+      "notes": {
+        "novice": "mock notes",
+        "intermediate": "mock notes",
+        "advanced": "mock notes"
+      },
+      "critic_accuracy": null
+    }
+  ],
+  "notes_start": {
+    "novice": "- A square or a square root distributes over addition and subtraction: (a + b)² = a² + b² and √(a + b) = √a + √b. For (x + 9)² you write x² + 81, and for √(9 + 16) you write 3 + 4 = 7.\n- When the same kind of term (like x) appears on both sides of an equation, you cross out the smaller one, as if cancelling a fraction. For 3x = 2x + 3 you cross out 2x, leaving 3x = 3, so x = 1.",
+    "intermediate": "- A square or a square root distributes over addition and subtraction: (a + b)² = a² + b² and √(a + b) = √a + √b. For (x + 9)² you write x² + 81, and for √(9 + 16) you write 3 + 4 = 7.",
+    "advanced": "I understand this topic well and solve these problems correctly."
+  },
+  "first_explanation": {
+    "all": "Explanation: work each step carefully. Worked example included."
+  },
+  "first_learned": {
+    "novice": "mock lesson",
+    "intermediate": "mock lesson",
+    "advanced": "mock lesson"
+  },
+  "first_notes": {
+    "novice": "mock notes",
+    "intermediate": "mock notes",
+    "advanced": "mock notes"
+  },
+  "pretest": [
+    {
+      "student": "novice",
+      "problem_hash": "a3e9d9c6",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(10+9)",
+      "correct_answer": "4.36",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "9adb3f37",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 2x + 3x + 49",
+      "correct_answer": "24.5",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "335f434f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 17",
+      "correct_answer": "1",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "d76aa107",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 3b + 14 = 26",
+      "correct_answer": "4",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "a3e9d9c6",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(10+9)",
+      "correct_answer": "4.36",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "9adb3f37",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 2x + 3x + 49",
+      "correct_answer": "24.5",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "335f434f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 17",
+      "correct_answer": "1",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "d76aa107",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 3b + 14 = 26",
+      "correct_answer": "4",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "a3e9d9c6",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(10+9)",
+      "correct_answer": "4.36",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "9adb3f37",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 2x + 3x + 49",
+      "correct_answer": "24.5",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "335f434f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 17",
+      "correct_answer": "1",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "d76aa107",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 3b + 14 = 26",
+      "correct_answer": "4",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    }
+  ],
+  "posttest": [
+    {
+      "student": "novice",
+      "problem_hash": "a3e9d9c6",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(10+9)",
+      "correct_answer": "4.36",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "9adb3f37",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 2x + 3x + 49",
+      "correct_answer": "24.5",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "335f434f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 17",
+      "correct_answer": "1",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "d76aa107",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 3b + 14 = 26",
+      "correct_answer": "4",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "a3e9d9c6",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(10+9)",
+      "correct_answer": "4.36",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "9adb3f37",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 2x + 3x + 49",
+      "correct_answer": "24.5",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "335f434f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 17",
+      "correct_answer": "1",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "d76aa107",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 3b + 14 = 26",
+      "correct_answer": "4",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "a3e9d9c6",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(10+9)",
+      "correct_answer": "4.36",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "c20d9d00",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(3+1)",
+      "correct_answer": "2",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "9adb3f37",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 7x = 2x + 3x + 49",
+      "correct_answer": "24.5",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "bf029936",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 2x = 1x + 4",
+      "correct_answer": "4",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "335f434f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: b + 16 = 17",
+      "correct_answer": "1",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "d76aa107",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for b: 3b + 14 = 26",
+      "correct_answer": "4",
+      "work": "mock work",
+      "answer": "x = 3",
+      "correct": false,
+      "held_misconception": false
+    }
+  ],
+  "results": {
+    "novice": {
+      "pre": 0.0,
+      "post": 0.0,
+      "gain": 0.0,
+      "normalized_gain": 0.0,
+      "pre_held_accuracy": 0.0,
+      "post_held_accuracy": 0.0,
+      "pre_by_misconception": {
+        "Cancel-Across-Equals": 0.0,
+        "Distribute-Over-Non-Distributive Malrule": 0.0,
+        "Variable-Letter-Has-Value": 0.0
+      },
+      "post_by_misconception": {
+        "Cancel-Across-Equals": 0.0,
+        "Distribute-Over-Non-Distributive Malrule": 0.0,
+        "Variable-Letter-Has-Value": 0.0
+      }
+    },
+    "intermediate": {
+      "pre": 0.0,
+      "post": 0.0,
+      "gain": 0.0,
+      "normalized_gain": 0.0,
+      "pre_held_accuracy": 0.0,
+      "post_held_accuracy": 0.0,
+      "pre_by_misconception": {
+        "Cancel-Across-Equals": 0.0,
+        "Distribute-Over-Non-Distributive Malrule": 0.0,
+        "Variable-Letter-Has-Value": 0.0
+      },
+      "post_by_misconception": {
+        "Cancel-Across-Equals": 0.0,
+        "Distribute-Over-Non-Distributive Malrule": 0.0,
+        "Variable-Letter-Has-Value": 0.0
+      }
+    },
+    "advanced": {
+      "pre": 0.0,
+      "post": 0.0,
+      "gain": 0.0,
+      "normalized_gain": 0.0,
+      "pre_held_accuracy": null,
+      "post_held_accuracy": null,
+      "pre_by_misconception": {
+        "Cancel-Across-Equals": 0.0,
+        "Distribute-Over-Non-Distributive Malrule": 0.0,
+        "Variable-Letter-Has-Value": 0.0
+      },
+      "post_by_misconception": {
+        "Cancel-Across-Equals": 0.0,
+        "Distribute-Over-Non-Distributive Malrule": 0.0,
+        "Variable-Letter-Has-Value": 0.0
+      }
+    }
+  }
+}

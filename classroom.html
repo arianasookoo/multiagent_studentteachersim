@@ -298,12 +298,19 @@ function buildBeats(run) {
 
   // First explanation
   teach("First explanation", run.first_explanation || {}, "#EEF4EC", "The tutor has not seen any student work yet. It teaches the topic from its notes.");
-  add("First explanation", null, "The students read the explanation.", sc => studs.forEach(s => { sc.actors[s].face = "back"; sc.actors[s].emote = null; }), null);
+  add("First explanation", null, run.notes_start ? "The students study the lesson and rewrite their notes." : "The students read the explanation.", sc => studs.forEach(s => { sc.actors[s].face = "back"; sc.actors[s].emote = null; }), null);
+  const took = (phase, learned) => studs.forEach(s => {
+    if (!learned || !(s in learned)) return;
+    const t = plain(String(learned[s] || "")), none = !t || /^nothing new/i.test(t);
+    add(phase, s, none ? "I did not take anything new from that lesson." : clip(t, 250), emote(s, none ? "dots" : "idea", "front"),
+        `${cap(s)} ${none ? "takes nothing new from the lesson." : "rewrites their notes."}`);
+  });
+  took("First explanation", run.first_learned);
 
   run.rounds.forEach((rd, i) => {
     const n = i + 1, tail = run.rounds.length > 1 ? " " + n : "";
     const P = "Practice" + tail, R = (run.config.critic ? "Critic review" : "Tutor reads the work") + tail, V = "Revised explanation" + tail;
-    add(P, null, "Practice time. New problems, with the tutor's explanation on the board.", sc => { sc.actors.tutor.path = [[120, 46]]; sc.actors.tutor.after = "front"; }, "Practice" + tail + " starts.");
+    add(P, null, run.notes_start ? "Practice time. New problems. Each student works from their own notes." : "Practice time. New problems, with the tutor's explanation on the board.", sc => { sc.actors.tutor.path = [[120, 46]]; sc.actors.tutor.after = "front"; }, "Practice" + tail + " starts.");
     studs.forEach(s => {
       const mine = rd.practice.filter(r => r.student === s), bad = mine.find(r => !r.correct);
       if (bad) add(P, s, quote(bad), emote(s, "no", "front"), `${cap(s)} gets ${score(mine)} in practice.`);
@@ -335,11 +342,11 @@ function buildBeats(run) {
           sc => { hush(sc); sc.actors.tutor.emote = "dots"; }, "No critic. The tutor reads the wrong work alone.");
     }
     const before = JSON.stringify(n === 1 ? run.first_explanation || {} : run.rounds[n - 2].explanations);
-    if (JSON.stringify(rd.explanations) !== before) teach(V, rd.explanations, "#F2D45C", "The tutor rewrites its explanation.");
+    if (JSON.stringify(rd.explanations) !== before) { teach(V, rd.explanations, "#F2D45C", "The tutor rewrites its explanation."); took(V, rd.learned); }
   });
 
   // Posttest
-  add("Posttest", null, "Posttest. The same test problems as before, now with the tutor's final explanation.", sc => { sc.actors.tutor.path = [[120, 46]]; sc.actors.tutor.after = "front"; sc.actors.tutor.emote = null; }, "Posttest starts.");
+  add("Posttest", null, run.notes_start ? "Posttest. The same test problems as before. Each student works from their final notes." : "Posttest. The same test problems as before, now with the tutor's final explanation.", sc => { sc.actors.tutor.path = [[120, 46]]; sc.actors.tutor.after = "front"; sc.actors.tutor.emote = null; }, "Posttest starts.");
   const pre = {}; run.pretest.forEach(r => pre[r.student + "|" + r.problem_hash] = r);
   studs.forEach(s => {
     const mine = run.posttest.filter(r => r.student === s);
