@@ -16,7 +16,9 @@ class LLM:
     """One shared model for every agent. Caches replies on disk so a rerun
     with the same prompts costs nothing."""
 
-    def __init__(self, cache_path, mock=False, backend="transformers", gpu_layers=None):
+    def __init__(self, cache_path, mock=False, backend="transformers", gpu_layers=None,
+                 batch_size=8):
+        self.batch_size = max(1, batch_size)
         self.mock = mock
         self.backend = backend
         self.gpu_layers = gpu_layers
@@ -31,6 +33,17 @@ class LLM:
             from transformers import pipeline
             self.pipe = pipeline("text-generation", model=MODEL_ID,
                                  torch_dtype="auto", device_map="auto")
+            # Tutor, critic and study calls each depend on the previous reply,
+            # so they can't be batched; hide transformers' advice to do so.
+            import logging
+            logging.getLogger("transformers.pipelines.base").addFilter(
+                lambda r: "pipelines sequentially on GPU" not in r.getMessage())
+            # Batched generation pads prompts; a decoder-only model needs the
+            # padding on the left so every reply starts right after its prompt.
+            tok = self.pipe.tokenizer
+            tok.padding_side = "left"
+            if tok.pad_token is None:
+                tok.pad_token = tok.eos_token
 
     def _ollama(self, system, user, max_new_tokens, temperature):
         """Ask a local Ollama server. It keeps the model's reasoning in a
@@ -55,39 +68,65 @@ class LLM:
                              "Is the Ollama app running?")
 
     def chat(self, system, user, max_new_tokens=768, temperature=0.7, tag=""):
+        return self.chat_many([(system, user)], max_new_tokens, temperature, tag)[0]
+
+    def chat_many(self, prompts, max_new_tokens=768, temperature=0.7, tag=""):
+        """Answer several independent (system, user) prompts. On the
+        transformers backend the uncached ones go to the GPU in batches,
+        which is much faster than one at a time. Replies come back in order."""
         # gpt-oss reads its reasoning effort from the system prompt;
         # "low" keeps replies fast and leaves tokens for the answer.
-        system = "Reasoning: low\n\n" + system
-        key = hashlib.sha256(json.dumps([system, user, temperature, tag]).encode()).hexdigest()
-        if key in self.cache:
-            return self.cache[key]
-        if self.mock:
-            reply = mock_reply(system, user)
-        elif self.backend == "ollama":
-            reply = self._ollama(system, user, max_new_tokens, temperature).strip()
-            if not reply:  # the reasoning used up every token; allow more once
-                reply = self._ollama(system, user, max_new_tokens * 2, temperature).strip()
-        else:
-            messages = [{"role": "system", "content": system},
-                        {"role": "user", "content": user}]
-            gen = {"max_new_tokens": max_new_tokens}
-            if temperature > 0:
-                gen.update(do_sample=True, temperature=temperature)
+        prompts = [("Reasoning: low\n\n" + system, user) for system, user in prompts]
+        keys = [hashlib.sha256(json.dumps([s, u, temperature, tag]).encode()).hexdigest()
+                for s, u in prompts]
+        todo, seen = [], set()
+        for i, k in enumerate(keys):  # uncached, and each distinct prompt once
+            if k not in self.cache and k not in seen:
+                seen.add(k)
+                todo.append(i)
+        if todo:
+            if self.mock:
+                replies = [mock_reply(*prompts[i]) for i in todo]
+            elif self.backend == "ollama":
+                replies = []
+                for i in todo:
+                    reply = self._ollama(*prompts[i], max_new_tokens, temperature).strip()
+                    if not reply:  # the reasoning used up every token; allow more once
+                        reply = self._ollama(*prompts[i], max_new_tokens * 2, temperature).strip()
+                    replies.append(reply)
             else:
-                gen.update(do_sample=False)
-            out = self.pipe(messages, **gen)
-            reply = out[0]["generated_text"][-1]["content"]
-            # Keep only the final answer if the reasoning text comes back too.
-            if "assistantfinal" in reply:
-                reply = reply.split("assistantfinal")[-1]
-            reply = reply.strip()
-        self.calls = getattr(self, "calls", 0) + 1
-        if not self.mock:  # real calls are slow, so show that the run is alive
-            print(f"\rmodel calls finished: {self.calls}", end="", flush=True)
-        self.cache[key] = reply
-        with open(self.cache_path, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"key": key, "reply": reply}) + "\n")
-        return reply
+                replies = self._generate([prompts[i] for i in todo], max_new_tokens, temperature)
+            with open(self.cache_path, "a", encoding="utf-8") as f:
+                for i, reply in zip(todo, replies):
+                    self.cache[keys[i]] = reply
+                    f.write(json.dumps({"key": keys[i], "reply": reply}) + "\n")
+            self.calls = getattr(self, "calls", 0) + len(todo)
+            if not self.mock:  # real calls are slow, so show that the run is alive
+                print(f"\rmodel calls finished: {self.calls}", end="", flush=True)
+        return [self.cache[k] for k in keys]
+
+    def _generate(self, prompts, max_new_tokens, temperature):
+        gen = {"max_new_tokens": max_new_tokens}
+        if temperature > 0:
+            gen.update(do_sample=True, temperature=temperature)
+        else:
+            gen.update(do_sample=False)
+        chats = [[{"role": "system", "content": s}, {"role": "user", "content": u}]
+                 for s, u in prompts]
+        replies = []
+        for b in range(0, len(chats), self.batch_size):
+            chunk = chats[b:b + self.batch_size]
+            out = self.pipe(chunk, batch_size=len(chunk), **gen)
+            for o in out:
+                reply = o[0]["generated_text"][-1]["content"]
+                # Keep only the final answer if the reasoning text comes back too.
+                if "assistantfinal" in reply:
+                    reply = reply.split("assistantfinal")[-1]
+                replies.append(reply.strip())
+            if not self.mock:
+                print(f"\rmodel calls finished: {getattr(self, 'calls', 0) + len(replies)}",
+                      end="", flush=True)
+        return replies
 
 
 def mock_reply(system, user):
