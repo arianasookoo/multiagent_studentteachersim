@@ -1049,3 +1049,63 @@
 {"key": "06ed91f0de2cccf762c41ef7eb3a580aedbf7a07835fec719be659b25092e357", "reply": "{\"work\":\"7x = 28 \u2192 7x-7x = 28-7x \u2192 0 = 28-7x \u2192 0-28 = 28-7x-28 \u2192 -28 = -7x \u2192 x = 4\",\"answer\":\"4\"}"}
 {"key": "48b4e6c0736bfe505dd70cc147c020b02a18fa18a699b760a60717950f3515f7", "reply": "{\"work\":\"7a=70\u21927a-70=0\u2192a=10\",\"answer\":\"10\"}"}
 {"key": "53c1d1ebc28a775847a727d86a7654a000d27708b67864f66702370773c7c65b", "reply": "{\"work\":\"y-3=27, add 3 to both sides \u2192 y=30\",\"answer\":\"30\"}"}
+{"key": "1605772f4afa5f2142fec9ce80c7d4bf5809b6763a81f6694102a96ef5991fb4", "reply": "{\"work\":\"10+9=19, sqrt(19)\u22484.3589\",\"answer\":\"4.3589\"}"}
+{"key": "82e51f742cdd9a0d64f82eb3dc32842c4b3e7fe362b61d298049abd7785233c4", "reply": "{\"work\":\"3+1=4, \u221a4=2\",\"answer\":\"2\"}"}
+{"key": "e7c0b96c84ea122dcc7e0652ba93c93517df0d35283cdb80e2efc23902abe52c", "reply": "{\"work\":\"7+4=11, \u221a11\u22483.32\",\"answer\":\"3.32\"}"}
+{"key": "65a156870640fdb672fea6f184f226523da4315f4137f1c023aa239cd19523f7", "reply": "{\"work\":\"(x-9)^2 = x^2 - 18x + 81\",\"answer\":\"x^2 - 18x + 81\"}"}
+{"key": "c8662527fed33dd479a5b40befe05562a6934d15a2dea1e33e292bfa52fbcadf", "reply": "{\"work\":\"12^2=144, 4^2=16, sum=160, sqrt(160)=4\u221a10\",\"answer\":\"4\u221a10\"}"}
+{"key": "4e60dd3c22d655fa2ee819c5d15eafd074e1b6626336f99bb935b2260e4af6c2", "reply": "{\"work\":\"(a-1)(a-1)=a^2+2a(-1)+(-1)^2=a^2-2a+1\",\"answer\":\"a^2-2a+1\"}"}
+{"key": "c7d120a76bc990ebc2be3725252b5d1b556257ebb80171a39a5b5efebd3f41d8", "reply": "{\"work\":\"3+8=11, sqrt(11)\",\"answer\":\"\u221a11\"}"}
+{"key": "16df8d2ed5f981d69422ab3f06105253802d280299bf87510378271822443c5b", "reply": "{\"work\":\"(x+8)(x+8)=x^2+2(x)(8)+8^2=x^2+16x+64\",\"answer\":\"x^2+16x+64\"}"}
+{"key": "45cc5608d8b26feee0901d1b95cf3621b2011fecb6e35bb035b5b76edfdbb2eb", "reply": "{\"work\":\"(a+5)^2 = a^2 + 2*a*5 + 5^2 = a^2 + 10a + 25\",\"answer\":\"a^2 + 10a + 25\"}"}
+{"key": "2868f42f7869bb29018e909579a84779a7668bef5938a7d92d49d9ffb6bcb9d2", "reply": "{\"work\":\"(x-9)^2 = x^2 + 2(x)(-9) + (-9)^2 = x^2 -18x +81\",\"answer\":\"x^2 - 18x + 81\"}"}
+{"key": "415f760470b36a36d70b1e0168b99e43d91164fe18b1c362147458e5012a446e", "reply": "{\"work\":\"sqrt(4+8)=sqrt(12)=2\u221a3\",\"answer\":\"2\u221a3\"}"}
+{"key": "361fb73262f667eb6856d633ed4eb477522c473a7dc49f524ee27ad46b63154a", "reply": "{\"work\":\"7+3=10, \u221a10\",\"answer\":\"\u221a10\"}"}
+{"key": "d1f14a32a9451da1352c20077298546e9d7178596c5283b461695949fb5546ef", "reply": "{\"work\":\"(x-2)^2 = x^2 - 4x + 4\",\"answer\":\"x^2-4x+4\"}"}
+{"key": "8fd66e71ac4685048cd849d16d815335aeba13e1ca5644b5a770b3d1c9a070ba", "reply": "{\"work\":\"12^2 = 144, 5^2 = 25, 144+25 = 169, \u221a169 = 13\",\"answer\":\"13\"}"}
+{"key": "db76959d3b3e49733aacb6e6269442aa3c6c55e5159c009c02e82a51dc38ba5f", "reply": "{\"work\":\"4+5=9, sqrt(9)=3\",\"answer\":\"3\"}"}
+{"key": "f987866618727d336fedbc868c24463d7afb5a1397eade1cdd1c6010900bf1c0", "reply": "{\"work\":\"(x-7)^2 = x^2 -14x +49\",\"answer\":\"x^2 - 14x + 49\"}"}
+{"key": "82acc9f1c826f8d9343c481b573eeebbcd6e07fac4553c837e0e9af78f422097", "reply": "{\"work\":\"9^2=81, 3^2=9, sum=90, sqrt(90)=3\u221a10\",\"answer\":\"3\u221a10\"}"}
+{"key": "2fc88da7577775c32f9d74263bc8a1e9490a37fe59de0af093d8ce0866dd6543", "reply": "{\"work\":\"(x-1)^2 = x^2 - 2x + 1\",\"answer\":\"x^2 - 2x + 1\"}"}
+{"key": "bd7cd56ffcf8c7ec535b86712ac9c438175f6cc88bfde99973d8eccd3dfcb3bd", "reply": "{\"work\":\"(y-7)^2 = y^2 + 2\u00b7y\u00b7(-7) + (-7)^2 = y^2 - 14y + 49\",\"answer\":\"y^2 - 14y + 49\"}"}
+{"key": "318f8a5796ee11a1f5ab01a50909f99bca389ee60497193738b94dab1e3c0b3e", "reply": "{\"work\":\"\u221a(5\u00b2+11\u00b2)=\u221a(25+121)=\u221a146\",\"answer\":\"12.083\"}"}
+{"key": "c1b4cd404b67be0aa46f81db40d53b66880bd89e93ddb4d39d7f27c0dc8bf36b", "reply": "{\"work\":\"7x = 2x + 3x"}
+{"key": "c581881538e98fefbd0d25c7c95566c86acf7827bc2d35ccb68098146bcaf412", "reply": "{\"work\":\"2x = 1x + 4 \u2192 2x-1x = 4 \u2192 x = 4\",\"answer\":\"4\"}"}
+{"key": "1693981aa9d20debd30a42943e5280f76db30a668149bd124dd865ee9be7d749", "reply": "{\"work\":\"10x = 1x + 8x + 10 \u2192 10x = 9x + 10 \u2192 10x - 9x = 10 \u2192 x = 10\",\"answer\":\"10\"}"}
+{"key": "4f10bac6356f3fe07f342dd6a792a192207206bc364c8397414cd74c48203645", "reply": "{\"work\":\"3x = 2x + 9 \u2192 3x-2x = 9 \u2192 x = 9\",\"answer\":\"9\"}"}
+{"key": "34c67c2286027cfa6540768fdd3ac36389d1c059fb43112652f4621f7469c6ed", "reply": "{\"work\":\"15x = 2x + 12x + 90 \u2192 15x = 14x + 90 \u2192 15x-14x = 90 \u2192 x = 90\",\"answer\":\"90\"}"}
+{"key": "d180d5fae3b13e0668e8bc5be9b89689ec8049d4de778660836db4593acc7f8f", "reply": "{\"work\":\"12x-8x=13-5\\\\n4x=8\\\\nx=2\",\"answer\":\"2\"}"}
+{"key": "ca0eeec7a992c006f499bce3c18cc75ea2badbc1db0bc4722b0f0983fc7fb5c7", "reply": "{\"work\":\"15x-10x=60, 5x=60, x=12\",\"answer\":\"12\"}"}
+{"key": "4e466c0769702af3d968c984fee1bf63c1f95ccbf4e139ecb85f40097d997008", "reply": "{\"work\":\"8x = 2x + 4x + 8 \u2192 8x = 6x + 8 \u2192 8x - 6x = 8 \u2192 2x = 8 \u2192 x = 4\",\"answer\":\"4\"}"}
+{"key": "c33a2b8657ad0be10e0926c6573700a3668300098956d0e806b049171489fa33", "reply": "{\"work\":\"5x-3x=20; 2x=20; x=10\",\"answer\":\"10\"}"}
+{"key": "9fb5c9c472d830b0d24d6e36bd2959e890d8cbe427feea463401c22deee2d7e7", "reply": "{\"work\":\"6x = 2x + 1x + 12 \u2192 6x = 3x + 12 \u2192 6x-3x = 12 \u2192 3x = 12 \u2192 x = 4\",\"answer\":\"4\"}"}
+{"key": "5fe4bf8cbad2228198e54d2bc6ea2f493f12f2558c128fba6f2e5380456ff1d3", "reply": "{\"work\":\"7x = 2x+3x+21 \u2192 7x = 5x+21 \u2192 7x-5x = 21 \u2192 2x = 21 \u2192 x = 10.5\",\"answer\":\"10.5\"}"}
+{"key": "23491043346dd3388bd4b9996bc25748ff994d099d34c87b4cbfaf6b87ff1bf9", "reply": "{\"work\":\""}
+{"key": "c494018a747fb07476170e7aef3e34aba239b0faca5bcbfd1582b29adf19edb1", "reply": "{\"work\":\"8x=5x+32 => 3x=32 => x=32/3\",\"answer\":\"32/3\"}"}
+{"key": "d7b8d236c1461f0fdba3197319141c426afb7069a10e9efb0ed8bae8645ab433", "reply": "{\"work\":\"Set volumes equal: -39+9x^2=10+2x^2 \u2192 7x^2=49 \u2192 x^2=7 \u2192 x=\u221a7 (positive time).\",\"answer\":\"sqrt(7)\"}"}
+{"key": "f0d02a429e4de5638a3ebfd0931f93539f2b98b1c8f18a9cb646e41752810769", "reply": "{\"work\":\"15x = 2x + 195 \u2192 15x - 2x = 195 \u2192 13x = 195 \u2192 x = 195/13 = 15\",\"answer\":\"15\"}"}
+{"key": "df0ffdf1fc95020b68e8f2a30ce5cc44bf6df1aadce3cbdd357010c475ccfd30", "reply": "{\"work\":\"3x-2x=6\",\"answer\":\"6\"}"}
+{"key": "333d62288861f4bd6c696937abf383e1e31b874580346121d0f96122a3787978", "reply": "{\"work\":\"13x = 3x + 5x + 39 \u2192 13x = 8x + 39 \u2192 13x - 8x = 39 \u2192 5x = 39 \u2192 x = 39/5 = 7.8\",\"answer\":\"7.8\"}"}
+{"key": "0f2c267fcdad58b6d3ccb1ee15a13de91fcf99725907c95c6305c6af07e9d5ef", "reply": "{\"work\":\"8x = 1x + 3x + 56 \u2192 8x = 4x + 56 \u2192 8x - 4x = 56 \u2192 4x = 56 \u2192 x = 14\",\"answer\":\"14\"}"}
+{"key": "4fb7e275ec016a0a95790fb258c0a85d9bcc404bd64121cb4fcf3f8e4a5f7450", "reply": "{\"work\":\"11x+22/3=10x+44/3\\\\nSubtract 10x: x+22/3=44/3\\\\nSubtract 22/3: x=22/3\",\"answer\":\"22/3\"}"}
+{"key": "a3167f758fa4a7cb5b8cd81f5f46ab5e5d5733602b142eca7bd22df4a016eb0c", "reply": "{\"work\":\"2x-1x=14; x=14\",\"answer\":\"14\"}"}
+{"key": "60b23124e9a55a9e34b3a0c5390a35adfacd118f0e2694b9b27f971b26fffe1e", "reply": "{\"work\":\"b + 16 = 17 \u2192 subtract 16 from both sides \u2192 b = 1\",\"answer\":\"1\"}"}
+{"key": "d5a524359b03bf51899b6c5fde726cecae04c09f7055e034c78bcf6ec0a6d25c", "reply": "{\"work\":\"Subtract 14 from both sides, giving 3b = 12. Divide both sides by 3, yielding b = 4.\",\"answer\":\"4\"}"}
+{"key": "26ba3e5c26ced90646e29768386e1f1483782de44fe629f3d9403209313a3273", "reply": "{\"work\":\"2b - b = 18 - b => b = 18 - b => b + b = 18 => 2b = 18 => b = 9\",\"answer\":\"9\"}"}
+{"key": "b706143ebfa99a1819d7e88cb04936f4709e4c9083ac076db363911227d122f0", "reply": "{\"work\":\"b + 18 = 34 \u2192 b = 34 - 18 \u2192 b = 16\",\"answer\":\"16\"}"}
+{"key": "991373e30e3289b828edd30105f2f33c0a3c1526eedc5f315b099bac4200edb3", "reply": "{\"work\":\"5y + 12 = 32 \u2192 subtract 12: 5y = 20 \u2192 divide by 5: y = 4\",\"answer\":\"4\"}"}
+{"key": "6bb487442fe8cb1ef9c670bfafc901e9143ad723025cb42a17f1843a163581b0", "reply": "{\"work\":\"y-6=2, y=8\",\"answer\":\"8\"}"}
+{"key": "5ed939fcbd6f5c523f8052bae7a9c2d4ad56c7842f4223ad4cc905e021c0eb47", "reply": ""}
+{"key": "e464302ccc8dd3d87a63fe1ce40d6fd983386834dfd3c285f164efd3d44feac4", "reply": "{\"work\":\"x - 14 = 1; add 14 to both sides \u2192 x = 15\",\"answer\":\"15\"}"}
+{"key": "f808f8d60be529a1f4361cef569f9f986a009f9993cecc37ac0f3830337c0128", "reply": "{\"work\":\"2b = 8 => b = 4\",\"answer\":\"4\"}"}
+{"key": "76d5b26fa28431fbb089e8c2cc79d6292fe26b1b27bc5d3ffd0153b05153fff9", "reply": "json{\"work\":\"y-9=4 \u2192 y=4+9=13\",\"answer\":\"13\"}"}
+{"key": "0ab2a141e184f08edd20f8f43c3b8608f7665c49a52ce11470338be6875c898b", "reply": "{\"work\":\"y+1=5, y=5-1=4\",\"answer\":\"4\"}"}
+{"key": "7f8ca306fb737e8cd355b7db3be129865cf756841d6b0cc609d373f2ecd6f78f", "reply": "{\"work\":\"Add 1 to both sides: x = 4\",\"answer\":\"4\"}"}
+{"key": "82efa5cdd77e24ed8fd7f425ba0f1a0567f44b32e61793e73fc930d277c32e61", "reply": "{\"work\":\"n-7=3 \u2192 n=10\",\"answer\":\"10\"}"}
+{"key": "7ea5d085348cd23871d4d40f87205bdd21a9d7d5e3fa9edc9cd010d510a36fd5", "reply": "{\"work\":\"a+16=19 -> a=3\",\"answer\":\"3\"}"}
+{"key": "7b100112b967e683dbdf1a22451d23e8b41b32154f4b71e8955b3298eb878138", "reply": "{\"work\":\"a + 15 = 19 \u2192 a = 19 - 15 \u2192 a = 4\",\"answer\":\"4\"}"}
+{"key": "3909b398db445db8d67767c442baeb9214c217efc1e17ec23ac8ea72ea0f6b2f", "reply": "{\"work\":\"6a = 24. Divide both sides by 6. a = 4\",\"answer\":\"4\"}"}
+{"key": "cf3cb43c102bddaa8808c34485b1e2db14382a6923692350041cd2599913abf6", "reply": "{\"work\":\"Subtract 6 from both sides: 3b = 9. Divide by 3: b = 3\",\"answer\":\"3\"}"}
+{"key": "77ed68b721e259483df6c2c56f6d20dd7ebdb697909a93d8261b4bd27a388244", "reply": "{\"work\":\"7x = 28 \u2192 x = 28 \u00f7 7\",\"answer\":\"4\"}"}
+{"key": "ce799db16ac22ab09257c56beb087e6f702ad3ab314079f8df5a02098bea3b63", "reply": "{\"work\":\"7a = 70 \u2192 divide both sides by 7 \u2192 a = 10\",\"answer\":\"10\"}"}
+{"key": "2baa1e2d3a44f3e8bf82f6c76e0c3186257c6163809843798a0a5cd6e0f3087c", "reply": "{\"work\":\"y - 3 = 27 \u2192 y = 27 + 3 = 30\",\"answer\":\"30\"}"}
