@@ -155,8 +155,10 @@ def mock_reply(system, user):
                                                        "advanced": "Go deeper."}})
     if "You are a math tutor" in system:
         return "Explanation: work each step carefully. Worked example included."
-    if "rewrite your notes." in system:
-        return json.dumps({"learned": "mock lesson", "notes": "mock notes"})
+    if '"changes"' in system:
+        return json.dumps({"learned": "mock lesson",
+                           "changes": [{"replaces": 1, "method": "mock method"},
+                                       {"replaces": 0, "method": "second mock method"}]})
     if "Ask the tutor" in user:
         return json.dumps({"question": "Why does that step work?"})
     return json.dumps({"work": "mock work", "answer": "x = 3"})

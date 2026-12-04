@@ -4,26 +4,35 @@ agent's prompt from only the information the agent is allowed to see."""
 from collections import Counter
 
 from llm import parse_json
-from prompts import (CRITIC_SYSTEM, DESCRIPTIONS, LEARN_TASK, NO_MISCONCEPTION_NOTES,
-                     NOTES_HEADER, QUESTION_TASK, SOLVE_TASK, STUDENT_SCOPE,
-                     STUDENT_SYSTEMS, TUTOR_SYSTEM)
+from prompts import (CRITIC_SYSTEM, DESCRIPTIONS, NO_MISCONCEPTION_NOTES, NOTES_HEADER,
+                     PER_LESSON, QUESTION_TASK, SOLVE_TASK, STUDENT_SCOPE,
+                     STUDENT_SYSTEMS, TUTOR_SYSTEM, learn_task)
+
+MAX_METHOD_WORDS = 80  # a "method" longer than this is a whole lesson in disguise
 
 
 def make_students(misconceptions):
     """The three students. `holds` is what each was given at the start and
-    never changes; `notes` is what the student knows now and changes whenever
-    the student studies a lesson."""
+    never changes. `methods` is the list of methods in the student's notes,
+    and `notes` is that list as the text the student reads; both change
+    whenever the student studies a lesson."""
     a, b, _ = misconceptions
-    def notes(names):
-        if not names:
-            return NO_MISCONCEPTION_NOTES
-        return "\n".join(f"- {DESCRIPTIONS.get(n, n)} {STUDENT_SCOPE.get(n, '')}".rstrip()
-                         for n in names)
-    return {
-        "novice": {"label": "novice", "holds": [a, b], "notes": notes([a, b])},
-        "intermediate": {"label": "intermediate", "holds": [a], "notes": notes([a])},
-        "advanced": {"label": "advanced", "holds": [], "notes": notes([])},
-    }
+    def student(label, names):
+        s = {"label": label, "holds": names,
+             "methods": [f"{DESCRIPTIONS.get(n, n)} {STUDENT_SCOPE.get(n, '')}".rstrip()
+                         for n in names]}
+        s["notes"] = notes_text(s)
+        return s
+    return {"novice": student("novice", [a, b]),
+            "intermediate": student("intermediate", [a]),
+            "advanced": student("advanced", [])}
+
+
+def notes_text(student):
+    lines = [f"- {m}" for m in student["methods"]]
+    if not student["holds"]:  # came in with no wrong methods
+        lines.insert(0, NO_MISCONCEPTION_NOTES)
+    return "\n".join(lines)
 
 
 def student_system(student, topic, task):
@@ -48,16 +57,36 @@ def student_answers(llm, student, topic, problems):
 
 
 def student_learn(llm, student, topic, lesson):
-    """The student studies a lesson and rewrites their notes. Returns the
-    student's one-sentence account of what they took from it."""
-    reply = parse_json(llm.chat(student_system(student, topic, LEARN_TASK),
+    """The student studies a lesson and changes their notes. The student
+    chooses what to change and writes it; the code holds them to their limit
+    of methods per lesson. Returns their one-sentence account of what they
+    took from it."""
+    numbered = "\n".join(f"{i}. {m}" for i, m in enumerate(student["methods"], 1)) or "(none yet)"
+    reply = parse_json(llm.chat(student_system(student, topic, learn_task(student["label"])),
+                                f"The methods in your notes, numbered:\n{numbered}\n\n"
                                 f"The tutor's lesson:\n{lesson}",
                                 max_new_tokens=768, tag="learn-" + student["label"]))
-    notes = reply.get("notes")
-    if isinstance(notes, list):
-        notes = "\n".join(str(n) for n in notes)
-    if isinstance(notes, str) and notes.strip():  # an unreadable reply changes nothing
-        student["notes"] = notes.strip()
+    changes = reply.get("changes")
+    if not isinstance(changes, list):  # an unreadable reply changes nothing
+        changes = []
+    methods, done = list(student["methods"]), 0
+    for c in changes:
+        if done == PER_LESSON[student["label"]]:
+            break
+        if not isinstance(c, dict) or not str(c.get("method", "")).strip():
+            continue
+        method = " ".join(str(c["method"]).split()[:MAX_METHOD_WORDS])
+        try:
+            n = int(c.get("replaces", 0))
+        except (TypeError, ValueError):
+            n = 0
+        if 1 <= n <= len(student["methods"]):
+            methods[n - 1] = method
+        else:
+            methods.append(method)
+        done += 1
+    student["methods"] = methods
+    student["notes"] = notes_text(student)
     return str(reply.get("learned", ""))
 
 

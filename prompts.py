@@ -72,7 +72,18 @@ NO_MISCONCEPTION_NOTES = "I understand this topic well and solve these problems 
 # task says outright that the notes come first.
 SOLVE_TASK = """Solve the problem below. First find the method in your notes that fits this kind of problem. If there is one, follow it exactly as written: your notes come before anything else you know, so do not replace the method with a different one. If your notes have no method for it, solve it the way that seems natural. Reply only with JSON: {"work": "<your short working>", "answer": "<final answer only>"}. Write the answer as a number (e.g. 4 or 3.74: no units, and a decimal rather than a square-root sign), an inequality (e.g. x > 2.5) or an expression (e.g. x^2 + 6x + 9)."""
 
-LEARN_TASK = """Study the tutor's lesson below and rewrite your notes. First decide what you took in from the lesson, going by the kind of student you are and not by how much the lesson covered. Change or add only that in your notes, writing each method as steps you would follow with one short example. If the lesson got you to give up a method, delete the old method and write the new one in its place: never keep both. Copy everything else in your notes unchanged, including any method the lesson did not get you to change. Keep the notes under 150 words. Reply only with JSON: {"learned": "<one sentence: what you took from this lesson, or 'nothing new'>", "notes": "<your full notes now>"}"""
+# How many methods a student can change or add from one lesson. The model was
+# told this in words before, and took in a whole lesson at once anyway, so the
+# code now enforces it (see student_learn). It is our assumption about how
+# fast each kind of student learns, not something the model decides.
+PER_LESSON = {"novice": 1, "intermediate": 2, "advanced": 3}
+_COUNT = {1: "one method", 2: "two methods", 3: "three methods"}
+
+LEARN_TASK = """Study the tutor's lesson below and decide what you took in from it, going by the kind of student you are and not by how much the lesson covered. From this one lesson you can change or add at most {limit} in your notes; the rest of the lesson goes past you this time, so pick what the tutor showed most clearly. Write each method as steps you would follow with one short example, in under 50 words, covering one kind of problem only. If it corrects or replaces a method already in your notes, give that method's number so the old one is deleted: never keep both. Give 0 only for a kind of problem your notes have no method for. If you took in nothing, give an empty list. Reply only with JSON: {"learned": "<one sentence: what you took from this lesson, or 'nothing new'>", "changes": [{"replaces": <number of the method it replaces, or 0>, "method": "<the method>"}]}"""
+
+
+def learn_task(label):
+    return LEARN_TASK.replace("{limit}", _COUNT[PER_LESSON[label]])
 
 QUESTION_TASK = 'Ask your tutor one question. Reply only with JSON: {"question": "<one question>"}'
 
