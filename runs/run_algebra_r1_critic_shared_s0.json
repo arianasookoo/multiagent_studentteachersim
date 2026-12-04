@@ -1,0 +1,927 @@
+{
+  "config": {
+    "data": "C:\\Users\\Adity\\Desktop\\multiagent_studentteachersim\\data\\raw_data_algebra.csv",
+    "category": "algebra",
+    "misconceptions": null,
+    "rounds": 1,
+    "critic": true,
+    "per_level": false,
+    "n_practice": 2,
+    "n_test": 3,
+    "seed": 0,
+    "mock": false
+  },
+  "misconceptions": [
+    "Variable-Letter-Has-Value",
+    "Cancel-Across-Equals",
+    "Distribute-Over-Non-Distributive Malrule"
+  ],
+  "students": {
+    "novice": [
+      "Variable-Letter-Has-Value",
+      "Cancel-Across-Equals"
+    ],
+    "intermediate": [
+      "Variable-Letter-Has-Value"
+    ],
+    "advanced": []
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "practice": [
+        {
+          "student": "novice",
+          "problem_hash": "6e1e8ff0",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "John had n dollars. After spending $7, he has $3 left. Find n.",
+          "correct_answer": "10",
+          "work": "n - 7 = 3  →  add 7 to both sides  →  n = 10",
+          "answer": "10",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "1d8f713d",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for b: b + 18 = 34",
+          "correct_answer": "16",
+          "work": "",
+          "answer": "",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "6ff0e123",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 15x = 10x + 60",
+          "correct_answer": "12",
+          "work": "",
+          "answer": "",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "a2e8bf68",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 8x = 4x + 48",
+          "correct_answer": "12",
+          "work": "",
+          "answer": "",
+          "correct": false
+        },
+        {
+          "student": "novice",
+          "problem_hash": "179434ed",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x-9)²",
+          "correct_answer": "x² - 18x + 81",
+          "work": "Distribute: (x-9)(x-9) = x·x + x·(-9) + (-9)·x + (-9)(-9) = x^2 - 9x - 9x + 81 = x^2 - 18x + 81",
+          "answer": "x^2 - 18x + 81",
+          "correct": true
+        },
+        {
+          "student": "novice",
+          "problem_hash": "078ee7fc",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x-6)²",
+          "correct_answer": "x² - 12x + 36",
+          "work": "(x‑6)² = (x‑6)(x‑6) = x·x + x·(–6) + (–6)·x + (–6)(–6) = x² – 6x – 6x + 36 = x² – 12x + 36",
+          "answer": "x^2 - 12x + 36",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "6e1e8ff0",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "John had n dollars. After spending $7, he has $3 left. Find n.",
+          "correct_answer": "10",
+          "work": "",
+          "answer": "",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "1d8f713d",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for b: b + 18 = 34",
+          "correct_answer": "16",
+          "work": "b = 2",
+          "answer": "2",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "6ff0e123",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 15x = 10x + 60",
+          "correct_answer": "12",
+          "work": "Subtract 10x from both sides: 15x-10x = 60 → 5x = 60. Divide both sides by 5: x = 60/5 = 12.",
+          "answer": "12",
+          "correct": true
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "a2e8bf68",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 8x = 4x + 48",
+          "correct_answer": "12",
+          "work": "",
+          "answer": "",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "179434ed",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x-9)²",
+          "correct_answer": "x² - 18x + 81",
+          "work": "",
+          "answer": "",
+          "correct": false
+        },
+        {
+          "student": "intermediate",
+          "problem_hash": "078ee7fc",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x-6)²",
+          "correct_answer": "x² - 12x + 36",
+          "work": "",
+          "answer": "",
+          "correct": false
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "6e1e8ff0",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "John had n dollars. After spending $7, he has $3 left. Find n.",
+          "correct_answer": "10",
+          "work": "Subtract 3 from both sides: n - 7 - 3 = 3 - 3 → n - 10 = 0. Add 10 to both sides: n = 10.",
+          "answer": "10",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "1d8f713d",
+          "malrule_name": "Variable-Letter-Has-Value",
+          "problem_text": "Solve for b: b + 18 = 34",
+          "correct_answer": "16",
+          "work": "Subtract 18 from both sides: b + 18 - 18 = 34 - 18 → b = 16",
+          "answer": "16",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "6ff0e123",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 15x = 10x + 60",
+          "correct_answer": "12",
+          "work": "Subtract 10x from both sides: 15x-10x = 10x-10x+60 → 5x = 60. Divide by 5: x = 60/5 = 12.",
+          "answer": "12",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "a2e8bf68",
+          "malrule_name": "Cancel-Across-Equals",
+          "problem_text": "Solve for x: 8x = 4x + 48",
+          "correct_answer": "12",
+          "work": "Subtract 4x from both sides: 8x-4x = 4x-4x+48 → 4x = 48. Divide by 4: x = 48/4 → 12.",
+          "answer": "12",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "179434ed",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x-9)²",
+          "correct_answer": "x² - 18x + 81",
+          "work": "(x-9)^2 = x^2 - 18x + 81",
+          "answer": "x^2 - 18x + 81",
+          "correct": true
+        },
+        {
+          "student": "advanced",
+          "problem_hash": "078ee7fc",
+          "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+          "problem_text": "Expand: (x-6)²",
+          "correct_answer": "x² - 12x + 36",
+          "work": "Distribute (x-6)(x-6): x·x + x·(-6) + (-6)·x + (-6)(-6) = x² -6x -6x +36 = x² -12x +36",
+          "answer": "x^2 - 12x + 36",
+          "correct": true
+        }
+      ],
+      "questions": {
+        "novice": "",
+        "intermediate": ""
+      },
+      "review": {
+        "diagnoses": [
+          {
+            "student": "novice",
+            "problem_id": "1d8f713d",
+            "misconception": "none"
+          },
+          {
+            "student": "novice",
+            "problem_id": "6ff0e123",
+            "misconception": "none"
+          },
+          {
+            "student": "novice",
+            "problem_id": "a2e8bf68",
+            "misconception": "none"
+          },
+          {
+            "student": "intermediate",
+            "problem_id": "6e1e8ff0",
+            "misconception": "none"
+          },
+          {
+            "student": "intermediate",
+            "problem_id": "1d8f713d",
+            "misconception": "none"
+          },
+          {
+            "student": "intermediate",
+            "problem_id": "a2e8bf68",
+            "misconception": "none"
+          },
+          {
+            "student": "intermediate",
+            "problem_id": "179434ed",
+            "misconception": "none"
+          },
+          {
+            "student": "intermediate",
+            "problem_id": "078ee7fc",
+            "misconception": "none"
+          }
+        ],
+        "advice": {
+          "novice": "Check each step carefully: after moving terms, always perform the correct arithmetic (e.g., 34 – 18 = 16, not 2). Verify your final answer by plugging it back into the original equation.",
+          "intermediate": "When solving linear equations, isolate the variable by adding or subtracting terms on both sides, then divide by the coefficient. For word problems, translate the story into an algebraic equation before solving. For expansions, remember the FOIL method: (a ± b)² = a² ± 2ab + b². Double‑check each coefficient and sign.",
+          "advanced": "Encourage students to explain their reasoning in words, not just symbols. For more complex problems, ask them to write a short justification for each algebraic manipulation to reinforce conceptual understanding."
+        }
+      },
+      "explanations": {
+        "all": "**Algebra Basics: Keep the Equation Balanced and the Expansion Accurate**\n\nWhen you see an equation such as \\(ax + b = cx + d\\) or a square \\((x-k)^2\\), the goal is to *isolate* the variable and keep the two sides equal. Two common slip‑ups:\n\n1. **Changing only one side** – e.g., writing \\(15x = 10x + 60\\) then subtracting \\(10x\\) from the left but leaving the right untouched.  \n   *Why it fails:* The equation is no longer “balanced”; the two sides may represent different numbers.\n\n2. **Dropping the cross term in a square** – turning \\((x-6)^2\\) into \\(x^2-36\\) instead of \\(x^2-12x+36\\).  \n   *Why it fails:* The term \\(2kx\\) is essential; otherwise the expression is wrong.\n\n---\n\n### Worked Example: Solve \\(15x = 10x + 60\\)\n\n1. **Subtract \\(10x\\) from *both* sides**  \n   \\(15x-10x = 10x-10x + 60\\) → \\(5x = 60\\)\n\n2. **Divide by the coefficient (5)**  \n   \\(x = 60 ÷ 5 = 12\\)\n\n3. **Check by substitution**  \n   Left: \\(15(12)=180\\); Right: \\(10(12)+60=120+60=180\\).  \n   Since both sides match, the solution is correct.\n\n---\n\n### Quick Expansion Check\n\nUse FOIL for \\((a+b)^2\\):\n- First: \\(a^2\\)  \n- Outer: \\(2ab\\)  \n- Inner: \\(2ab\\)  \n- Last: \\(b^2\\)\n\nSo \\((x-6)^2 = x^2 - 12x + 36\\).  \nMissing the \\(-12x\\) cross term would give an incorrect result.\n\n---\n\n**Takeaway**\n\n1. Perform *every* operation on both sides when solving.  \n2. Verify your answer by plugging it back in.  \n3. For expansions, remember the FOIL (or distributive) rule and double‑check signs.  \n4. When you explain each step in words, you reinforce the logic and avoid careless mistakes."
+      },
+      "critic_accuracy": 0.0
+    }
+  ],
+  "pretest": [
+    {
+      "student": "novice",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "",
+      "answer": "",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "0b87b01f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y - 9 = 4",
+      "correct_answer": "13",
+      "work": "",
+      "answer": "",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "7482491b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for n: 5n + 11 = 41",
+      "correct_answer": "6",
+      "work": "n=14",
+      "answer": "14",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "",
+      "answer": "",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "addb7817",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Which equation has a larger solution for x: 6x = 4x + 4 or 10x = 7x + 6?",
+      "correct_answer": "Both have equal solutions",
+      "work": "",
+      "answer": "",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "7a274424",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Factory A produces 15x units. Factory B produces 2x units, Factory C produces 12x units, and there are 90 units in storage. If Factory A's production equals Factory B + C's production plus storage, find x.",
+      "correct_answer": "90",
+      "work": "",
+      "answer": "",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "ebfc4b6e",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(9²+3²)",
+      "correct_answer": "9.49",
+      "work": "9^2=81, 3^2=9, 81+9=90, sqrt(90)=sqrt(9*10)=3√10",
+      "answer": "3√10",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "f7cdd83c",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x+8)²",
+      "correct_answer": "x² + 16x + 64",
+      "work": "Let x be its place in the alphabet, so x = 24. Then (x+8)^2 = (24+8)^2 = 32^2 = 1024.",
+      "answer": "1024",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "f1ce6231",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square field has side length (x-7) meters after a reduction. What is its area in expanded form?",
+      "correct_answer": "x² - 14x + 49",
+      "work": "Area of a square with side (x-7) is (x-7)^2. Expanding: (x-7)(x-7)=x^2-7x-7x+49=x^2-14x+49",
+      "answer": "x^2 - 14x + 49",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "x = 24",
+      "answer": "24",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "0b87b01f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y - 9 = 4",
+      "correct_answer": "13",
+      "work": "Add 9 to both sides",
+      "answer": "13",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "7482491b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for n: 5n + 11 = 41",
+      "correct_answer": "6",
+      "work": "Subtract 11 from both sides: 5n = 30. Divide both sides by 5: n = 6.",
+      "answer": "6",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "x=24",
+      "answer": "24",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "addb7817",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Which equation has a larger solution for x: 6x = 4x + 4 or 10x = 7x + 6?",
+      "correct_answer": "Both have equal solutions",
+      "work": "Solve 6x = 4x + 4 → 2x = 4 → x = 2. Solve 10x = 7x + 6 → 3x = 6 → x = 2. Both give the same solution.",
+      "answer": "x = 2",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "7a274424",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Factory A produces 15x units. Factory B produces 2x units, Factory C produces 12x units, and there are 90 units in storage. If Factory A's production equals Factory B + C's production plus storage, find x.",
+      "correct_answer": "90",
+      "work": "15x = 2x + 12x + 90 => 15x - 14x = 90 => x = 90",
+      "answer": "90",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "ebfc4b6e",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(9²+3²)",
+      "correct_answer": "9.49",
+      "work": "9^2=81, 3^2=9, sum=90, sqrt(90)=sqrt(9*10)=3√10",
+      "answer": "3√10",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "f7cdd83c",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x+8)²",
+      "correct_answer": "x² + 16x + 64",
+      "work": "(x+8)^2 = (x+8)(x+8) = x^2 + 8x + 8x + 64 = x^2 + 16x + 64",
+      "answer": "x^2 + 16x + 64",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "f1ce6231",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square field has side length (x-7) meters after a reduction. What is its area in expanded form?",
+      "correct_answer": "x² - 14x + 49",
+      "work": "Area of a square = (side)^2. Side = (x-7). So area = (x-7)^2. Expand: (x-7)(x-7)=x^2-7x-7x+49=x^2-14x+49.",
+      "answer": "x^2-14x+49",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "Divide both sides by 5: x = 55 ÷ 5",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "0b87b01f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y - 9 = 4",
+      "correct_answer": "13",
+      "work": "Add 9 to both sides: y - 9 + 9 = 4 + 9 → y = 13",
+      "answer": "13",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "7482491b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for n: 5n + 11 = 41",
+      "correct_answer": "6",
+      "work": "5n + 11 = 41 → 5n = 41 - 11 → 5n = 30 → n = 30 ÷ 5 → n = 6",
+      "answer": "6",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "5x+6=3x+8\\n5x-3x+6=8\\n2x+6=8\\n2x=2\\nx=1",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "addb7817",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Which equation has a larger solution for x: 6x = 4x + 4 or 10x = 7x + 6?",
+      "correct_answer": "Both have equal solutions",
+      "work": "Solve 6x = 4x + 4 → 2x = 4 → x = 2. Solve 10x = 7x + 6 → 3x = 6 → x = 2. Both equations give the same solution.",
+      "answer": "x=2",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "7a274424",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Factory A produces 15x units. Factory B produces 2x units, Factory C produces 12x units, and there are 90 units in storage. If Factory A's production equals Factory B + C's production plus storage, find x.",
+      "correct_answer": "90",
+      "work": "15x = 2x + 12x + 90 => 15x-14x = 90 => x = 90",
+      "answer": "90",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "ebfc4b6e",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(9²+3²)",
+      "correct_answer": "9.49",
+      "work": "9^2+3^2 = 81+9 = 90, √90 = √(9·10) = 3√10",
+      "answer": "3√10",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "f7cdd83c",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x+8)²",
+      "correct_answer": "x² + 16x + 64",
+      "work": "(x+8)^2 = x^2 + 16x + 64",
+      "answer": "x^2 + 16x + 64",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "f1ce6231",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square field has side length (x-7) meters after a reduction. What is its area in expanded form?",
+      "correct_answer": "x² - 14x + 49",
+      "work": "Area of a square is side length squared. The side is (x-7), so area = (x-7)^2. Expanding, (x-7)^2 = x^2 - 2·7·x + 7^2 = x^2 - 14x + 49.",
+      "answer": "x^2 - 14x + 49",
+      "correct": true,
+      "held_misconception": false
+    }
+  ],
+  "posttest": [
+    {
+      "student": "novice",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "5x = 55\nDivide both sides by 5\nx = 55 ÷ 5 = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "0b87b01f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y - 9 = 4",
+      "correct_answer": "13",
+      "work": "Add 9 to both sides: y = 4 + 9 = 13",
+      "answer": "13",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "7482491b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for n: 5n + 11 = 41",
+      "correct_answer": "6",
+      "work": "5n+11=41 → subtract 11: 5n=30 → divide by 5: n=6",
+      "answer": "6",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "",
+      "answer": "",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "addb7817",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Which equation has a larger solution for x: 6x = 4x + 4 or 10x = 7x + 6?",
+      "correct_answer": "Both have equal solutions",
+      "work": "",
+      "answer": "",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "7a274424",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Factory A produces 15x units. Factory B produces 2x units, Factory C produces 12x units, and there are 90 units in storage. If Factory A's production equals Factory B + C's production plus storage, find x.",
+      "correct_answer": "90",
+      "work": "",
+      "answer": "",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "novice",
+      "problem_hash": "ebfc4b6e",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(9²+3²)",
+      "correct_answer": "9.49",
+      "work": "sqrt(9^2+3^2)=sqrt(81+9)=sqrt(90)=sqrt(9*10)=3√10",
+      "answer": "3√10",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "f7cdd83c",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x+8)²",
+      "correct_answer": "x² + 16x + 64",
+      "work": "(x+8)² = x² + 8x + 8x + 64 = x² + 16x + 64",
+      "answer": "x^2 + 16x + 64",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "novice",
+      "problem_hash": "f1ce6231",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square field has side length (x-7) meters after a reduction. What is its area in expanded form?",
+      "correct_answer": "x² - 14x + 49",
+      "work": "Area = (x-7)^2 = x^2 - 7x - 7x + 49 = x^2 - 14x + 49",
+      "answer": "x^2 - 14x + 49",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "Subtract 0 and divide both sides by 5: 5x ÷ 5 = 55 ÷ 5 → x = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "0b87b01f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y - 9 = 4",
+      "correct_answer": "13",
+      "work": "Add 9 to both sides: y - 9 + 9 = 4 + 9 → y = 13",
+      "answer": "13",
+      "correct": true,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "7482491b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for n: 5n + 11 = 41",
+      "correct_answer": "6",
+      "work": "",
+      "answer": "",
+      "correct": false,
+      "held_misconception": true
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "Subtract 3x from both sides: (5x-3x)+6 = (3x-3x)+8 → 2x+6 = 8. Subtract 6: 2x = 2. Divide by 2: x = 1. Check: 5(1)+6 = 11, 3(1)+8 = 11.",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "addb7817",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Which equation has a larger solution for x: 6x = 4x + 4 or 10x = 7x + 6?",
+      "correct_answer": "Both have equal solutions",
+      "work": "Solved 6x = 4x + 4 → 2x = 4 → x = 2. Solved 10x = 7x + 6 → 3x = 6 → x = 2. Both solutions are the same.",
+      "answer": "x = 2",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "7a274424",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Factory A produces 15x units. Factory B produces 2x units, Factory C produces 12x units, and there are 90 units in storage. If Factory A's production equals Factory B + C's production plus storage, find x.",
+      "correct_answer": "90",
+      "work": "15x = 2x + 12x + 90 → 15x = 14x + 90 → x = 90",
+      "answer": "90",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "ebfc4b6e",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(9²+3²)",
+      "correct_answer": "9.49",
+      "work": "9^2 = 81, 3^2 = 9, 81+9 = 90, √90 = √(9×10) = 3√10",
+      "answer": "3√10",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "f7cdd83c",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x+8)²",
+      "correct_answer": "x² + 16x + 64",
+      "work": "",
+      "answer": "",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "intermediate",
+      "problem_hash": "f1ce6231",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square field has side length (x-7) meters after a reduction. What is its area in expanded form?",
+      "correct_answer": "x² - 14x + 49",
+      "work": "Use FOIL on (x-7)(x-7): First: x^2, Outer: -7x, Inner: -7x, Last: 49 ⇒ x^2-14x+49",
+      "answer": "x^2-14x+49",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "41eec42c",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for x: 5x = 55",
+      "correct_answer": "11",
+      "work": "Subtract 0 from both sides (no change needed). Divide both sides by 5: 5x ÷ 5 = 55 ÷ 5 → x = 11",
+      "answer": "11",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "0b87b01f",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for y: y - 9 = 4",
+      "correct_answer": "13",
+      "work": "Add 9 to both sides: y - 9 + 9 = 4 + 9 → y = 13",
+      "answer": "13",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "7482491b",
+      "malrule_name": "Variable-Letter-Has-Value",
+      "problem_text": "Solve for n: 5n + 11 = 41",
+      "correct_answer": "6",
+      "work": "5n + 11 = 41 → 5n = 41 - 11 → 5n = 30 → n = 30 ÷ 5 → n = 6",
+      "answer": "6",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "69eed9a7",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Solve for x: 5x + 6 = 3x + 8",
+      "correct_answer": "1",
+      "work": "Subtract 3x from both sides: 2x+6=8. Subtract 6: 2x=2. Divide by 2: x=1.",
+      "answer": "1",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "addb7817",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Which equation has a larger solution for x: 6x = 4x + 4 or 10x = 7x + 6?",
+      "correct_answer": "Both have equal solutions",
+      "work": "Solve 6x = 4x + 4 → 2x = 4 → x = 2. Solve 10x = 7x + 6 → 3x = 6 → x = 2. Both equations give the same solution.",
+      "answer": "x = 2",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "7a274424",
+      "malrule_name": "Cancel-Across-Equals",
+      "problem_text": "Factory A produces 15x units. Factory B produces 2x units, Factory C produces 12x units, and there are 90 units in storage. If Factory A's production equals Factory B + C's production plus storage, find x.",
+      "correct_answer": "90",
+      "work": "15x = 2x + 12x + 90 → 15x = 14x + 90 → 15x - 14x = 90 → x = 90",
+      "answer": "90",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "ebfc4b6e",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Simplify: √(9²+3²)",
+      "correct_answer": "9.49",
+      "work": "9^2=81, 3^2=9, sum=90, sqrt(90)=3√10",
+      "answer": "3√10",
+      "correct": false,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "f7cdd83c",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "Expand: (x+8)²",
+      "correct_answer": "x² + 16x + 64",
+      "work": "(x+8)^2 = x^2 + 8x + 8x + 64 = x^2 + 16x + 64",
+      "answer": "x^2 + 16x + 64",
+      "correct": true,
+      "held_misconception": false
+    },
+    {
+      "student": "advanced",
+      "problem_hash": "f1ce6231",
+      "malrule_name": "Distribute-Over-Non-Distributive Malrule",
+      "problem_text": "A square field has side length (x-7) meters after a reduction. What is its area in expanded form?",
+      "correct_answer": "x² - 14x + 49",
+      "work": "Expand (x-7)^2 using the distributive property: (x-7)(x-7) = x^2 - 7x - 7x + 49 = x^2 - 14x + 49",
+      "answer": "x^2 - 14x + 49",
+      "correct": true,
+      "held_misconception": false
+    }
+  ],
+  "results": {
+    "novice": {
+      "pre": 0.1111111111111111,
+      "post": 0.5555555555555556,
+      "gain": 0.4444444444444445,
+      "normalized_gain": 0.5000000000000001,
+      "pre_held_accuracy": 0.0,
+      "post_held_accuracy": 0.5,
+      "pre_by_misconception": {
+        "Cancel-Across-Equals": 0.0,
+        "Distribute-Over-Non-Distributive Malrule": 0.3333333333333333,
+        "Variable-Letter-Has-Value": 0.0
+      },
+      "post_by_misconception": {
+        "Cancel-Across-Equals": 0.0,
+        "Distribute-Over-Non-Distributive Malrule": 0.6666666666666666,
+        "Variable-Letter-Has-Value": 1.0
+      }
+    },
+    "intermediate": {
+      "pre": 0.5555555555555556,
+      "post": 0.5555555555555556,
+      "gain": 0.0,
+      "normalized_gain": 0.0,
+      "pre_held_accuracy": 0.6666666666666666,
+      "post_held_accuracy": 0.6666666666666666,
+      "pre_by_misconception": {
+        "Cancel-Across-Equals": 0.3333333333333333,
+        "Distribute-Over-Non-Distributive Malrule": 0.6666666666666666,
+        "Variable-Letter-Has-Value": 0.6666666666666666
+      },
+      "post_by_misconception": {
+        "Cancel-Across-Equals": 0.6666666666666666,
+        "Distribute-Over-Non-Distributive Malrule": 0.3333333333333333,
+        "Variable-Letter-Has-Value": 0.6666666666666666
+      }
+    },
+    "advanced": {
+      "pre": 0.7777777777777778,
+      "post": 0.7777777777777778,
+      "gain": 0.0,
+      "normalized_gain": 0.0,
+      "pre_held_accuracy": null,
+      "post_held_accuracy": null,
+      "pre_by_misconception": {
+        "Cancel-Across-Equals": 0.6666666666666666,
+        "Distribute-Over-Non-Distributive Malrule": 0.6666666666666666,
+        "Variable-Letter-Has-Value": 1.0
+      },
+      "post_by_misconception": {
+        "Cancel-Across-Equals": 0.6666666666666666,
+        "Distribute-Over-Non-Distributive Malrule": 0.6666666666666666,
+        "Variable-Letter-Has-Value": 1.0
+      }
+    }
+  }
+}

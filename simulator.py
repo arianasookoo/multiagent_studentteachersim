@@ -112,7 +112,7 @@ def run(args):
     students = make_students(misconceptions)
     log = {"config": vars(args), "misconceptions": misconceptions,
            "students": {n: s["holds"] for n, s in students.items()}, "rounds": []}
-    print("Misconceptions:", misconceptions)
+    print("Misconceptions:", misconceptions, flush=True)
 
     # 1. Pretest: the students answer from the notes they came in with.
     log["notes_start"] = notes_of(students)
@@ -128,6 +128,7 @@ def run(args):
     # 3-5. Practice, questions, critique, revise.
     for r in range(args.rounds):
         records = []
+        print(f"Round {r + 1}/{args.rounds}: practice, questions, critique, revise", flush=True)
         for name, student in students.items():
             for p, a in zip(practice, student_answers(llm, student, topic, practice)):
                 records.append({"student": name, **p, **a,
