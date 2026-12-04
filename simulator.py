@@ -24,6 +24,7 @@ from collections import Counter
 
 import pandas as pd
 import sympy
+from tqdm import tqdm
 from sympy.parsing.sympy_parser import (implicit_multiplication_application,
                                         parse_expr, standard_transformations)
 
@@ -353,11 +354,11 @@ def true_misconception(record, students):
 
 # ---------------------------------------------------------------- session
 
-def take_test(llm, students, topic, test, explanations=None):
+def take_test(llm, students, topic, test, explanations=None, label="test"):
     out = []
     for name, student in students.items():
         expl = None if explanations is None else explanations.get(name, explanations.get("all"))
-        for p in test:
+        for p in tqdm(test, desc=f"{label:<9} {name:<12}", unit="q", dynamic_ncols=True):
             a = student_answer(llm, student, topic, p, expl)
             row = {"student": name, "problem_hash": p["problem_hash"],
                    "malrule_name": p["malrule_name"], "problem_text": p["problem_text"],
@@ -397,10 +398,10 @@ def run(args):
     students = make_students(misconceptions)
     log = {"config": vars(args), "misconceptions": misconceptions,
            "students": {n: s["holds"] for n, s in students.items()}, "rounds": []}
-    print("Misconceptions:", misconceptions)
+    print("Misconceptions:", misconceptions, flush=True)
 
     # 1. Pretest: no explanation at all.
-    pre = take_test(llm, students, topic, test)
+    pre = take_test(llm, students, topic, test, label="pretest")
 
     # 2. Teach.
     levels = list(students) if args.per_level else ["all"]
@@ -409,9 +410,10 @@ def run(args):
     # 3-5. Practice, questions, critique, revise.
     for r in range(args.rounds):
         records = []
+        print(f"Round {r + 1}/{args.rounds}: practice, questions, critique, revise", flush=True)
         for name, student in students.items():
             e = expl.get(name, expl.get("all"))
-            for p in practice:
+            for p in tqdm(practice, desc=f"practice  {name:<12}", unit="q", dynamic_ncols=True):
                 a = student_answer(llm, student, topic, p, e)
                 records.append({"student": name, **p, **a,
                                 "correct": same(a["answer"], p["correct_answer"])})
@@ -447,7 +449,7 @@ def run(args):
                               "critic_accuracy": hits / total if total else None})
 
     # 6. Posttest with the final explanation in context.
-    post = take_test(llm, students, topic, test, expl)
+    post = take_test(llm, students, topic, test, expl, label="posttest")
 
     pre_s, post_s = summarize(pre), summarize(post)
     results = {}
