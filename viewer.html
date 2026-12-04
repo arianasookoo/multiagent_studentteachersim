@@ -269,6 +269,7 @@ function stepsOf(run) {
   });
   steps.push({ id: "posttest", title: "Posttest", sub: run.notes_start ? "The same test, from the students' final notes" : "The same test, with the final explanation" });
   steps.push({ id: "results", title: "Results", sub: "Scores before and after" });
+  steps.push({ id: "overall", title: "Average of all runs", sub: "The three setups compared" });
   return steps;
 }
 // The explanation students have in front of them going into round n (1-based).
@@ -385,6 +386,40 @@ function results(run) {
     <p class="note">Each student answered ${run.pretest.length / students(run).length} test problems (${run.config.n_test} per misconception). The students are simulated by a language model, so these scores show simulated behaviour, not learning by real students.</p>`;
 }
 
+// The mean over every seed, for each of the three setups. Uses the runs with
+// the same problem counts as the one on screen.
+function overall(run) {
+  const like = RUNS.filter(r => r.config.n_test === run.config.n_test && r.config.n_practice === run.config.n_practice
+    && !!r.config.per_level === !!run.config.per_level && !!r.notes_start === !!run.notes_start);
+  const R = Math.max(...like.map(r => r.config.rounds));
+  const arms = [["No feedback", r => r.config.rounds === 0],
+                ["Tutor alone (baseline)", r => r.config.rounds === R && !r.config.critic],
+                ["Tutor with critic", r => r.config.rounds === R && r.config.critic]]
+    .map(([name, f]) => ({ name, runs: like.filter(f) })).filter(a => a.runs.length);
+  const mean = xs => { const v = xs.filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const seeds = [...new Set(like.map(r => r.config.seed))].sort();
+  const firstOfSeed = seeds.map(sd => like.find(r => r.config.seed === sd));
+  const table = (title, pre, post, note) => {
+    const rows = students(run).map(s => {
+      const cells = arms.map(a => { const v = mean(a.runs.map(r => post(r.results[s]))); return `<td>${v == null ? "" : pct(v)}</td>`; }).join("");
+      const p = mean(firstOfSeed.map(r => pre(r.results[s])));
+      return p == null && note ? "" : `<tr><td>${esc(s)}</td><td>${p == null ? "" : pct(p)}</td>${cells}</tr>`;
+    }).join("");
+    return `<h3 class="nbtitle">${title}</h3><div class="results"><table><thead><tr><th>Student</th><th>Pretest</th>${arms.map(a => `<th>${esc(a.name)}<br><small>posttest, ${plural(a.runs.length, "run")}</small></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  };
+  const perSeed = students(run).map(s => `<tr><td>${esc(s)}</td>${seeds.map(sd => {
+    const pre = like.find(r => r.config.seed === sd).results[s].pre;
+    return `<td>${pct(pre)} → ${arms.map(a => { const r = a.runs.find(x => x.config.seed === sd); return r ? pct(r.results[s].post) : "–"; }).join(" / ")}</td>`;
+  }).join("")}</tr>`).join("");
+  const acc = like.filter(r => r.config.critic).flatMap(r => r.rounds.map(x => x.critic_accuracy)).filter(x => x != null);
+  return table("All test problems", r => r.pre, r => r.post)
+    + table("Only problems that target a misconception the student holds", r => r.pre_held_accuracy, r => r.post_held_accuracy, true)
+    + `<h3 class="nbtitle">Each seed: pretest → ${arms.map(a => esc(a.name.toLowerCase())).join(" / ")}</h3>
+       <div class="results"><table><thead><tr><th>Student</th>${seeds.map(sd => `<th>Seed ${sd}</th>`).join("")}</tr></thead><tbody>${perSeed}</tbody></table></div>`
+    + (acc.length ? `<p class="note">Critic accuracy: in the ${plural(acc.length, "round")} where it could be checked, the critic named the right wrong method on ${pct(mean(acc))} of the answers.</p>` : "")
+    + `<p class="note">Means over ${plural(seeds.length, "seed")} (${seeds.join(", ")}), ${run.pretest.length / students(run).length} test problems per student in each run. Each seed uses a different split of practice and test problems. The students are simulated by a language model, so these scores show simulated behaviour, not learning by real students.</p>`;
+}
+
 const SEES = {
   pretest: "Each student sees only the problem. Nobody has taught anything yet, so a student who holds a wrong method uses it.",
   explain: "The tutor sees the topic and a few example problems with answers. It has not seen any student work or the test.",
@@ -394,6 +429,7 @@ const SEES = {
   revise: "The tutor rewrites its explanation using the students' questions and the feedback from the previous step.",
   posttest: "Students answer the pretest problems again, now with the tutor's final explanation in front of them. These problems never appeared in practice.",
   results: "Test accuracy before and after teaching, overall and for each misconception.",
+  overall: "Every run with these settings, averaged over seeds. The three setups differ only in what happens after the first lesson: nothing, feedback rounds where the tutor reads the wrong work itself, or feedback rounds with the critic's diagnosis.",
 };
 
 // Runs where students keep notes: they answer from the notes, not the lesson.
@@ -427,7 +463,8 @@ function renderStep(run, id) {
     body = notebooks(run, last, null, "The notes each student takes into the test") + sheets(run, run.posttest, { before });
   }
   else if (kind === "results") body = results(run);
-  return `<h2>${esc(st.title)}</h2><p class="runname">${esc(run.label)}</p><p class="sees">${sees}</p>${body}`;
+  else if (kind === "overall") body = overall(run);
+  return `<h2>${esc(st.title)}</h2><p class="runname">${kind === "overall" ? "All sessions with these settings" : esc(run.label)}</p><p class="sees">${sees}</p>${body}`;
 }
 
 // ---------- page

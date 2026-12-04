@@ -362,6 +362,20 @@ function buildBeats(run) {
   });
   const sum = studs.map(s => `${cap(s)}: ${pct(run.results[s].pre)} to ${pct(run.results[s].post)}`).join("\n");
   add("Results", null, "Class is over.\n" + sum, sc => studs.forEach(s => { sc.actors[s].emote = null; }), "Final scores. " + sum.replace(/\n/g, ". ") + ".");
+  // The same three setups averaged over every seed, so one session is not read as the result.
+  const like = RUNS.filter(r => r.config.n_test === run.config.n_test && r.config.n_practice === run.config.n_practice
+    && !!r.config.per_level === !!run.config.per_level && !!r.notes_start === !!run.notes_start);
+  const R = Math.max(...like.map(r => r.config.rounds));
+  const arms = [like.filter(r => r.config.rounds === 0), like.filter(r => r.config.rounds === R && !r.config.critic),
+                like.filter(r => r.config.rounds === R && r.config.critic)];
+  const seeds = [...new Set(like.map(r => r.config.seed))];
+  if (seeds.length > 1 && R > 0 && arms.every(a => a.length)) {
+    const mean = xs => xs.reduce((a, b) => a + b, 0) / xs.length;
+    const avg = studs.map(s => `${cap(s)}: ${pct(mean(seeds.map(sd => like.find(r => r.config.seed === sd).results[s].pre)))} before. After: `
+      + arms.map(a => pct(mean(a.map(r => r.results[s].post)))).join(" / "));
+    add("Results", null, `Average of ${seeds.length} seeds. After = no feedback / tutor alone / tutor with critic.\n` + avg.join("\n"),
+        sc => {}, `Average of ${seeds.length} seeds (no feedback / tutor alone / tutor with critic). ` + avg.join(". ") + ".");
+  }
   return B;
 }
 
