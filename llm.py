@@ -28,7 +28,10 @@ class LLM:
             with open(cache_path, encoding="utf-8") as f:
                 for line in f:
                     row = json.loads(line)
-                    self.cache[row["key"]] = row["reply"]
+                    # Skip replies saved before reasoning-only replies were
+                    # caught (see final_answer), so they are asked again.
+                    if not REASONING_ONLY.match(row["reply"]):
+                        self.cache[row["key"]] = row["reply"]
         if not self.mock and self.backend == "transformers":
             from transformers import pipeline
             self.pipe = pipeline("text-generation", model=MODEL_ID,
@@ -96,6 +99,13 @@ class LLM:
                     replies.append(reply)
             else:
                 replies = self._generate([prompts[i] for i in todo], max_new_tokens, temperature)
+                # The reasoning used up every token; allow more once, as with Ollama.
+                cut = [n for n, reply in enumerate(replies) if not reply]
+                if cut:
+                    again = self._generate([prompts[todo[n]] for n in cut],
+                                           max_new_tokens * 2, temperature)
+                    for n, reply in zip(cut, again):
+                        replies[n] = reply
             with open(self.cache_path, "a", encoding="utf-8") as f:
                 for i, reply in zip(todo, replies):
                     self.cache[keys[i]] = reply
@@ -118,15 +128,24 @@ class LLM:
             chunk = chats[b:b + self.batch_size]
             out = self.pipe(chunk, batch_size=len(chunk), **gen)
             for o in out:
-                reply = o[0]["generated_text"][-1]["content"]
-                # Keep only the final answer if the reasoning text comes back too.
-                if "assistantfinal" in reply:
-                    reply = reply.split("assistantfinal")[-1]
-                replies.append(reply.strip())
+                replies.append(final_answer(o[0]["generated_text"][-1]["content"]))
             if not self.mock:
                 print(f"\rmodel calls finished: {getattr(self, 'calls', 0) + len(replies)}",
                       end="", flush=True)
         return replies
+
+
+# gpt-oss writes its reasoning as "analysis...", then "assistantfinal" and the answer.
+REASONING_ONLY = re.compile(r"analysis\S")
+
+
+def final_answer(text):
+    """The answer part of a raw transformers reply. A reply that ran out of
+    tokens while still reasoning has no answer, and counts as empty: its
+    reasoning quotes the prompt, so parsing it would pick up the wrong JSON."""
+    if "assistantfinal" in text:
+        return text.split("assistantfinal")[-1].strip()
+    return "" if REASONING_ONLY.match(text) else text.strip()
 
 
 def mock_reply(system, user):
