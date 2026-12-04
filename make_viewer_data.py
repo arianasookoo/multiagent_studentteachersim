@@ -11,6 +11,7 @@ import glob
 import hashlib
 import json
 import os
+import re
 import sys
 
 import simulator as sim
@@ -73,6 +74,19 @@ def label(cfg):
     return f"{kind}, seed {cfg['seed']}"
 
 
+def latest_runs(folder):
+    """One result file per setup: the newest. Each run is saved in its own
+    folder named by date and time; a file directly in the runs folder is from
+    before that and counts as the oldest."""
+    newest = {}
+    dated = [p for p in glob.glob(os.path.join(folder, "*", "run_*.json"))
+             if re.match(r"\d{8}-\d{6}_", os.path.basename(os.path.dirname(p)))]
+    for path in sorted(glob.glob(os.path.join(folder, "run_*.json"))) + sorted(dated):
+        if not path.endswith("_mock.json"):
+            newest[os.path.basename(path)] = path
+    return [newest[name] for name in sorted(newest)]
+
+
 def main():
     global RUNS_DIR
     if len(sys.argv) > 1:
@@ -80,9 +94,7 @@ def main():
     if not os.path.isdir(RUNS_DIR):
         sys.exit(f"No such folder: {RUNS_DIR}")
     runs = []
-    for path in sorted(glob.glob(os.path.join(RUNS_DIR, "run_*.json"))):
-        if path.endswith("_mock.json"):
-            continue
+    for path in latest_runs(RUNS_DIR):
         with open(path, encoding="utf-8") as f:
             log = json.load(f)
         if "results" not in log:

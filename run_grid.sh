@@ -20,8 +20,8 @@ for s in $SEEDS; do
       "--rounds 2 --no-critic") f=r2_nocritic ;;
       *) f=r0_critic ;;
     esac
-    out="runs/run_algebra_${f}_shared_s${s}.json"
-    if [ -f "$out" ] && grep -q '"n_test": 20' "$out"; then
+    # Each run is saved in its own dated folder under runs/.
+    if grep -qs '"n_test": 20' runs/*/"run_algebra_${f}_shared_s${s}.json"; then
       echo "=== $(date +%H:%M:%S) seed $s $cfg already done, skipped" | tee -a runs/grid_log.txt
       continue
     fi

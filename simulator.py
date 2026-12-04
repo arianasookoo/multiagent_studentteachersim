@@ -28,6 +28,7 @@ This file runs one session and scores it. The rest is in:
 import argparse
 import json
 import os
+import time
 
 import pandas as pd
 
@@ -192,7 +193,12 @@ def run(args):
     log.update(pretest=pre, posttest=post, results=results)
     fname = f"run_{args.category}_r{args.rounds}_{'critic' if args.critic else 'nocritic'}" \
             f"_{'perlevel' if args.per_level else 'shared'}_s{args.seed}{'_mock' if args.mock else ''}.json"
-    path = os.path.join(OUT_DIR, fname)
+    # Every run gets its own folder, named by when it finished, so a rerun
+    # never overwrites an earlier result. The reply cache stays in runs/ and
+    # is shared, so setups of the same seed still reuse each other's replies.
+    folder = os.path.join(OUT_DIR, f"{time.strftime('%Y%m%d-%H%M%S')}_{fname[4:-5]}")
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, fname)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(log, f, indent=2, default=str, ensure_ascii=False)
     print()
