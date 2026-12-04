@@ -134,6 +134,10 @@ details.group > summary b { font-weight: 600; }
 .legend span.post::before { background: var(--board); }
 .up { color: var(--right); font-weight: 600; } .down { color: var(--wrong); font-weight: 600; }
 .nbtitle { font-size: 1rem; margin: 22px 0 10px; }
+.notes { font-family: var(--math); font-size: .98rem; color: #333D49; overflow-wrap: anywhere; }
+ul.notes { margin: 8px 0 0; padding-left: 1.4em; }
+ul.notes li { margin: 0 0 8px; }
+p.notes { margin: 8px 0 0; }
 .note { font-size: .88rem; color: var(--muted); max-width: 62rem; margin: 12px 0 0; }
 
 .nodata { max-width: 40rem; margin: 60px auto; background: var(--paper); border: 1px solid var(--rule); padding: 24px 28px; border-radius: 3px; }
@@ -278,6 +282,16 @@ function board(expl, run) {
   return students(run).filter(s => s in expl).map(s => `<p class="boardlabel">Written for the ${esc(s)} student</p><div class="board">${md(expl[s])}</div>`).join("");
 }
 
+// A student's notes: one method per line, a line starting with "- " is a method.
+function noteList(text) {
+  const rows = String(text || "").split(/\r?\n/).map(t => t.trim()).filter(Boolean);
+  if (!rows.length) return '<p class="holds">(no notes)</p>';
+  const out = []; let items = [];
+  const flush = () => { if (items.length) { out.push(`<ul class="notes">${items.map(t => `<li>${inline(t)}</li>`).join("")}</ul>`); items = []; } };
+  rows.forEach(t => { if (t.startsWith("- ")) items.push(t.slice(2)); else { flush(); out.push(`<p class="notes">${inline(t)}</p>`); } });
+  flush();
+  return out.join("");
+}
 // What each student wrote in their notes (runs where students keep notes).
 function notebooks(run, notes, learned, title) {
   if (!notes) return "";
@@ -286,7 +300,7 @@ function notebooks(run, notes, learned, title) {
     const studied = !learned || s in learned;
     return `<section class="sheet"><h3><span class="name">${esc(s)}</span></h3>
       ${learned ? `<p class="holds">${studied ? "Took from the lesson: <b>" + inline(took || "nothing new") + "</b>" : "The lesson did not change, so the notes stay as they were."}</p>` : ""}
-      <div class="work">${inline(lines(notes[s] || "", "\n"))}</div></section>`;
+      ${noteList(notes[s])}</section>`;
   }).join("") + `</div>`;
 }
 
