@@ -153,4 +153,13 @@ def critic_review(llm, topic, records, misconceptions):
     user = (f"Topic: {topic}\nKnown misconceptions (each is a wrong method, written the way a "
             f"student who holds it would say it):\n{catalog}\n\n"
             f"Wrong practice answers:\n{work or '(none)'}")
-    return parse_json(llm.chat(CRITIC_SYSTEM, user, max_new_tokens=1024, temperature=0, tag="critic"))
+    review = parse_json(llm.chat(CRITIC_SYSTEM, user, max_new_tokens=1024, temperature=0, tag="critic"))
+    # The critic sometimes writes the problem id where the student's name goes.
+    # When only one student got that problem wrong, we know who it means.
+    names = {r["student"] for r in records}
+    for d in review.get("diagnoses") or []:
+        if isinstance(d, dict) and d.get("student") not in names:
+            who = {r["student"] for r in wrong if str(r["problem_hash"]) == str(d.get("problem_id"))}
+            if len(who) == 1:
+                d["student"] = who.pop()
+    return review
