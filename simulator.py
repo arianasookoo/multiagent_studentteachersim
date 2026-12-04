@@ -31,7 +31,7 @@ import os
 
 import pandas as pd
 
-from agents import (critic_feedback, critic_review, make_students, student_answer,
+from agents import (critic_feedback, critic_review, make_students, student_answers,
                     student_learn, student_question, tutor_explain)
 from grading import same
 from llm import LLM
@@ -56,8 +56,7 @@ def take_test(llm, students, topic, test):
     """Each student answers from their own notes; no lesson is in view."""
     out = []
     for name, student in students.items():
-        for p in test:
-            a = student_answer(llm, student, topic, p)
+        for p, a in zip(test, student_answers(llm, student, topic, test)):
             row = {"student": name, "problem_hash": p["problem_hash"],
                    "malrule_name": p["malrule_name"], "problem_text": p["problem_text"],
                    "correct_answer": p["correct_answer"], **a,
@@ -104,7 +103,7 @@ def run(args):
     # Mock replies get their own cache so they never leak into a real run.
     cache = f"cache_seed{args.seed}{'_mock' if args.mock else ''}.jsonl"
     llm = LLM(cache_path=os.path.join(OUT_DIR, cache), mock=args.mock, backend=args.backend,
-              gpu_layers=args.gpu_layers)
+              gpu_layers=args.gpu_layers, batch_size=args.batch_size)
     df = load_problems(args.data, args.category)
     misconceptions, practice, test = load_split(df, args.n_practice, args.n_test, args.seed,
                                                 args.misconceptions)
@@ -129,8 +128,7 @@ def run(args):
     for r in range(args.rounds):
         records = []
         for name, student in students.items():
-            for p in practice:
-                a = student_answer(llm, student, topic, p)
+            for p, a in zip(practice, student_answers(llm, student, topic, practice)):
                 records.append({"student": name, **p, **a,
                                 "correct": same(a["answer"], p["correct_answer"])})
         questions = {}
@@ -224,4 +222,7 @@ if __name__ == "__main__":
     ap.add_argument("--gpu-layers", type=int, default=None,
                     help="ollama only: how many model layers to put on the GPU "
                          "(default: Ollama decides; lower it if the model fails to load)")
+    ap.add_argument("--batch-size", type=int, default=8,
+                    help="transformers only: problems the GPU answers at once "
+                         "(lower it if you run out of GPU memory)")
     run(ap.parse_args())

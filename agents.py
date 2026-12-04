@@ -34,10 +34,17 @@ def student_system(student, topic, task):
 
 def student_answer(llm, student, topic, problem):
     """The student sees the problem and their own notes, never the lesson."""
-    reply = parse_json(llm.chat(student_system(student, topic, SOLVE_TASK),
-                                f"Problem: {problem['problem_text']}",
-                                max_new_tokens=512, tag=student["label"]))
-    return {"work": str(reply.get("work", "")), "answer": str(reply.get("answer", ""))}
+    return student_answers(llm, student, topic, [problem])[0]
+
+
+def student_answers(llm, student, topic, problems):
+    """One student answers several problems. The problems don't see each
+    other, so the model can work on them as one batch."""
+    replies = llm.chat_many([(student_system(student, topic, SOLVE_TASK),
+                              f"Problem: {p['problem_text']}") for p in problems],
+                            max_new_tokens=512, tag=student["label"])
+    return [{"work": str(r.get("work", "")), "answer": str(r.get("answer", ""))}
+            for r in map(parse_json, replies)]
 
 
 def student_learn(llm, student, topic, lesson):
