@@ -62,10 +62,16 @@ def student_learn(llm, student, topic, lesson):
     of methods per lesson. Returns their one-sentence account of what they
     took from it."""
     numbered = "\n".join(f"{i}. {m}" for i, m in enumerate(student["methods"], 1)) or "(none yet)"
-    reply = parse_json(llm.chat(student_system(student, topic, learn_task(student["label"])),
-                                f"The methods in your notes, numbered:\n{numbered}\n\n"
-                                f"The tutor's lesson:\n{lesson}",
-                                max_new_tokens=768, tag="learn-" + student["label"]))
+    system = student_system(student, topic, learn_task(student["label"]))
+    user = f"The methods in your notes, numbered:\n{numbered}\n\nThe tutor's lesson:\n{lesson}"
+    # 1536: the intermediate's reasoning about a long lesson ran past 768.
+    reply = parse_json(llm.chat(system, user, max_new_tokens=1536, tag="learn-" + student["label"]))
+    if not isinstance(reply.get("changes"), list):
+        # Cut off mid-JSON (or unreadable): ask once more with more room. The
+        # separate tag gives the retry its own cache entry, so a reply cut off
+        # under a smaller limit is not replayed.
+        reply = parse_json(llm.chat(system, user, max_new_tokens=3072,
+                                    tag="learn-retry-" + student["label"]))
     changes = reply.get("changes")
     if not isinstance(changes, list):  # an unreadable reply changes nothing
         changes = []
@@ -153,7 +159,14 @@ def critic_review(llm, topic, records, misconceptions):
     user = (f"Topic: {topic}\nKnown misconceptions (each is a wrong method, written the way a "
             f"student who holds it would say it):\n{catalog}\n\n"
             f"Wrong practice answers:\n{work or '(none)'}")
-    review = parse_json(llm.chat(CRITIC_SYSTEM, user, max_new_tokens=1024, temperature=0, tag="critic"))
+    # 2048: with ~20 wrong answers the critic's reasoning ran past 1024 tokens
+    # (and past the 2048 retry) before it wrote any JSON.
+    review = parse_json(llm.chat(CRITIC_SYSTEM, user, max_new_tokens=2048, temperature=0, tag="critic"))
+    if wrong and not isinstance(review.get("diagnoses"), list):
+        # Cut off mid-JSON (or unreadable): ask once more with more room, under
+        # its own cache tag so a reply cut off earlier is not replayed.
+        review = parse_json(llm.chat(CRITIC_SYSTEM, user, max_new_tokens=4096, temperature=0,
+                                     tag="critic-retry"))
     # The critic sometimes writes the problem id where the student's name goes.
     # When only one student got that problem wrong, we know who it means.
     names = {r["student"] for r in records}

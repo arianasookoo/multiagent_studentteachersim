@@ -29,8 +29,9 @@ class LLM:
                 for line in f:
                     row = json.loads(line)
                     # Skip replies saved before reasoning-only replies were
-                    # caught (see final_answer), so they are asked again.
-                    if not REASONING_ONLY.match(row["reply"]):
+                    # caught (see final_answer), and empty ones (still cut off
+                    # after the retry), so they are asked again.
+                    if row["reply"].strip() and not REASONING_ONLY.match(row["reply"]):
                         self.cache[row["key"]] = row["reply"]
         if not self.mock and self.backend == "transformers":
             from transformers import pipeline
